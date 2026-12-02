@@ -1,7 +1,8 @@
 """KodeFood restaurant back office (S3 upload edition).
 
-Staff add dish photos and names, uploading each photo to Amazon S3 so a later
-AWS Batch GPU job can pick it up for ML-powered scoring.
+Staff stage dish photos and names locally, enter their Vendor ID, and click
+Update our menu to upload the batch to Amazon S3 under uploads/<vendor-id>/
+while keeping the 24-hour Menu Catalog team confirmation message unchanged.
 """
 from __future__ import annotations
 
@@ -61,7 +62,12 @@ def _ensure_dirs() -> None:
 
 
 def _empty_state() -> dict:
-    return {"submitted": False, "items": []}
+    return {"submitted": False, "vendor_id": "", "items": []}
+
+
+def _sanitize_vendor_id(raw: str) -> str:
+    cleaned = re.sub(r"[^a-z0-9_-]+", "-", raw.strip().lower()).strip("-_")
+    return cleaned[:50]
 
 
 def _load_state() -> dict:
@@ -85,7 +91,12 @@ def _load_state() -> dict:
                     "s3_uri": entry.get("s3_uri") or "",
                 }
             )
-    return {"submitted": bool(data.get("submitted")) and bool(items), "items": items}
+    vendor_id = _sanitize_vendor_id(str(data.get("vendor_id") or ""))
+    return {
+        "submitted": bool(data.get("submitted")) and bool(items),
+        "vendor_id": vendor_id if items else "",
+        "items": items,
+    }
 
 
 def _save_state(state: dict) -> None:
@@ -111,15 +122,17 @@ def _build_filename(item_name: str, ext: str) -> str:
     return f"{slug}-{suffix}{ext}" if slug else f"{suffix}{ext}"
 
 
-def _upload_to_s3(local_path: Path, filename: str, item_name: str) -> str:
-    s3_key = f"{S3_PREFIX}/{filename}" if S3_PREFIX else filename
+def _upload_to_s3(local_path: Path, vendor_id: str, filename: str, item_name: str) -> str:
+    s3_key = f"{S3_PREFIX}/{vendor_id}/{filename}" if S3_PREFIX else f"{vendor_id}/{filename}"
     content_type, _ = mimetypes.guess_type(local_path.name)
-    extra_args: dict[str, object] = {
-        "ContentType": content_type or "application/octet-stream",
-    }
+    metadata = {"vendor-id": vendor_id}
     ascii_name = item_name.encode("ascii", "ignore").decode("ascii").strip()
     if ascii_name:
-        extra_args["Metadata"] = {"item-name": ascii_name}
+        metadata["item-name"] = ascii_name
+    extra_args: dict[str, object] = {
+        "ContentType": content_type or "application/octet-stream",
+        "Metadata": metadata,
+    }
     s3_client.upload_file(str(local_path), S3_BUCKET, s3_key, ExtraArgs=extra_args)
     print(f"Uploaded to s3://{S3_BUCKET}/{s3_key}", flush=True)
     return s3_key
@@ -151,6 +164,7 @@ def index():
         "index.html",
         items=_view_items(state),
         submitted=state["submitted"],
+        vendor_id=state["vendor_id"],
         samples=samples,
     )
 
@@ -159,7 +173,7 @@ def index():
 def add_dish():
     state = _load_state()
     if state["submitted"]:
-        flash("This update is already with the menu team. Start another update to add more photos.", "error")
+        flash("This update is already with the Menu Catalog team. Start another update to add more photos.", "error")
         return redirect(url_for("index"))
 
     name = (request.form.get("item_name") or "").strip()
@@ -193,25 +207,16 @@ def add_dish():
         local_path = UPLOAD_DIR / filename
         shutil.copy2(source, local_path)
 
-    try:
-        s3_key = _upload_to_s3(local_path, filename, name)
-    except (BotoCoreError, ClientError) as exc:
-        if local_path.is_file():
-            local_path.unlink()
-        flash(f"Could not upload photo to S3 bucket '{S3_BUCKET}': {exc}", "error")
-        return redirect(url_for("index"))
-
     state["items"].append(
         {
             "id": uuid.uuid4().hex[:8],
             "name": name,
             "filename": filename,
-            "s3_key": s3_key,
-            "s3_uri": f"s3://{S3_BUCKET}/{s3_key}",
+            "s3_key": "",
+            "s3_uri": "",
         }
     )
     _save_state(state)
-    flash(f"Uploaded to s3://{S3_BUCKET}/{s3_key}")
     return redirect(url_for("index"))
 
 
@@ -226,7 +231,6 @@ def remove_dish(item_id: str):
             path = UPLOAD_DIR / entry["filename"]
             if path.is_file():
                 path.unlink()
-            _delete_from_s3(entry.get("s3_key", ""))
         else:
             kept.append(entry)
     state["items"] = kept
@@ -237,9 +241,35 @@ def remove_dish(item_id: str):
 @app.route("/update-menu", methods=["POST"])
 def update_menu():
     state = _load_state()
+    if state["submitted"]:
+        return redirect(url_for("index"))
     if not state["items"]:
         flash("Add at least one photo and its name before you update the menu.", "error")
         return redirect(url_for("index"))
+
+    vendor_id = _sanitize_vendor_id(request.form.get("vendor_id") or "")
+    if not vendor_id:
+        flash("Enter a Vendor ID before you update the menu.", "error")
+        return redirect(url_for("index"))
+
+    uploaded_keys: list[str] = []
+    uploaded_items: list[tuple[dict, str]] = []
+    try:
+        for entry in state["items"]:
+            local_path = UPLOAD_DIR / entry["filename"]
+            s3_key = _upload_to_s3(local_path, vendor_id, entry["filename"], entry["name"])
+            uploaded_keys.append(s3_key)
+            uploaded_items.append((entry, s3_key))
+    except (BotoCoreError, ClientError) as exc:
+        for key in uploaded_keys:
+            _delete_from_s3(key)
+        flash(f"Could not submit your menu update right now: {exc}", "error")
+        return redirect(url_for("index"))
+
+    for entry, s3_key in uploaded_items:
+        entry["s3_key"] = s3_key
+        entry["s3_uri"] = f"s3://{S3_BUCKET}/{s3_key}"
+    state["vendor_id"] = vendor_id
     state["submitted"] = True
     _save_state(state)
     return redirect(url_for("index"))
@@ -277,7 +307,7 @@ def main() -> None:
     _ensure_dirs()
     s3_target = f"s3://{S3_BUCKET}/{S3_PREFIX}/" if S3_PREFIX else f"s3://{S3_BUCKET}/"
     print(f"KodeFood menu desk — http://127.0.0.1:{PORT}", flush=True)
-    print(f"Uploading dish photos to {s3_target} ({AWS_REGION})", flush=True)
+    print(f"Uploading dish photos to {s3_target}<vendor-id>/ ({AWS_REGION})", flush=True)
     app.run(host=HOST, port=PORT, debug=False)
 
 

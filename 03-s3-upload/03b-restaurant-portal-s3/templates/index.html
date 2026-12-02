@@ -24,9 +24,9 @@
 
     {% if submitted %}
     <section class="notice" id="review-message">
-      <p class="notice-kicker">Sent to the menu team</p>
-      <h2>Someone from the menu team will review these photos and update the menu within 24 hours.</h2>
-      <p>Nothing goes on the customer menu until that review is finished. {{ items|length }} photo{{ 's' if items|length != 1 else '' }} in this update.</p>
+      <p class="notice-kicker">Sent to the Menu Catalog team</p>
+      <h2>We have received your photo{{ 's' if items|length != 1 else '' }}. Our Menu Catalog team will review {{ 'them' if items|length != 1 else 'it' }} and get back to you within 24 hours.</h2>
+      <p>Nothing goes on the customer menu until that review is finished. {{ items|length }} photo{{ 's' if items|length != 1 else '' }} in this update{% if vendor_id %} (Vendor ID: {{ vendor_id }}){% endif %}.</p>
     </section>
     {% endif %}
 
@@ -36,7 +36,7 @@
         <p class="lede">Upload the photo, write its name, then add it to this update.</p>
 
         {% if submitted %}
-        <p class="locked">This update is with the menu team. Start another update when you want to send more photos.</p>
+        <p class="locked">This update is with the Menu Catalog team. Start another update when you want to send more photos.</p>
         {% else %}
         <form id="add-form" action="{{ url_for('add_dish') }}" method="post" enctype="multipart/form-data">
           <input type="hidden" name="sample_id" id="sample-id" value="">
@@ -86,7 +86,7 @@
             <div>
               <h3>{{ item.name }}</h3>
               {% if submitted %}
-              <p class="wait">Waiting on the menu team</p>
+              <p class="wait">Waiting on the Menu Catalog team</p>
               {% endif %}
             </div>
             {% if not submitted %}
@@ -107,9 +107,11 @@
         </form>
         {% else %}
         <form action="{{ url_for('update_menu') }}" method="post">
+          <label class="field-label" for="vendor-id">Vendor ID</label>
+          <input id="vendor-id" name="vendor_id" type="text" maxlength="50" value="{{ vendor_id }}" placeholder="vendor-101" autocomplete="off" required>
           <button class="btn send" type="submit" {% if not items %}disabled{% endif %}>Update our menu</button>
         </form>
-        <p class="fine">The menu team reviews every photo before it appears for customers.</p>
+        <p class="fine">The Menu Catalog team reviews every photo before it appears for customers.</p>
         {% endif %}
       </section>
     </div>

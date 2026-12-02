@@ -1,14 +1,14 @@
 # Restaurant portal (S3 upload)
 
-This is the same KodeFood back office from [01 — Restaurant portal](../../01-restaurant-portal/), wired with `boto3` so every added dish photo is uploaded immediately to `s3://kodefood-menu-uploads-kodekloud/uploads/` in **Tokyo (`ap-northeast-1`)**.
+This is the same KodeFood back office from [01 — Restaurant portal](../../01-restaurant-portal/), wired with `boto3` so when a restaurant submits its update with a **Vendor ID**, all dish photos in that update are uploaded to `s3://kodefood-menu-uploads-kodekloud/uploads/<vendor-id>/` in **Tokyo (`ap-northeast-1`)**. For restaurant users, the workflow feels unchanged: they still see the 24-hour Menu Catalog team confirmation message with no AWS or S3 details exposed in the UI.
 
 Complete [03a — Create the S3 bucket](../03a-create-s3-bucket/GUIDE.md) first, and confirm your local AWS credentials are configured (`aws configure`).
 
 ## What changed from 01
 
 - `requirements.txt` adds `boto3` (`boto3==1.37.18`).
-- `app.py` uploads each dish photo to S3 when you click **Add to this update**, deletes the S3 object if you click **Remove** before submitting, and leaves S3 objects intact when you click **Start another update**.
-- `templates/index.html` and `static/style.css` are untouched copies from `01-restaurant-portal`.
+- `app.py` stages each dish photo locally when you click **Add to this update**, requires a **Vendor ID** when you click **Update our menu**, uploads all photos in the batch to `uploads/<vendor-id>/` in S3 (rolling back partial uploads if an error occurs), shows the same 24-hour Menu Catalog team confirmation message with no S3 details in the browser UI, and leaves S3 objects intact when you click **Start another update**.
+- `templates/index.html` adds the **Vendor ID** field above **Update our menu** and displays the 24-hour Menu Catalog team confirmation message; `static/style.css` is an untouched copy from `01-restaurant-portal`.
 
 ## Run locally with Python
 
@@ -63,7 +63,7 @@ docker rmi -f kodefood-restaurant-portal-s3:latest 2>/dev/null || true
 
 1. Open http://127.0.0.1:8000.
 2. Pick a sample photo, or upload your own.
-3. Write the name of that photo and choose **Add to this update**. Confirm the banner displays `Uploaded to s3://kodefood-menu-uploads-kodekloud/uploads/...`.
-4. Repeat for any additional dishes, then choose **Update our menu**.
-5. Open **Amazon S3** → **`kodefood-menu-uploads-kodekloud`** → **`uploads/`** in the AWS Console (or run `aws s3 ls s3://kodefood-menu-uploads-kodekloud/uploads/ --region ap-northeast-1`) to verify the uploaded photos are stored in S3.
+3. Write the name of that photo and choose **Add to this update**. Repeat for any additional dishes (no S3 message appears in the UI).
+4. Enter a **Vendor ID** (for example `vendor-101`), then choose **Update our menu**. Confirm the page shows the 24-hour **Menu Catalog team** review message (unchanged from the user's point of view), while your terminal logs show `Uploaded to s3://kodefood-menu-uploads-kodekloud/uploads/vendor-101/...`.
+5. Open **Amazon S3** → **`kodefood-menu-uploads-kodekloud`** → **`uploads/vendor-101/`** in the AWS Console (or run `aws s3 ls s3://kodefood-menu-uploads-kodekloud/uploads/vendor-101/ --region ap-northeast-1`) to verify all uploaded photos are stored under that Vendor ID folder.
 6. **Start another update** clears the local desk while keeping the uploaded photos in S3, ready for step 04 (AWS Batch GPU-powered ML scoring).
