@@ -25,3 +25,7 @@ uv venv
 uv pip install -r requirements.txt
 uv run score_menu.py
 ```
+
+## Frontend portal integration
+
+To run the restaurant portal with instant S3-backed scoring directly in the browser UI, see [04b-restaurant-portal-scorer](04b-restaurant-portal-scorer/README.md).

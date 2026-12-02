@@ -23,3 +23,13 @@ awscliv2.zip
 # Step 04 menu scorer virtualenv
 04-menu-scorer/.venv/
 
+
+# Step 04b restaurant portal (scorer) — local uploads and its virtualenv
+04-menu-scorer/04b-restaurant-portal-scorer/uploads/*
+!04-menu-scorer/04b-restaurant-portal-scorer/uploads/.gitkeep
+04-menu-scorer/04b-restaurant-portal-scorer/.venv/
+
+# Step 05 why-gpu CLIP scorer — local uploads and its virtualenv
+05-why-gpu-clip-scorer/uploads/*
+!05-why-gpu-clip-scorer/uploads/.gitkeep
+05-why-gpu-clip-scorer/.venv/
