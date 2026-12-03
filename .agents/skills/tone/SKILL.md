@@ -1,6 +1,6 @@
 ---
 name: tone
-description: Author, rewrite, and review course transcripts in transcript/ using the KodeFood teleprompter teaching voice. Use every time the user asks to create, draft, update, edit, or review any lecture transcript, video script, demo script, or lab runbook.
+description: Author, rewrite, and review course transcripts in transcript/ using the KodeFood teleprompter teaching voice, and keep root syllabus.md synchronized whenever sections, topics, videos, demos, or labs change. Use every time the user asks to create, draft, update, edit, or review any lecture transcript, video script, demo script, lab runbook, or course syllabus/topics.
 ---
 
 # Course Transcript Tone & Teleprompter Guide
@@ -87,3 +87,13 @@ Before saving any transcript:
 - [ ] Paragraphs are 2–4 lines each and pass a single-take read-aloud check.
 - [ ] Closing transitions naturally to the next lecture without formulaic *"That's it here..."* phrasing.
 - [ ] `## Further reading (not spoken)` includes 2–4 real links supporting the technical and industry claims.
+- [ ] If any section/lecture title was changed or any video, demo, lab, topic, or section was added, removed, or reordered, `syllabus.md` (and the section's `TOPICS.md` if present) is updated to match.
+
+## 7. Keeping `syllabus.md` in Sync
+
+Root [`syllabus.md`](../../../syllabus.md) is the single source of truth for all course sections, videos, demos, and labs.
+
+Whenever you add, remove, reorder, or rename any section, video, demo, lab, or topic (or edit a section's `TOPICS.md` or `transcript/`), update `syllabus.md` in the same change:
+1. Update the affected section table (lecture number, type, title, focus, and links).
+2. Update the top **Summary** table counts (`Videos`, `Demos`, `Labs`, `Total`, and the overall **Total** row).
+3. Keep `syllabus.md` and each section's `TOPICS.md` titles aligned verbatim.

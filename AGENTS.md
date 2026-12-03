@@ -37,3 +37,5 @@ commit them.
 ## Skills
 
 Lecture transcripts, video scripts, demo scripts, and lab runbooks follow [`.agents/skills/tone/SKILL.md`](.agents/skills/tone/SKILL.md).
+
+Master course syllabus lives in [`syllabus.md`](syllabus.md). Whenever any change affects a section title, or adds, removes, renames, or reorders a video, demo, lab, topic, or section, update `syllabus.md` (and any matching `TOPICS.md`) in the same turn.

@@ -1,0 +1,110 @@
+# KodeFood on AWS Batch — Course Syllabus
+
+End-to-end course progression taking **KodeFood** from a manual 24-hour restaurant photo review portal (`01`) to decoupled, GPU-accelerated CLIP scoring on AWS Batch (`g4dn.xlarge` Spot in `ap-northeast-1` Tokyo) (`06`).
+
+> **Maintenance rule:** Keep this file synchronized whenever any section title, video, demo, lab, or topic is added, removed, renamed, or reordered (see [`.agents/skills/tone/SKILL.md`](.agents/skills/tone/SKILL.md)).
+
+## Summary
+
+| Section | Title | Folder | Videos | Demos | Labs | Total |
+|---------|-------|--------|--------|-------|------|-------|
+| **01** | The Restaurant Portal (Manual 24-Hour Review Baseline) | [`01-restaurant-portal/`](01-restaurant-portal/) | 1 | 1 | 1 | 3 |
+| **02** | AWS Batch Fundamentals: CPU & GPU Spot in the Console | [`02-aws-batch/`](02-aws-batch/) | 1 | 5 | 1 | 7 |
+| **03** | Uploading Restaurant Portal Photos to Amazon S3 | [`03-s3-upload/`](03-s3-upload/) | 1 | 2 | 1 | 4 |
+| **04** | Building & Integrating the ML Menu Satisfaction Scorer | [`04-menu-scorer/`](04-menu-scorer/) | 4 | 2 | 1 | 7 |
+| **05** | Why CPU Isn't Enough: Real Vision ML (CLIP) and the Case for GPUs | [`05-why-gpu-clip-scorer/`](05-why-gpu-clip-scorer/) | 3 | 2 | 1 | 6 |
+| **06** | Moving CLIP Scoring Out of the Portal into AWS Batch GPU | [`06-clip-scorer-aws-batch/`](06-clip-scorer-aws-batch/) | 1 | 4 | 1 | 6 |
+| **Total** | | | **11** | **16** | **6** | **33** |
+
+---
+
+## Section 01 — The Restaurant Portal (Manual 24-Hour Review Baseline)
+
+- **Folder:** [`01-restaurant-portal/`](01-restaurant-portal/)
+- **Guide:** [`01-restaurant-portal/README.md`](01-restaurant-portal/README.md)
+
+| # | Type | Topic Title | Focus |
+|---|------|-------------|-------|
+| 001 | Video (Theory) | Introducing KodeFood and the 24-Hour Menu Photo Bottleneck | The real-world restaurant photo review workflow and why manual moderation does not scale. |
+| 002 | Demo | `[Demo]` Building and Running the KodeFood Restaurant Portal in Docker | Build and run `01-restaurant-portal/` in Docker, upload dish photos, and observe the 24-hour Menu Catalog team confirmation. |
+| 003 | Lab | `[Lab]` Stage and Submit a Dish Photo Batch Locally | Run the portal container locally, stage sample and custom dish photos, submit a menu update, and reset the desk. |
+
+---
+
+## Section 02 — AWS Batch Fundamentals: CPU & GPU Spot in the Console
+
+- **Folder:** [`02-aws-batch/`](02-aws-batch/)
+- **Guides:** [`02-aws-batch/README.md`](02-aws-batch/README.md) · [`01`](02-aws-batch/01-region-roles-and-network/GUIDE.md) · [`02`](02-aws-batch/02-create-the-compute-environment/GUIDE.md) · [`03`](02-aws-batch/03-create-the-job-queue/GUIDE.md) · [`04`](02-aws-batch/04-create-the-job-definition/GUIDE.md) · [`05`](02-aws-batch/05-submit-the-first-job/GUIDE.md) · [`06`](02-aws-batch/06-create-a-gpu-spot-environment/GUIDE.md) · [`07`](02-aws-batch/07-create-the-gpu-queue-and-job/GUIDE.md) · [`08`](02-aws-batch/08-submit-the-gpu-job/GUIDE.md) · [`09`](02-aws-batch/09-clean-up/GUIDE.md)
+
+| # | Type | Topic Title | Focus |
+|---|------|-------------|-------|
+| 001 | Video (Theory) | AWS Batch Mental Model: Compute Environments, Queues, Job Definitions, and Jobs | How Batch separates infrastructure, scheduling queues, job recipes, and executions (and scales to zero with `minvCpus=0`). |
+| 002 | Demo | `[Demo]` Verifying Region, IAM Roles, VPC Network, and Log Group (`01`) | Confirm Tokyo (`ap-northeast-1`), `ecsInstanceRole`, `AWSServiceRoleForBatch`, VPC/subnet/SG, and `/aws/batch/job` (`02-aws-batch/01-region-roles-and-network/GUIDE.md`). |
+| 003 | Demo | `[Demo]` Creating the CPU Compute Environment, Queue, and Job Definition (`02`–`04`) | Build `kodefood-ce`, `kodefood-queue`, and `kodefood-job` in the AWS Console (`02`, `03`, `04`). |
+| 004 | Demo | `[Demo]` Submitting the First CPU Job and Inspecting CloudWatch Logs (`05`) | Submit a job to `kodefood-queue`, trace `SUBMITTED → RUNNABLE → RUNNING → SUCCEEDED`, and read `/aws/batch/job` (`05`). |
+| 005 | Demo | `[Demo]` Creating the GPU Spot Environment, Queue, and GPU Job Definition (`06`–`07`) | Build `kodefood-gpu-ce-spot` (`g4dn.xlarge`, `ECS_AL2023_NVIDIA`, `minvCpus=0`), `kodefood-gpu-queue`, and `kodefood-gpu-job` requesting 1 GPU (`06`, `07`). |
+| 006 | Demo | `[Demo]` Running the GPU Smoke Test (`nvidia-smi`) on Tesla T4 (`08`) | Submit `kodefood-gpu-smoke-1`, understand Spot `RUNNABLE` placement, and verify `Tesla T4` in CloudWatch (`08`). |
+| 007 | Lab | `[Lab]` End-to-End AWS Batch Console Walkthrough and Safe Cleanup (`09`) | Reproduce the `kodefood-*` Batch stack, verify GPU output, and tear down only `kodefood-*` resources cleanly (`09`). |
+
+---
+
+## Section 03 — Uploading Restaurant Portal Photos to Amazon S3
+
+- **Folder:** [`03-s3-upload/`](03-s3-upload/)
+- **Guides:** [`03-s3-upload/README.md`](03-s3-upload/README.md) · [`03a-create-s3-bucket/GUIDE.md`](03-s3-upload/03a-create-s3-bucket/GUIDE.md) · [`03b-restaurant-portal-s3/README.md`](03-s3-upload/03b-restaurant-portal-s3/README.md)
+
+| # | Type | Topic Title | Focus |
+|---|------|-------------|-------|
+| 001 | Video (Theory) | Moving Dish Photos from Local Disk to Amazon S3 | Why decoupling photo storage into a private S3 bucket (`uploads/<vendor-id>/`) is required before cloud ML jobs can read them. |
+| 002 | Demo | `[Demo]` Creating the Private S3 Bucket in Tokyo (`03a`) | Create `kodefood-menu-uploads-kodekloud` in `ap-northeast-1` with Block All Public Access and verify CLI access (`03a-create-s3-bucket/GUIDE.md`). |
+| 003 | Demo | `[Demo]` Wiring the Restaurant Portal to Upload Batches to S3 (`03b`) | Walk through `03b-restaurant-portal-s3/` (`boto3`, Vendor ID prefixing, rollback on failure) while keeping the restaurant UI unchanged. |
+| 004 | Lab | `[Lab]` Submit Vendor Dish Batches and Verify S3 Keys | Run `03b` locally or in Docker, submit photos with a Vendor ID, and verify objects under `s3://kodefood-menu-uploads-kodekloud/uploads/<vendor-id>/`. |
+
+---
+
+## Section 04 — Building & Integrating the ML Menu Satisfaction Scorer
+
+- **Folder:** [`04-menu-scorer/`](04-menu-scorer/)
+- **Topics & Guides:** [`04-menu-scorer/TOPICS.md`](04-menu-scorer/TOPICS.md) · [`04-menu-scorer/README.md`](04-menu-scorer/README.md) · [`04b-restaurant-portal-scorer/README.md`](04-menu-scorer/04b-restaurant-portal-scorer/README.md)
+
+| # | Type | Topic Title | Focus |
+|---|------|-------------|-------|
+| 001 | Video (Theory) | From 24-Hour Manual Review to Instant Menu Scoring | Why KodeFood replaces manual menu-team checks with an automated photo satisfaction score (24h → 3h). |
+| 002 | Video (Theory) | How the Menu Scorer Turns Pixels into a 1–10 Score | Resizing to grayscale, extracting brightness, contrast, and sharpness features, combining with weights + bias, and running on CPU. |
+| 003 | Demo | `[Demo]` Scoring the Top 5 Latest S3 Uploads on CPU with `uv` | Walk through `04-menu-scorer/score_menu.py` (`LastModified` top-5 sort, CPU log) and run `uv run 04-menu-scorer/score_menu.py`. |
+| 004 | Video (Theory) | Designing the 8.0 Quality Gate: Approved vs Rejected Decisions | Why threshold selection matters in catalog pipelines and how `< 8.0` rejection feedback differs from `>= 8.0` approvals. |
+| 005 | Lab | `[Lab]` Upload Dish Photos and Tune the 8.0 Threshold | Learners upload from the 10-photo `images/` set (4 approved, 6 rejected), run `score_menu.py`, and observe how changing `THRESHOLD` shifts outcomes. |
+| 006 | Video (Theory) | Plugging the Scorer into the Restaurant Portal Architecture | How `04b-restaurant-portal-scorer` uploads batches to `uploads/<vendor-id>/`, reads photos directly back from S3, and returns instant UI feedback. |
+| 007 | Demo | `[Demo]` Instant S3-Backed Menu Scoring in the Restaurant Portal (`04b`) | Run `uv run 04-menu-scorer/04b-restaurant-portal-scorer/app.py`, verify `APPROVED` (3-hour app reflection) vs `REJECTED` badges in the UI, and tee up Section 05 (real CLIP model on CPU). |
+
+---
+
+## Section 05 — Why CPU Isn't Enough: Real Vision ML (CLIP) and the Case for GPUs
+
+- **Folder:** [`05-why-gpu-clip-scorer/`](05-why-gpu-clip-scorer/)
+- **Topics & Guide:** [`05-why-gpu-clip-scorer/TOPICS.md`](05-why-gpu-clip-scorer/TOPICS.md) · [`05-why-gpu-clip-scorer/README.md`](05-why-gpu-clip-scorer/README.md)
+
+| # | Type | Topic Title | Focus |
+|---|------|-------------|-------|
+| 001 | Video (Theory) | Beyond Brightness and Contrast: Why Real Catalogs Need Deep Vision Models | Why simple Pillow heuristics fall short and how Vision Transformers (`openai/clip-vit-base-patch16`, 150M params, 196 patches, 12 layers) evaluate photo quality semantically. |
+| 002 | Video (Theory) | Zero-Shot Quality Scoring with CLIP and PyTorch | Walk through `05-why-gpu-clip-scorer/score_menu.py`: quality prompts, softmax → `1.0–10.0`, and `DEVICE = "cuda" if torch.cuda.is_available() else "cpu"`. |
+| 003 | Demo | `[Demo]` Running CLIP Inside the Restaurant Portal on CPU | Run `uv run 05-why-gpu-clip-scorer/app.py`, submit photos with a Vendor ID, and observe the portal pausing on `Updating menu...` while keeping the browser UI clean for users. |
+| 004 | Demo | `[Demo]` Reading the Terminal Logs to Diagnose the CPU Bottleneck | Walk through `[MODEL]` (150M params, load time, CPU threads), `[PHOTO i/N]` (`S3 upload`/`S3 read` vs `CLIP CPU inference`), and `[CPU BOTTLENECK SUMMARY]` (`Total request blocked`, `Total S3 I/O time`, `Total CLIP CPU time`). |
+| 005 | Video (Theory) | Why You Can't Just Use CPU (or Run ML Inside Your Web Server) | Two scaling walls shown in the logs: sequential CPU matrix math vs parallel GPU compute, and synchronous HTTP worker blocking — motivating decoupled **AWS Batch GPU** workers next. |
+| 006 | Lab | `[Lab]` Benchmark Multi-Photo CLIP Batches on CPU and Measure Blocking Time | Submit 1, 3, and 5 photos in `05-why-gpu-clip-scorer`, compare `Total S3 I/O time` vs `Total CLIP CPU time` and `Total request blocked`, and observe linear latency growth on CPU. |
+
+---
+
+## Section 06 — Moving CLIP Scoring Out of the Portal into AWS Batch GPU
+
+- **Folder:** [`06-clip-scorer-aws-batch/`](06-clip-scorer-aws-batch/)
+- **Topics & Guides:** [`06-clip-scorer-aws-batch/TOPICS.md`](06-clip-scorer-aws-batch/TOPICS.md) · [`06-clip-scorer-aws-batch/README.md`](06-clip-scorer-aws-batch/README.md) · [`06a`](06-clip-scorer-aws-batch/06a-clip-scorer-image/README.md) · [`06b`](06-clip-scorer-aws-batch/06b-aws-batch-gpu-setup/GUIDE.md) · [`06c`](06-clip-scorer-aws-batch/06c-restaurant-portal-batch/README.md)
+
+| # | Type | Topic Title | Focus |
+|---|------|-------------|-------|
+| 001 | Video (Theory) | Decoupling ML Inference from the Web App | Architecture shift from Section 05: moving PyTorch/CLIP out of Flask into S3 + AWS Batch GPU (`submit_job()` + `scores.json`). |
+| 002 | Demo | `[Demo]` Packaging the GPU CLIP Scorer and Pushing to ECR (`06a`) | Walk through `06a-clip-scorer-image/` (`pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime`, pre-baked weights, `S3_BUCKET`/`S3_PREFIX`/`VENDOR_ID` env vars) and push to ECR. |
+| 003 | Demo | `[Demo]` Setting Up the AWS Batch GPU Stack (`06b`) | Create `kodefood-clip-batch-job-role`, `kodefood-clip-gpu-ce-spot` (`g4dn.xlarge`, `minvCpus=0`), `kodefood-clip-gpu-queue`, and `kodefood-clip-scorer-job` (`12288 MiB`, 1 GPU). |
+| 004 | Demo | `[Demo]` Running a GPU Batch Job and Reading CloudWatch Logs | Submit a manual test job, watch `RUNNABLE -> SUCCEEDED`, and compare Tesla T4 CloudWatch timings (`CUDA CLIP: ~0.03s/photo`) against Section 05 CPU logs. |
+| 005 | Demo | `[Demo]` Triggering AWS Batch GPU from the Restaurant Portal (`06c`) | Run `06c-restaurant-portal-batch/app.py`, upload photos, observe instant `< 1s` submit, and click **Refresh status** once Batch finishes to display scores. |
+| 006 | Lab | `[Lab]` End-to-End Portal-to-GPU Batch Run and Log Verification | Submit a multi-photo menu batch from `06c`, track the Batch job to `SUCCEEDED`, verify `[GPU RUN SUMMARY]` in `/aws/batch/job`, and confirm scores in the portal. |
