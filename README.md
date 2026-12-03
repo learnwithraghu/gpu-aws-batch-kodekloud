@@ -1,6 +1,6 @@
 # KodeFood on AWS Batch
 
-Five parts.
+Six parts.
 
 **[01 — Restaurant portal](01-restaurant-portal/)** is the back office a restaurant uses today. Staff upload a dish photo, type the name of that photo, and choose **Update our menu**. The page tells them someone from the menu team will review it and update the menu within 24 hours. It runs in Docker — see its README for cleanup, build, and run commands.
 
@@ -11,6 +11,8 @@ Five parts.
 **[04 — ML menu satisfaction scorer](04-menu-scorer/)** builds a minimal CPU scoring script (and `04b` integrated portal) that reads dish photos from S3, scores them from 1.0 to 10.0 (`>= 8.0` approved for the app, `< 8.0` rejected), and reflects approved photos within 3 hours.
 
 **[05 — Why GPU (CLIP scorer on CPU)](05-why-gpu-clip-scorer/)** swaps in a real Vision Transformer (`openai/clip-vit-base-patch16`) running synchronously on CPU inside the portal—making the CPU latency, web-server blocking, and need for GPU + AWS Batch immediately visible.
+
+**[06 — CLIP scorer on AWS Batch GPU](06-clip-scorer-aws-batch/)** moves CLIP scoring out of the portal into a GPU container image on Amazon ECR (`06a`), sets up dedicated AWS Batch Spot GPU resources (`06b`), and updates the restaurant portal (`06c`) to submit jobs asynchronously and display scores from S3.
 
 Sample dish photos are in [`images/`](images/).
 
