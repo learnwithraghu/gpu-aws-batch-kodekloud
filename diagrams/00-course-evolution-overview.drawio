@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T12:00:00.000Z" agent="KodeFood Architecture Builder" version="24.7.17" type="device">
+  <diagram id="stage-00-overview" name="00 - KodeFood Architecture Evolution (Stages 01 -&gt; 06)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hdr_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=#232F3E;arcSize=8;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1640" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_title" value="&lt;b&gt;Stage 00 — KodeFood Architecture Evolution (Step-by-Step Progression)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontColor=#FFFFFF;fontSize=16;" vertex="1" parent="hdr_bg">
+          <mxGeometry x="16" y="6" width="1310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_sub" value="From a manual 24-hour local Docker portal (01) to decoupled, Spot GPU-accelerated CLIP scoring on AWS Batch (06)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontColor=#D5DBDB;fontSize=11;" vertex="1" parent="hdr_bg">
+          <mxGeometry x="16" y="34" width="1310" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_pill" value="&lt;b&gt;SLA: 24h -&amp;gt; 3h -&amp;gt; &amp;lt;1s submit | Idle GPU: $0&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=11;arcSize=18;" vertex="1" parent="hdr_bg">
+          <mxGeometry x="1340" y="13" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s01_card" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Stage 01 — Restaurant Portal Baseline&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;&lt;b&gt;Folder:&lt;/b&gt; 01-restaurant-portal/&lt;br/&gt;• Local Docker (Flask :8000)&lt;br/&gt;• Local disk: uploads/ + menu.json&lt;br/&gt;• Manual Menu Catalog Team review&lt;br/&gt;&lt;b&gt;Problem:&lt;/b&gt; 24h human bottleneck;&lt;br/&gt;photos trapped on container disk&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#D93025;strokeWidth=2;dashed=0;container=1;collapsible=0;pointerEvents=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="115" width="490" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="s01_ico" value="Docker Portal&#10;:8000" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2256%22%20height%3D%2256%22%20rx%3D%2210%22%20fill%3D%22%23EAF4FC%22%20stroke%3D%22%230DB7ED%22%20stroke-width%3D%222.5%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2226%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22%230DB7ED%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2226%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22%230DB7ED%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%2226%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22%230DB7ED%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2217%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22%230DB7ED%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%2217%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22%230DB7ED%22%2F%3E%3Cpath%20d%3D%22M10%2035h38c2%200%204-3%206-4%201%203%200%208-3%2011-4%205-11%207-21%207-12%200-20-6-20-14z%22%20fill%3D%22%23099CEC%22%2F%3E%3C%2Fsvg%3E" vertex="1" parent="s01_card">
+          <mxGeometry x="390" y="175" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="badge_s01" value="BOTTLENECK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D93025;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" vertex="1" parent="s01_card">
+          <mxGeometry x="380" y="12" width="95" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="s02_card" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Stage 02 — AWS Batch CPU &amp;amp; GPU Spot&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;&lt;b&gt;Folder:&lt;/b&gt; 02-aws-batch/ (kodefood-* stack)&lt;br/&gt;• CPU: kodefood-ce (c6a.large)&lt;br/&gt;• GPU Spot: kodefood-gpu-ce-spot (g4dn.xlarge)&lt;br/&gt;• minvCpus=0 (scales to zero, $0 idle)&lt;br/&gt;&lt;b&gt;Next:&lt;/b&gt; Connect real portal dish photos&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#1A73E8;strokeWidth=2;dashed=0;container=1;collapsible=0;pointerEvents=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="595" y="115" width="490" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="s02_ico" value="AWS Batch&#10;Spot T4" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#FFFFFF;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.batch;" vertex="1" parent="s02_card">
+          <mxGeometry x="390" y="170" width="66" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="badge_s02" value="NEW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" vertex="1" parent="s02_card">
+          <mxGeometry x="400" y="12" width="76" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="s03_card" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Stage 03 — Upload Portal Photos to S3&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;&lt;b&gt;Folder:&lt;/b&gt; 03-s3-upload/ (03a + 03b)&lt;br/&gt;• Private S3: kodefood-menu-uploads-kodekloud&lt;br/&gt;• Vendor ID prefix: uploads/&amp;lt;vendor-id&amp;gt;/&lt;br/&gt;• boto3 upload + rollback on failure&lt;br/&gt;&lt;b&gt;Next:&lt;/b&gt; Replace 24h manual check with ML&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E8E3E;strokeWidth=2;dashed=0;container=1;collapsible=0;pointerEvents=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="115" width="490" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="s03_ico" value="Amazon S3&#10;(Tokyo)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3F8624;strokeColor=#FFFFFF;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="s03_card">
+          <mxGeometry x="390" y="170" width="66" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="badge_s03" value="NEW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" vertex="1" parent="s03_card">
+          <mxGeometry x="400" y="12" width="76" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="s04_card" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Stage 04 — CPU ML Menu Scorer (8.0 Gate)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;&lt;b&gt;Folder:&lt;/b&gt; 04-menu-scorer/ (04a CLI + 04b Portal)&lt;br/&gt;• Pillow: brightness, contrast, sharpness&lt;br/&gt;• 1.0–10.0 | &amp;gt;= 8.0 APPROVED (3h app sync)&lt;br/&gt;• Runs synchronously inside Flask on CPU&lt;br/&gt;&lt;b&gt;Problem:&lt;/b&gt; Pixels miss blurry/fake food&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF7E0;strokeColor=#E37400;strokeWidth=2;dashed=0;container=1;collapsible=0;pointerEvents=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="495" width="490" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="s04_ico" value="Pillow CPU&#10;&gt;= 8.0 Gate" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23FEF7E0%22%20stroke%3D%22%23E37400%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%23F9AB00%22%2F%3E%3Cpath%20d%3D%22M24%208v8M32%208v8M40%208v8M24%2048v8M32%2048v8M40%2048v8M8%2024h8M8%2032h8M8%2040h8M48%2024h8M48%2032h8M48%2040h8%22%20stroke%3D%22%23E37400%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" vertex="1" parent="s04_card">
+          <mxGeometry x="390" y="180" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="badge_s04" value="UPDATED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E37400;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" vertex="1" parent="s04_card">
+          <mxGeometry x="390" y="12" width="85" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="s05_card" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Stage 05 — Real CLIP Vision ML on CPU&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;&lt;b&gt;Folder:&lt;/b&gt; 05-why-gpu-clip-scorer/&lt;br/&gt;• openai/clip-vit-base-patch16 (149M params)&lt;br/&gt;• Runs inside Flask POST /update-menu&lt;br/&gt;&lt;b&gt;2 Scaling Walls:&lt;/b&gt;&lt;br/&gt;1) Sequential CPU math (~99% latency)&lt;br/&gt;2) Freezes HTTP worker for all vendors&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#D93025;strokeWidth=2;dashed=0;container=1;collapsible=0;pointerEvents=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="595" y="495" width="490" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="s05_ico" value="CLIP ViT-B/16&#10;CPU Freeze" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2252%22%20rx%3D%2210%22%20fill%3D%22%23FFF3E0%22%20stroke%3D%22%23E65100%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2220%22%20r%3D%224%22%20fill%3D%22%23E65100%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2232%22%20r%3D%224%22%20fill%3D%22%23E65100%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2244%22%20r%3D%224%22%20fill%3D%22%23E65100%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2224%22%20r%3D%224.5%22%20fill%3D%22%23FB8C00%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2240%22%20r%3D%224.5%22%20fill%3D%22%23FB8C00%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2232%22%20r%3D%225%22%20fill%3D%22%23D84315%22%2F%3E%3Cpath%20d%3D%22M22%2020l8%204M22%2032l8-8M22%2032l8%208M22%2044l8-4M38%2024l6%208M38%2040l6-8%22%20stroke%3D%22%23E65100%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E" vertex="1" parent="s05_card">
+          <mxGeometry x="388" y="180" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="badge_s05" value="BOTTLENECK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D93025;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" vertex="1" parent="s05_card">
+          <mxGeometry x="380" y="12" width="95" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="s06_card" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Stage 06 — Decoupled AWS Batch GPU (Final)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;&lt;b&gt;Folder:&lt;/b&gt; 06-clip-scorer-aws-batch/ (06a–06c)&lt;br/&gt;• 06a: CodeBuild (keyless IAM) -&amp;gt; ECR&lt;br/&gt;• 06b: kodefood-clip-* Spot (g4dn, 12288 MiB)&lt;br/&gt;• 06c: Thin Portal submits in &amp;lt;1s&lt;br/&gt;• GPU ~0.03s/photo -&amp;gt; S3 scores.json&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E8E3E;strokeWidth=2;dashed=0;container=1;collapsible=0;pointerEvents=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="495" width="490" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="s06_ico" value="Tesla T4&#10;~0.03s/img" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%2210%22%20y%3D%2214%22%20width%3D%2244%22%20height%3D%2236%22%20rx%3D%225%22%20fill%3D%22%23E6F4EA%22%20stroke%3D%22%23137333%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2221%22%20width%3D%2214%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22%2334A853%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2221%22%20width%3D%2212%22%20height%3D%2210%22%20rx%3D%222%22%20fill%3D%22%2381C995%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2233%22%20width%3D%2212%22%20height%3D%2210%22%20rx%3D%222%22%20fill%3D%22%2381C995%22%2F%3E%3Cpath%20d%3D%22M18%2050v6M26%2050v6M34%2050v6M42%2050v6M18%208v6M26%208v6M34%208v6M42%208v6%22%20stroke%3D%22%23137333%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" vertex="1" parent="s06_card">
+          <mxGeometry x="390" y="180" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="badge_s06" value="NEW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" vertex="1" parent="s06_card">
+          <mxGeometry x="400" y="12" width="76" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_11" value="Need scalable&#10;cloud compute" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A73E8;strokeWidth=2;dashed=0;fontColor=#1A73E8;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s01_card" target="s02_card">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_12" value="Move photos&#10;off local disk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E8E3E;strokeWidth=2;dashed=0;fontColor=#1E8E3E;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s02_card" target="s03_card">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_13" value="Automate review&#10;24h -&gt; 3h" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E37400;strokeWidth=2;dashed=0;fontColor=#E37400;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s03_card" target="s04_card">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_14" value="Upgrade to&#10;Vision Transformer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D93025;strokeWidth=2;dashed=0;fontColor=#D93025;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s04_card" target="s05_card">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_15" value="Decouple ML&#10;to Batch GPU" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E8E3E;strokeWidth=2;dashed=0;fontColor=#1E8E3E;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s05_card" target="s06_card">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#DADCE0;arcSize=8;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="898" width="1640" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_lbl" value="&lt;b&gt;LEGEND:&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#3C4043;fontSize=11;" vertex="1" parent="legend_bg">
+          <mxGeometry x="12" y="8" width="72" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_0" value="NEW in this stage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E8E3E;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="92" y="8" width="147" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_1" value="UPDATED from prior stage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF7E0;strokeColor=#E37400;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="253" y="8" width="196" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_2" value="BOTTLENECK / Risk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#D93025;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="463" y="8" width="147" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_3" value="Solid Arrow = Sync Call" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="624" y="8" width="189" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_4" value="Dashed Arrow = Async / Manual" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5F6368;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="827" y="8" width="231" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

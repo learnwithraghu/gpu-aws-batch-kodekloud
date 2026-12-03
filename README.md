@@ -1,6 +1,6 @@
 # KodeFood on AWS Batch
 
-Six parts. Full course syllabus (all sections, videos, demos, and labs): [syllabus.md](syllabus.md).
+Six parts. Full course syllabus (all sections, videos, demos, and labs): [syllabus.md](syllabus.md). Stage-by-stage architecture diagrams (`draw.io`): [`diagrams/`](diagrams/README.md).
 
 **[01 — Restaurant portal](01-restaurant-portal/)** is the back office a restaurant uses today. Staff upload a dish photo, type the name of that photo, and choose **Update our menu**. The page tells them someone from the menu team will review it and update the menu within 24 hours. It runs in Docker — see its README for cleanup, build, and run commands.
 

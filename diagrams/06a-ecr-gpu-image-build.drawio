@@ -1,0 +1,111 @@
+<mxfile host="65bd71144e">
+    <diagram id="stage-06a-ecr-build" name="06a - Packaging GPU CLIP Scorer &amp; Pushing to ECR">
+        <mxGraphModel dx="255" dy="233" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="919" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="hdr_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=#232F3E;arcSize=8;container=1;collapsible=0;pointerEvents=0;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="20" width="1560" height="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="hdr_title" value="&lt;b&gt;Stage 06a — Building the GPU CLIP Scorer via Keyless AWS CodeBuild &amp;amp; Pushing to ECR&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontColor=#FFFFFF;fontSize=16;" parent="hdr_bg" vertex="1">
+                    <mxGeometry x="16" y="6" width="1230" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="hdr_sub" value="Source: 06-clip-scorer-aws-batch/06a-clip-scorer-image/ | Native x86_64 CodeBuild (zero AWS keys) with pre-baked CLIP weights" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontColor=#D5DBDB;fontSize=11;" parent="hdr_bg" vertex="1">
+                    <mxGeometry x="16" y="34" width="1230" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="hdr_pill" value="&lt;b&gt;Cold Start Model Load: ~1s&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=11;arcSize=18;" parent="hdr_bg" vertex="1">
+                    <mxGeometry x="1260" y="13" width="280" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="gh_repo" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Public GitHub Repo (06a-clip-scorer-image/)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;&lt;code&gt;https://github.com/learnwithraghu/gpu-aws-batch-kodekloud.git&lt;/code&gt; (branch: &lt;code&gt;main&lt;/code&gt;)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#0DB7ED;strokeWidth=2;dashed=0;container=1;collapsible=0;pointerEvents=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="110" width="500" height="570" as="geometry"/>
+                </mxCell>
+                <mxCell id="badge_n_build" value="NEW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" parent="gh_repo" vertex="1">
+                    <mxGeometry x="405" y="12" width="80" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="dockerfile_ico" value="Dockerfile&#10;CUDA + CLIP (~600 MB)" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2256%22%20height%3D%2256%22%20rx%3D%2210%22%20fill%3D%22%23EAF4FC%22%20stroke%3D%22%230DB7ED%22%20stroke-width%3D%222.5%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2226%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22%230DB7ED%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2226%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22%230DB7ED%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%2226%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22%230DB7ED%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2217%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22%230DB7ED%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%2217%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22%230DB7ED%22%2F%3E%3Cpath%20d%3D%22M10%2035h38c2%200%204-3%206-4%201%203%200%208-3%2011-4%205-11%207-21%207-12%200-20-6-20-14z%22%20fill%3D%22%23099CEC%22%2F%3E%3C%2Fsvg%3E" parent="gh_repo" vertex="1">
+                    <mxGeometry x="60" y="95" width="64" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="buildspec_ico" value="buildspec.yml&#10;STS ECR login + push" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2252%22%20rx%3D%2210%22%20fill%3D%22%23FFF3E0%22%20stroke%3D%22%23E65100%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2220%22%20r%3D%224%22%20fill%3D%22%23E65100%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2232%22%20r%3D%224%22%20fill%3D%22%23E65100%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2244%22%20r%3D%224%22%20fill%3D%22%23E65100%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2224%22%20r%3D%224.5%22%20fill%3D%22%23FB8C00%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2240%22%20r%3D%224.5%22%20fill%3D%22%23FB8C00%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2232%22%20r%3D%225%22%20fill%3D%22%23D84315%22%2F%3E%3Cpath%20d%3D%22M22%2020l8%204M22%2032l8-8M22%2032l8%208M22%2044l8-4M38%2024l6%208M38%2040l6-8%22%20stroke%3D%22%23E65100%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E" parent="gh_repo" vertex="1">
+                    <mxGeometry x="218" y="95" width="64" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="scorer_code" value="/app/score_menu.py&#10;Writes scores.json" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2252%22%20rx%3D%2210%22%20fill%3D%22%23EEF7F2%22%20stroke%3D%22%231E8E3E%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M25%2014h14M28%2014v12l-11%2020c-1%202%200%204%202%204h26c2%200%203-2%202-4L36%2026V14%22%20fill%3D%22none%22%20stroke%3D%22%231E8E3E%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21%2040h22l4%208H17z%22%20fill%3D%22%2334A853%22%20opacity%3D%220.35%22%2F%3E%3C%2Fsvg%3E" parent="gh_repo" vertex="1">
+                    <mxGeometry x="376" y="95" width="64" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="base_img" value="&lt;b&gt;&lt;font color='#232F3E'&gt;CUDA Base &amp;amp; Runtime Contract&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;• &lt;b&gt;Base:&lt;/b&gt; &lt;code&gt;pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime&lt;/code&gt;&lt;br/&gt;• &lt;b&gt;Pre-baked:&lt;/b&gt; &lt;code&gt;openai/clip-vit-base-patch16&lt;/code&gt; (~600 MB)&lt;br/&gt;• &lt;b&gt;Env Vars:&lt;/b&gt; &lt;code&gt;S3_BUCKET&lt;/code&gt;, &lt;code&gt;S3_PREFIX&lt;/code&gt;, &lt;code&gt;VENDOR_ID&lt;/code&gt;, &lt;code&gt;AWS_REGION&lt;/code&gt;&lt;br/&gt;• Same image works for manual tests (&lt;b&gt;06b&lt;/b&gt;) and portal runs (&lt;b&gt;06c&lt;/b&gt;).&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E8E3E;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" parent="gh_repo" vertex="1">
+                    <mxGeometry x="30" y="240" width="440" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="local_alt" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Option 2 Fallback: Local Docker Build&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;&lt;code&gt;docker build --platform linux/amd64&lt;/code&gt; + &lt;code&gt;docker push&lt;/code&gt; works locally too, but uploads ~7 GB over your laptop uplink.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF7E0;strokeColor=#E37400;strokeWidth=1.5;dashed=1;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" parent="gh_repo" vertex="1">
+                    <mxGeometry x="30" y="450" width="440" height="95" as="geometry"/>
+                </mxCell>
+                <mxCell id="aws_cloud" value="AWS Cloud" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=#FAFAFA;verticalAlign=top;align=left;spacingLeft=34;spacingTop=4;fontColor=#232F3E;fontStyle=1;fontSize=11;dashed=0;html=1;whiteSpace=wrap;container=1;collapsible=0;pointerEvents=0;" parent="1" vertex="1">
+                    <mxGeometry x="580" y="110" width="980" height="570" as="geometry"/>
+                </mxCell>
+                <mxCell id="aws_region" value="Region: ap-northeast-1 (Tokyo)" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=#F4FBFB;verticalAlign=top;align=left;spacingLeft=34;spacingTop=4;fontColor=#147EBA;fontStyle=1;fontSize=11;dashed=1;html=1;whiteSpace=wrap;container=1;collapsible=0;pointerEvents=0;" parent="aws_cloud" vertex="1">
+                    <mxGeometry x="25" y="40" width="930" height="510" as="geometry"/>
+                </mxCell>
+                <mxCell id="badge_n_cb" value="NEW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" parent="aws_region" vertex="1">
+                    <mxGeometry x="145" y="45" width="70" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="cb_project" value="AWS CodeBuild&#10;kodefood-clip-scorer-build&#10;standard:7.0 (x86_64, Privileged)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=#FFFFFF;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.codebuild;" parent="aws_region" vertex="1">
+                    <mxGeometry x="147" y="75" width="66" height="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="cb_iam_role" value="IAM Service Role&#10;kodefood-clip-codebuild-role&#10;(Temp STS creds, 0 keys)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#FFFFFF;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.iam;" parent="aws_region" vertex="1">
+                    <mxGeometry x="417" y="75" width="66" height="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="badge_n_ecr" value="NEW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" parent="aws_region" vertex="1">
+                    <mxGeometry x="700" y="45" width="70" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="ecr_repo" value="Amazon ECR Repository&#10;kodefood-clip-scorer:latest&#10;&lt;account-id&gt;.dkr.ecr.ap-northeast-1.amazonaws.com" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#FFFFFF;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecr;" parent="aws_region" vertex="1">
+                    <mxGeometry x="702" y="75" width="66" height="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="cw_logs" value="CloudWatch Logs&#10;/aws/codebuild/&#10;kodefood-clip-scorer-build" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#FFFFFF;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" parent="aws_region" vertex="1">
+                    <mxGeometry x="147" y="315" width="66" height="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="ecr_benefit" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Why CodeBuild + Pre-Baked CLIP Weights?&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;• &lt;b&gt;AWS Backbone Push:&lt;/b&gt; Builds natively on &lt;code&gt;BUILD_GENERAL1_MEDIUM&lt;/code&gt; (x86_64) in Tokyo and pushes ~7 GB to ECR in ~2–3 min.&lt;br/&gt;• &lt;b&gt;Fast Spot Cold Starts:&lt;/b&gt; Spot &lt;code&gt;g4dn.xlarge&lt;/code&gt; nodes start fresh from zero (&lt;code&gt;minvCpus=0&lt;/code&gt;) and load pre-baked weights from disk to CUDA VRAM in &lt;b&gt;~1 second&lt;/b&gt;.&lt;br/&gt;• &lt;b&gt;Local Docker Layer Cache:&lt;/b&gt; Rebuilds after &lt;code&gt;score_menu.py&lt;/code&gt; edits reuse cached PyTorch/CLIP layers.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E8E3E;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" parent="aws_region" vertex="1">
+                    <mxGeometry x="330" y="280" width="560" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge_12" value="Temp STS creds&#10;(0 static keys)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DD344C;strokeWidth=2;dashed=1;fontColor=#DD344C;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" parent="aws_region" source="cb_iam_role" target="cb_project" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge_13" value="2. docker build + push&#10;:latest (internal AWS)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ED7100;strokeWidth=2;dashed=0;fontColor=#ED7100;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" parent="aws_region" source="cb_project" target="ecr_repo" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="180" y="210"/>
+                            <mxPoint x="735" y="210"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge_14" value="Build logs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E7157B;strokeWidth=2;dashed=1;fontColor=#E7157B;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" parent="aws_region" source="cb_project" target="cw_logs" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="bottom_06a" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Zero Stored AWS Keys &amp;amp; Native x86_64 Architecture&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;CodeBuild assumes &lt;code&gt;kodefood-clip-codebuild-role&lt;/code&gt; via temporary STS credentials (no &lt;code&gt;AKIA&lt;/code&gt; keys anywhere) and clones the public GitHub repo without a PAT. Running on x86_64 &lt;code&gt;aws/codebuild/standard:7.0&lt;/code&gt; avoids Apple Silicon QEMU emulation and pushes directly to same-region ECR.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#1A73E8;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="700" width="1520" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge_11" value="1. Clone public repo&#10;(no GitHub token)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0DB7ED;strokeWidth=2;dashed=0;fontColor=#0DB7ED;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" parent="1" source="buildspec_ico" target="cb_project" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#DADCE0;arcSize=8;container=1;collapsible=0;pointerEvents=0;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="858" width="1560" height="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend_lbl" value="&lt;b&gt;LEGEND:&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#3C4043;fontSize=11;" parent="legend_bg" vertex="1">
+                    <mxGeometry x="12" y="8" width="72" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend_item_0" value="NEW in this stage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E8E3E;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" parent="legend_bg" vertex="1">
+                    <mxGeometry x="92" y="8" width="147" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend_item_1" value="UPDATED from prior stage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF7E0;strokeColor=#E37400;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" parent="legend_bg" vertex="1">
+                    <mxGeometry x="253" y="8" width="196" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend_item_2" value="BOTTLENECK / Risk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#D93025;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" parent="legend_bg" vertex="1">
+                    <mxGeometry x="463" y="8" width="147" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend_item_3" value="Solid Arrow = Sync Call" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" parent="legend_bg" vertex="1">
+                    <mxGeometry x="624" y="8" width="189" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend_item_4" value="Dashed Arrow = Async / Manual" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5F6368;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" parent="legend_bg" vertex="1">
+                    <mxGeometry x="827" y="8" width="231" height="26" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

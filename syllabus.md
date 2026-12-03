@@ -103,7 +103,7 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 | # | Type | Topic Title | Focus |
 |---|------|-------------|-------|
 | 001 | Video (Theory) | Decoupling ML Inference from the Web App | Architecture shift from Section 05: moving PyTorch/CLIP out of Flask into S3 + AWS Batch GPU (`submit_job()` + `scores.json`). |
-| 002 | Demo | `[Demo]` Packaging the GPU CLIP Scorer and Pushing to ECR (`06a`) | Walk through `06a-clip-scorer-image/` (`pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime`, pre-baked weights, `S3_BUCKET`/`S3_PREFIX`/`VENDOR_ID` env vars) and push to ECR. |
+| 002 | Demo | `[Demo]` Packaging the GPU CLIP Scorer and Pushing to ECR (`06a`) | Walk through `06a-clip-scorer-image/` (`pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime`, pre-baked weights, `S3_BUCKET`/`S3_PREFIX`/`VENDOR_ID` env vars) and build/push to ECR via keyless AWS CodeBuild (`buildspec.yml`, `kodefood-clip-codebuild-role`). |
 | 003 | Demo | `[Demo]` Setting Up the AWS Batch GPU Stack (`06b`) | Create `kodefood-clip-batch-job-role`, `kodefood-clip-gpu-ce-spot` (`g4dn.xlarge`, `minvCpus=0`), `kodefood-clip-gpu-queue`, and `kodefood-clip-scorer-job` (`12288 MiB`, 1 GPU). |
 | 004 | Demo | `[Demo]` Running a GPU Batch Job and Reading CloudWatch Logs | Submit a manual test job, watch `RUNNABLE -> SUCCEEDED`, and compare Tesla T4 CloudWatch timings (`CUDA CLIP: ~0.03s/photo`) against Section 05 CPU logs. |
 | 005 | Demo | `[Demo]` Triggering AWS Batch GPU from the Restaurant Portal (`06c`) | Run `06c-restaurant-portal-batch/app.py`, upload photos, observe instant `< 1s` submit, and click **Refresh status** once Batch finishes to display scores. |

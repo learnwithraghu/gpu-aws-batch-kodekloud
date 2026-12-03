@@ -38,4 +38,8 @@ commit them.
 
 Lecture transcripts, video scripts, demo scripts, and lab runbooks follow [`.agents/skills/tone/SKILL.md`](.agents/skills/tone/SKILL.md).
 
+Stage-by-stage architecture diagrams follow [`.agents/skills/diagrams/SKILL.md`](.agents/skills/diagrams/SKILL.md).
+
 Master course syllabus lives in [`syllabus.md`](syllabus.md). Whenever any change affects a section title, or adds, removes, renames, or reorders a video, demo, lab, topic, or section, update `syllabus.md` (and any matching `TOPICS.md`) in the same turn.
+
+Stage-by-stage architecture diagrams live in [`diagrams/`](diagrams/) (index and sync matrix in [`diagrams/README.md`](diagrams/README.md)). Whenever any change alters architecture, AWS resource names, S3 buckets/prefixes, IAM roles, container images, ports, instance types, Batch queues/CEs/job definitions, or adds/removes/reorders a stage, update the affected `diagrams/*.drawio` file(s) (plus `diagrams/00-course-evolution-overview.drawio` and `diagrams/README.md`) in the same turn and run `python3 diagrams/scripts/validate_diagrams.py`.

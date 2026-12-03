@@ -1,0 +1,40 @@
+version: 0.2
+
+env:
+  shell: bash
+  variables:
+    REPO_NAME: "kodefood-clip-scorer"
+    IMAGE_TAG: "latest"
+
+phases:
+  pre_build:
+    commands:
+      - set -euo pipefail
+      - AWS_REGION="${AWS_DEFAULT_REGION:-ap-northeast-1}"
+      - ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+      - ECR_REGISTRY="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+      - IMAGE_URI="${ECR_REGISTRY}/${REPO_NAME}:${IMAGE_TAG}"
+      - |
+        cat <<EOF > /tmp/build.env
+        export AWS_REGION="${AWS_REGION}"
+        export ACCOUNT_ID="${ACCOUNT_ID}"
+        export ECR_REGISTRY="${ECR_REGISTRY}"
+        export IMAGE_URI="${IMAGE_URI}"
+        EOF
+      - source /tmp/build.env
+      - echo "Logging in to Amazon ECR (${ECR_REGISTRY}) using CodeBuild IAM role..."
+      - aws ecr get-login-password --region "${AWS_REGION}" | docker login --username AWS --password-stdin "${ECR_REGISTRY}"
+  build:
+    commands:
+      - set -euo pipefail
+      - source /tmp/build.env
+      - echo "Building ${IMAGE_URI} natively on $(uname -m)..."
+      - docker build -t "${REPO_NAME}:${IMAGE_TAG}" 06-clip-scorer-aws-batch/06a-clip-scorer-image
+      - docker tag "${REPO_NAME}:${IMAGE_TAG}" "${IMAGE_URI}"
+  post_build:
+    commands:
+      - set -euo pipefail
+      - source /tmp/build.env
+      - echo "Pushing ${IMAGE_URI} to Amazon ECR..."
+      - docker push "${IMAGE_URI}"
+      - echo "Successfully pushed ${IMAGE_URI}"

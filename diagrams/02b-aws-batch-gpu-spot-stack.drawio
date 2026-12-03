@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T12:00:00.000Z" agent="KodeFood Architecture Builder" version="24.7.17" type="device">
+  <diagram id="stage-02b-batch-gpu" name="02b - AWS Batch GPU Spot Stack (g4dn.xlarge)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hdr_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=#232F3E;arcSize=8;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1640" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_title" value="&lt;b&gt;Stage 02b — AWS Batch GPU Spot Stack (NVIDIA Tesla T4 Smoke Test)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontColor=#FFFFFF;fontSize=16;" vertex="1" parent="hdr_bg">
+          <mxGeometry x="16" y="6" width="1310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_sub" value="Source: 02-aws-batch/ (Steps 06–08) | Add Spot GPU pool kodefood-gpu-ce-spot alongside CPU stack and verify nvidia-smi" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontColor=#D5DBDB;fontSize=11;" vertex="1" parent="hdr_bg">
+          <mxGeometry x="16" y="34" width="1310" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_pill" value="&lt;b&gt;Spot T4 GPU | minvCpus = 0&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=11;arcSize=18;" vertex="1" parent="hdr_bg">
+          <mxGeometry x="1340" y="13" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cli_user" value="Learner / AWS Console&#10;Submit GPU Smoke Job" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%2252%22%20height%3D%2244%22%20rx%3D%227%22%20fill%3D%22%23202124%22%20stroke%3D%22%235F6368%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M16%2024l10%208-10%208%22%20fill%3D%22none%22%20stroke%3D%22%2334A853%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%2230%22%20y1%3D%2240%22%20x2%3D%2246%22%20y2%3D%2240%22%20stroke%3D%22%238AB4F8%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" vertex="1" parent="1">
+          <mxGeometry x="125" y="250" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="cpu_ref" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Existing CPU Stack (02a Reference)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;kodefood-ce + kodefood-queue + kodefood-job&lt;br/&gt;Kept untouched — GPU gets its own pool &amp;amp; queue.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#5F6368;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="295" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="badge_ref_cpu" value="REFERENCE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5F6368;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="230" y="525" width="95" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_cloud" value="AWS Cloud" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=#FAFAFA;verticalAlign=top;align=left;spacingLeft=34;spacingTop=4;fontColor=#232F3E;fontStyle=1;fontSize=11;dashed=0;html=1;whiteSpace=wrap;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="370" y="105" width="1270" height="635" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_region" value="Region: Asia Pacific (Tokyo) — ap-northeast-1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=#F4FBFB;verticalAlign=top;align=left;spacingLeft=34;spacingTop=4;fontColor=#147EBA;fontStyle=1;fontSize=11;dashed=1;html=1;whiteSpace=wrap;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="20" y="40" width="1230" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="badge_b_gq" value="NEW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" vertex="1" parent="aws_region">
+          <mxGeometry x="55" y="50" width="70" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="gpu_q" value="GPU Job Queue&#10;kodefood-gpu-queue&#10;(Priority 1)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#FFFFFF;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.batch;" vertex="1" parent="aws_region">
+          <mxGeometry x="60" y="75" width="66" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="badge_b_gjd" value="NEW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" vertex="1" parent="aws_region">
+          <mxGeometry x="235" y="50" width="70" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="gpu_jd" value="GPU Job Definition&#10;kodefood-gpu-job&#10;1 vCPU · 1024 MiB · 1 GPU" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#FFFFFF;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.batch;" vertex="1" parent="aws_region">
+          <mxGeometry x="235" y="75" width="66" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="jd_cmd" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Container Image &amp;amp; Command&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;Image: &lt;b&gt;nvidia/cuda:12.6.3-runtime-ubuntu22.04&lt;/b&gt;&lt;br/&gt;Cmd: &lt;code&gt;[&quot;nvidia-smi&quot;]&lt;/code&gt;&lt;br/&gt;No Job Role needed (no S3 call yet).&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#ED7100;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="aws_region">
+          <mxGeometry x="40" y="245" width="345" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="cw_logs" value="CloudWatch Logs&#10;/aws/batch/job&#10;(prefix: kodefood-gpu)&#10;Verifies: Tesla T4" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#FFFFFF;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" vertex="1" parent="aws_region">
+          <mxGeometry x="165" y="395" width="66" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" value="VPC: vpc-3f0b1a58" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#8C4FFF;fillColor=#F8F5FF;verticalAlign=top;align=left;spacingLeft=34;spacingTop=4;fontColor=#8C4FFF;fontStyle=1;fontSize=11;dashed=0;html=1;whiteSpace=wrap;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="aws_region">
+          <mxGeometry x="415" y="45" width="790" height="505" as="geometry" />
+        </mxCell>
+        <mxCell id="subnet" value="Public Subnet: subnet-b560b3fd (ap-northeast-1a)" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#248814;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=34;spacingTop=4;fontColor=#248814;fontStyle=1;fontSize=11;dashed=0;html=1;whiteSpace=wrap;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="vpc">
+          <mxGeometry x="25" y="45" width="740" height="435" as="geometry" />
+        </mxCell>
+        <mxCell id="sg" value="Security Group: sg-bd00e4f5" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#DD344C;fillColor=none;verticalAlign=top;align=left;spacingLeft=34;spacingTop=4;fontColor=#DD344C;fontStyle=1;fontSize=11;dashed=1;html=1;whiteSpace=wrap;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="subnet">
+          <mxGeometry x="25" y="45" width="690" height="365" as="geometry" />
+        </mxCell>
+        <mxCell id="badge_b_gce" value="NEW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" vertex="1" parent="sg">
+          <mxGeometry x="110" y="45" width="70" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="gpu_ce" value="Spot Compute Env: kodefood-gpu-ce-spot&#10;EC2 SPOT · SPOT_CAPACITY_OPTIMIZED&#10;g4dn.xlarge · ECS_AL2023_NVIDIA · min 0 / max 4" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#FFFFFF;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="sg">
+          <mxGeometry x="110" y="75" width="66" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="t4_gpu" value="NVIDIA Tesla T4&#10;(16 GiB VRAM · 4 vCPU)&#10;CUDA Drivers via GPU AMI" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%2210%22%20y%3D%2214%22%20width%3D%2244%22%20height%3D%2236%22%20rx%3D%225%22%20fill%3D%22%23E6F4EA%22%20stroke%3D%22%23137333%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2221%22%20width%3D%2214%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22%2334A853%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2221%22%20width%3D%2212%22%20height%3D%2210%22%20rx%3D%222%22%20fill%3D%22%2381C995%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2233%22%20width%3D%2212%22%20height%3D%2210%22%20rx%3D%222%22%20fill%3D%22%2381C995%22%2F%3E%3Cpath%20d%3D%22M18%2050v6M26%2050v6M34%2050v6M42%2050v6M18%208v6M26%208v6M34%208v6M42%208v6%22%20stroke%3D%22%23137333%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" vertex="1" parent="sg">
+          <mxGeometry x="450" y="75" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="pitfall_spot" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Why Spot? (Quota Rule)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;Spot G/VT Quota (&lt;b&gt;L-3819A6DF&lt;/b&gt;) = &lt;b&gt;8 vCPUs&lt;/b&gt;.&lt;br/&gt;On-Demand G/VT Quota (&lt;b&gt;L-DB2E81BA&lt;/b&gt;) is often &lt;b&gt;0&lt;/b&gt; (jobs sit RUNNABLE forever).&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E8E3E;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="sg">
+          <mxGeometry x="30" y="235" width="310" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="pitfall_mem" value="&lt;b&gt;&lt;font color='#C5221F'&gt;Critical Memory Rule (g4dn.xlarge)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;ECS reserves OS RAM on 16 GiB hosts.&lt;br/&gt;Asking for &lt;b&gt;16384 MiB&lt;/b&gt; triggers &lt;b&gt;MISCONFIGURATION&lt;/b&gt;; keep GPU jobs &amp;lt;= &lt;b&gt;12288 MiB&lt;/b&gt;.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#D93025;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="sg">
+          <mxGeometry x="360" y="235" width="305" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_11" value="1. Submit kodefood-gpu-smoke-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A73E8;strokeWidth=2;dashed=0;fontColor=#1A73E8;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cli_user" target="gpu_q">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_12" value="2. Request 1 GPU" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ED7100;strokeWidth=2;dashed=0;fontColor=#ED7100;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="aws_region" source="gpu_q" target="gpu_jd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_13" value="3. Provision Spot g4dn.xlarge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E8E3E;strokeWidth=2;dashed=0;fontColor=#1E8E3E;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="aws_region" source="gpu_jd" target="gpu_ce">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_14" value="4. Run nvidia-smi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E8E3E;strokeWidth=2;dashed=0;fontColor=#1E8E3E;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="sg" source="gpu_ce" target="t4_gpu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_15" value="5. Confirm Tesla T4 in logs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E7157B;strokeWidth=2;dashed=1;dashPattern=6 4;fontColor=#E7157B;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="aws_region" source="t4_gpu" target="cw_logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cleanup_note" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Step 09 Safe Cleanup&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;Tear down only &lt;b&gt;kodefood-*&lt;/b&gt; (Queue -&amp;gt; CE -&amp;gt; Job Def) when finished with Section 02; never delete &lt;b&gt;gpu-teaching-*&lt;/b&gt;.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF7E0;strokeColor=#E37400;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="760" width="1600" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#DADCE0;arcSize=8;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="898" width="1640" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_lbl" value="&lt;b&gt;LEGEND:&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#3C4043;fontSize=11;" vertex="1" parent="legend_bg">
+          <mxGeometry x="12" y="8" width="72" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_0" value="NEW in this stage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E8E3E;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="92" y="8" width="147" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_1" value="UPDATED from prior stage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF7E0;strokeColor=#E37400;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="253" y="8" width="196" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_2" value="BOTTLENECK / Risk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#D93025;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="463" y="8" width="147" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_3" value="Solid Arrow = Sync Call" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="624" y="8" width="189" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_4" value="Dashed Arrow = Async / Manual" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5F6368;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="827" y="8" width="231" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

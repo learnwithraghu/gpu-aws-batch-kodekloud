@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T12:00:00.000Z" agent="KodeFood Architecture Builder" version="24.7.17" type="device">
+  <diagram id="stage-04b-portal-scorer" name="04b - Portal with Instant S3 CPU Scoring">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hdr_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=#232F3E;arcSize=8;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1560" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_title" value="&lt;b&gt;Stage 04b — Instant S3-Backed Menu Scoring in the Restaurant Portal&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontColor=#FFFFFF;fontSize=16;" vertex="1" parent="hdr_bg">
+          <mxGeometry x="16" y="6" width="1230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_sub" value="Source: 04-menu-scorer/04b-restaurant-portal-scorer/ | Synchronous Pillow CPU scoring inside Flask" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontColor=#D5DBDB;fontSize=11;" vertex="1" parent="hdr_bg">
+          <mxGeometry x="16" y="34" width="1230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_pill" value="&lt;b&gt;SLA: 24h -&amp;gt; 3h Auto-Reflect&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E37400;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=11;arcSize=18;" vertex="1" parent="hdr_bg">
+          <mxGeometry x="1260" y="13" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="staff" value="Restaurant Staff&#10;Browser (:8000)" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%2252%22%20height%3D%2244%22%20rx%3D%226%22%20fill%3D%22%23E8F0FE%22%20stroke%3D%22%231A73E8%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%2252%22%20height%3D%2212%22%20rx%3D%224%22%20fill%3D%22%231A73E8%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2233%22%20r%3D%226%22%20fill%3D%22%231A73E8%22%2F%3E%3Cpath%20d%3D%22M20%2049c0-6%205.4-10%2012-10s12%204%2012%2010%22%20fill%3D%22none%22%20stroke%3D%22%231A73E8%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" vertex="1" parent="1">
+          <mxGeometry x="90" y="290" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="portal_04b" value="&lt;b&gt;&lt;font color='#232F3E'&gt;04b-restaurant-portal-scorer (Flask + Scorer)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;Combines 03b S3 upload with 04a CPU Pillow scorer inside one Flask app&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF7E0;strokeColor=#E37400;strokeWidth=2;dashed=0;container=1;collapsible=0;pointerEvents=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="335" y="140" width="450" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="badge_u_04b" value="UPDATED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E37400;strokeColor=#FFFFFF;strokeWidth=1;fontColor=#FFFFFF;fontSize=9;fontStyle=1;arcSize=50;" vertex="1" parent="portal_04b">
+          <mxGeometry x="345" y="12" width="88" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="flask_app" value="Flask Portal (app.py)&#10;POST /update-menu" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2252%22%20rx%3D%2210%22%20fill%3D%22%23EEF7F2%22%20stroke%3D%22%231E8E3E%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M25%2014h14M28%2014v12l-11%2020c-1%202%200%204%202%204h26c2%200%203-2%202-4L36%2026V14%22%20fill%3D%22none%22%20stroke%3D%22%231E8E3E%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21%2040h22l4%208H17z%22%20fill%3D%22%2334A853%22%20opacity%3D%220.35%22%2F%3E%3C%2Fsvg%3E" vertex="1" parent="portal_04b">
+          <mxGeometry x="60" y="105" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="scorer_cpu" value="score_menu.py (CPU)&#10;8.0 Quality Gate" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23FEF7E0%22%20stroke%3D%22%23E37400%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%23F9AB00%22%2F%3E%3Cpath%20d%3D%22M24%208v8M32%208v8M40%208v8M24%2048v8M32%2048v8M40%2048v8M8%2024h8M8%2032h8M8%2040h8M48%2024h8M48%2032h8M48%2040h8%22%20stroke%3D%22%23E37400%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" vertex="1" parent="portal_04b">
+          <mxGeometry x="285" y="105" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="sync_warn" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Synchronous Coupling&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;HTTP worker waits while Flask:&lt;br/&gt;1) Uploads batch to S3&lt;br/&gt;2) Reads each image back from S3&lt;br/&gt;3) Scores sequentially on CPU&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E37400;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="portal_04b">
+          <mxGeometry x="40" y="290" width="370" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_cloud" value="AWS Cloud (ap-northeast-1)" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=#FAFAFA;verticalAlign=top;align=left;spacingLeft=34;spacingTop=4;fontColor=#232F3E;fontStyle=1;fontSize=11;dashed=0;html=1;whiteSpace=wrap;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="840" y="140" width="320" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_bkt" value="Amazon S3&#10;kodefood-menu-uploads-kodekloud&#10;uploads/&lt;vendor-id&gt;/" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3F8624;strokeColor=#FFFFFF;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bucket;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="125" y="100" width="66" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_io_note" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Write -&amp;gt; Read-Back&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;Ensures S3 persistence is verified before scoring.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3F8624;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="35" y="320" width="250" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_badges" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Instant Browser Result Badges&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;• &lt;b&gt;APPROVED · 10.0/10&lt;/b&gt; -&gt; Reflects in KodeFood app within &lt;b&gt;3 hours&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;REJECTED · 7.0/10&lt;/b&gt; -&gt; Immediate retake prompt&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E8E3E;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="175" width="345" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="cust_app" value="KodeFood App&#10;(3-Hour Sync)" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontColor=#232F3E;fontSize=11;fontStyle=1;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%2218%22%20y%3D%226%22%20width%3D%2228%22%20height%3D%2252%22%20rx%3D%225%22%20fill%3D%22%23F3E8FD%22%20stroke%3D%22%237B1FA2%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%2227%22%20y1%3D%2212%22%20x2%3D%2237%22%20y2%3D%2212%22%20stroke%3D%22%237B1FA2%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2218%22%20width%3D%2220%22%20height%3D%2228%22%20rx%3D%222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%237B1FA2%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2252%22%20r%3D%222.5%22%20fill%3D%22%237B1FA2%22%2F%3E%3C%2Fsvg%3E" vertex="1" parent="1">
+          <mxGeometry x="1355" y="420" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="bottom_04b" value="&lt;b&gt;&lt;font color='#232F3E'&gt;Progress &amp;amp; Next Bottleneck&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px' color='#37474F'&gt;Great UX win (24h human wait -&amp;gt; instant badge + 3h app sync). Next in Stage 05: swapping Pillow for real deep learning (CLIP ViT-B/16) exposes why synchronous CPU Flask cannot scale.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#1A73E8;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="680" width="1520" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_11" value="1. Submit dishes&#10;+ Vendor ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A73E8;strokeWidth=2;dashed=0;fontColor=#1A73E8;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="staff" target="flask_app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_12" value="2. PutObject batch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F8624;strokeWidth=2;dashed=0;fontColor=#3F8624;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="flask_app" target="s3_bkt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_13" value="3. GetObject read-back" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F8624;strokeWidth=2;dashed=0;fontColor=#3F8624;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3_bkt" target="scorer_cpu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_14" value="4. Render badges" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E37400;strokeWidth=2;dashed=0;fontColor=#E37400;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="scorer_cpu" target="ui_badges">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_15" value="5. Approved -&gt; 3h sync" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E8E3E;strokeWidth=2;dashed=1;dashPattern=6 4;fontColor=#1E8E3E;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ui_badges" target="cust_app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#DADCE0;arcSize=8;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="858" width="1560" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_lbl" value="&lt;b&gt;LEGEND:&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#3C4043;fontSize=11;" vertex="1" parent="legend_bg">
+          <mxGeometry x="12" y="8" width="72" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_0" value="NEW in this stage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E8E3E;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="92" y="8" width="147" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_1" value="UPDATED from prior stage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF7E0;strokeColor=#E37400;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="253" y="8" width="196" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_2" value="BOTTLENECK / Risk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#D93025;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="463" y="8" width="147" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_3" value="Solid Arrow = Sync Call" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="624" y="8" width="189" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_item_4" value="Dashed Arrow = Async / Manual" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5F6368;fontColor=#202124;fontSize=10;fontStyle=1;arcSize=14;" vertex="1" parent="legend_bg">
+          <mxGeometry x="827" y="8" width="231" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
