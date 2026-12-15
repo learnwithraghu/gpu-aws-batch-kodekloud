@@ -25,9 +25,9 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 
 | # | Type | Topic Title | Focus |
 |---|------|-------------|-------|
-| 001 | Video (Theory) | The Course Approach | The course follows KodeFood from manual photo review through storage and scoring to GPU-backed AWS Batch, introducing each service when the workload calls for it. |
-| 002 | Video (Theory) | The KodeFood Platform | The portal, image storage, scoring process, and separate batch worker that together support vendor menu-photo review. |
-| 003 | Video (Theory) | The KodeFood Problem: Processing Vendor Images at Scale | Why manual review and synchronous CPU-based vision scoring create bottlenecks as vendor submissions grow. |
+| 001 | Video (Theory) | [The Course Approach](transcript/001/001-the-course-approach.md) | Follow the work from manual photo review through AWS Batch fundamentals, storage, scoring, the CPU bottleneck, and GPU processing. |
+| 002 | Video (Theory) | [The KodeFood Platform](transcript/001/002-the-kodefood-platform.md) | Trace the portal, image storage, scoring process, and separate batch worker, and understand why each part has a distinct responsibility. |
+| 003 | Video (Theory) | [The KodeFood Problem: Processing Vendor Images at Scale](transcript/001/003-processing-vendor-images-at-scale.md) | Explore the growing human-review queue, the limits of simple scoring, and why synchronous CPU vision work can delay the portal. |
 | 004 | Demo | `[Demo]` Building and Running the KodeFood Restaurant Portal in Docker | Build and run `01-restaurant-portal/` in Docker, upload dish photos, and observe the 24-hour Menu Catalog team confirmation. |
 | 005 | Lab | `[Lab]` Stage and Submit a Dish Photo Batch Locally | Run the portal container locally, stage sample and custom dish photos, submit a menu update, and reset the desk. |
 

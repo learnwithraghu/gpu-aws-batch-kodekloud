@@ -13,7 +13,7 @@ Transcripts are written to be read aloud by the instructor and later paired with
 
 - **Primary persona (Sections 001–008):** A calm, clear senior platform engineer guiding a junior engineer through one real production problem — **KodeFood** (processing vendor menu photos into captions and `accepted`/`rejected` catalog decisions on AWS Batch with GPUs).
 - **Section 009 variation:** A concise magazine-explainer voice — one clear global through-line (supply chain, power, geopolitics, regulations, economics) that still reconnects to the KodeFood Batch job (`RUNNABLE` in Tokyo, Spot capacity, scale-to-zero).
-- **Teaching voice:** Clear and concise, with natural energy. Explain why something matters before naming the mechanism. Use a small number of useful real-world examples or one memorable metaphor; do not introduce side topics just to add length.
+- **Teaching voice:** Clear and concise, with natural energy. Let the explanation unfold conversationally: give the learner a moment to picture the situation, build the reason for a change, and then introduce the mechanism. Use a small number of useful real-world examples or one memorable metaphor; do not introduce side topics just to add length.
 - **Linked series:** Start every spoken script with the words **"Welcome back"**. End with one short question or a brief introduction to the next part, so the videos connect. If the next part is unknown, end on a question that naturally opens the topic.
 
 ## 2. Strict Boundary by Lecture Type
@@ -28,17 +28,17 @@ Transcripts are written to be read aloud by the instructor and later paired with
 
 ## 3. Audio & Teleprompter Rules
 
-1. **Runtime ceiling:** Keep every spoken video script within **2–3 minutes**, with **390 spoken words as an absolute maximum** (about three minutes at 130 words per minute). Aim for roughly **260–340 words**; use fewer when the idea is simple. Count only spoken words, not title, metadata, or further-reading links. Never pad a script to hit a target.
+1. **Runtime ceiling:** Aim for **4–5 minutes** per spoken video script: roughly **520–600 spoken words**, with **650 words as an absolute maximum** (about five minutes at 130 words per minute). A simpler idea may need fewer words; do not pad a script. Count only spoken words, not title, metadata, or further-reading links.
 2. **Breathable paragraph layout:**
-   - Use **6–9 short paragraphs**, usually **1–3 sentences** each, with one idea per paragraph.
+   - Use **8–10 short paragraphs**, usually **1–3 sentences** each, with one idea per paragraph.
    - Write complete, natural sentences that are easy to scan and read in one take. Avoid long comma chains, dense clauses, and unexplained abbreviations.
    - Do not add timestamps, phonetic notes, stage directions, or visual cues. Use punctuation and paragraph breaks to support natural pauses.
 3. **Dynamic vocal cadence (avoid flat reading):**
-   - Mix clear setup sentences with short, punchy contrast lines that create natural emphasis:
+   - Let setup and explanation breathe, then use a short contrast line where it adds emphasis:
      - *"One folder in. One result out."*
      - *"If there is no container yet, there is no application failure yet."*
      - *"That is a data-contract problem, not a GPU problem."*
-   - Use warm, attentive energy and varied sentence length. Avoid shouting, hype, repetitive rhetorical questions, and instructions to change vocal tone.
+   - Use warm, attentive energy and varied sentence length. Avoid sounding like a checklist, abrupt topic jumps, shouting, hype, repetitive rhetorical questions, and instructions to change vocal tone.
    - Never stack a queue name, job definition, env var, and CLI command into a single spoken breath.
 
 ## 4. The 5-Beat `Video` Script Flow
@@ -67,12 +67,12 @@ These are beats, not a checklist of mandatory topics. Include only the ones need
 **Lecture#:** <NNN>
 **Sheet title:** <Exact Lecture Name from CSV>
 **Type:** Video
-**Runtime target:** 2–3 minutes maximum
+**Runtime target:** 4–5 minutes maximum
 **Topic code:** <30-char topic code from CSV>
 
 ---
 
-<Spoken teleprompter script: starts with "Welcome back"; 6–9 short paragraphs; at most 390 spoken words; ends with a short question or next-part handoff; no timestamps or subheadings in spoken body>
+<Spoken teleprompter script: starts with "Welcome back"; usually 8–10 short paragraphs; aims for 520–600 spoken words and stays below 650; ends with a short question or next-part handoff; no timestamps or subheadings in spoken body>
 
 ---
 
@@ -85,11 +85,11 @@ These are beats, not a checklist of mandatory topics. Include only the ones need
 ## 6. Pre-Finish Checklist
 
 Before saving any transcript:
-- [ ] Spoken script starts with **"Welcome back"** and is **390 words or fewer**, keeping to 2–3 minutes maximum.
+- [ ] Spoken script starts with **"Welcome back"** and aims for **4–5 minutes** (usually 520–600 words, never over 650).
 - [ ] Opens with a focused question, tension point, or symptom immediately after the greeting.
 - [ ] Contains **no** line-by-line code explanations or CLI command readouts in `Video` scripts.
 - [ ] Includes a "how companies really operate / debug this" lens.
-- [ ] Uses a small number of relevant real-world examples or metaphors; has no padding or unrelated topics.
+- [ ] Builds the idea conversationally, using a small number of relevant real-world examples or metaphors without padding or unrelated topics.
 - [ ] Paragraphs are short, easy to scan, and pass a single-take read-aloud check.
 - [ ] Ends with a short question or next-part introduction, without formulaic *"That's it here..."* phrasing.
 - [ ] Contains no timestamps, stage directions, or video-editing cues.
