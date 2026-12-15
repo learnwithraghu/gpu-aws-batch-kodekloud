@@ -26,6 +26,10 @@ Transcripts are written to be read aloud by the instructor and later paired with
 | `Demo` | Instructor console/code walkthrough | Include `## Teaching goal`, `## Before you record`, `## Demo script (spoken flow)`, `## What not to do in this demo`, and `## Checkpoint for students`. |
 | `Lab` | Learner hands-on runbook | Include `## Lab goal`, `## Prerequisites`, `## Steps`, `## Deliverable`, `## Cleanup`, and `## Common issues`. |
 
+## 2.1 Transcript Source Boundary
+
+For transcript-writing requests, use the user's prompt and `syllabus.md` for the section topic, titles, order, and supplied course context. Do not inspect application code, READMEs, infrastructure guides, diagrams, environment files, or repository history, and do not search the web to fill in the script. Avoid implementation details or claims that are not in the prompt or syllabus. If essential context is missing, keep the wording general or ask the user.
+
 ## 3. Audio & Teleprompter Rules
 
 1. **Runtime ceiling:** Aim for **4–5 minutes** per spoken video script: roughly **520–600 spoken words**, with **650 words as an absolute maximum** (about five minutes at 130 words per minute). A simpler idea may need fewer words; do not pad a script. Count only spoken words, not title, metadata, or further-reading links.
@@ -76,10 +80,9 @@ These are beats, not a checklist of mandatory topics. Include only the ones need
 
 ---
 
-## Further reading (not spoken)
+## Further reading (not spoken, optional)
 
-- [<Source Title>](<https://...>) — <short note on what this backs>
-- [<Source Title>](<https://...>) — <short note on what this backs>
+Include this section only when relevant links are supplied by the user or already present in the syllabus. Do not inspect the codebase or search for sources just to populate it.
 ```
 
 ## 6. Pre-Finish Checklist
@@ -93,7 +96,7 @@ Before saving any transcript:
 - [ ] Paragraphs are short, easy to scan, and pass a single-take read-aloud check.
 - [ ] Ends with a short question or next-part introduction, without formulaic *"That's it here..."* phrasing.
 - [ ] Contains no timestamps, stage directions, or video-editing cues.
-- [ ] `## Further reading (not spoken)` includes 2–4 real links supporting the technical and industry claims.
+- [ ] Include `## Further reading (not spoken)` only when the user or syllabus supplies relevant links; do not research additional sources for a transcript.
 - [ ] If any section/lecture title was changed or any video, demo, lab, topic, or section was added, removed, or reordered, `syllabus.md` (and the section's `TOPICS.md` if present) is updated to match.
 
 ## 7. Separate Transcript Files

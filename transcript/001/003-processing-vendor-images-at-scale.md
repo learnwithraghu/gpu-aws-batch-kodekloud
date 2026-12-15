@@ -19,20 +19,12 @@ The second part is the decision itself. A menu photo is not just a file to count
 
 More capable image analysis has its own cost. A vision model examines far more patterns than a simple measurement does, and that means more computation. So as the workload grows, the system is under pressure from two directions at once: more images to examine, and more work required for each image.
 
-Where that work runs can make the wait visible in a different way. In the course's CPU example, image scoring happens as part of the web request. The person submitting photos sees the page waiting while the application reads the images and performs the calculation. A single slow request is noticeable. Several slow requests make it harder to know whether the delay is one user's batch or a wider slowdown in the application.
+Those two pressures can reinforce each other. A larger batch means more individual images need attention. If the review also asks for a richer judgment, the work attached to each image increases too. A small delay on one photo may seem unimportant, but across a large batch it becomes part of a much longer wait.
 
-Is the menu team still reviewing earlier submissions? Is the application spending time getting the images ready? Or is the image calculation itself taking most of the time? To a restaurant waiting for an update, all three can look like the same thing: nothing is happening.
+From the restaurant's point of view, the details are invisible. Staff submit a set of photos and hope the menu is updated. They may not know whether earlier submissions are still waiting, whether an image is hard to assess, or whether the amount of analysis is simply taking longer than expected. They only experience the gap between sending the photos and seeing the result.
 
-But they are different kinds of pressure. A people-sized queue grows with incoming demand. A limited visual check may not answer the catalog's real question. And a compute-heavy model can occupy time and resources that the website also needs. Calling all of that simply "slow" hides the useful detail.
+That is why "slow" is too simple a description of the problem. The review queue can grow as more vendors arrive. A quick visual check may miss the qualities the team cares about. And richer image analysis brings a heavier workload for every photo. These pressures can appear together, which makes the scale problem feel bigger than any one slow step.
 
-As the course continues, we will observe those pressures one by one: the manual review baseline, the lightweight score, and the longer wait when a deeper model runs on CPU. Keep these questions in mind as the work grows: how many images are waiting, what kind of judgment does each need, and where is the time actually going?
+As the course continues, we will look at those pressures in order: the manual review baseline, the limits of a lightweight score, and the increased work involved in analyzing images more deeply. For now, keep the scale of the problem in view. How many images are arriving, how much judgment does each one require, and how does that waiting time feel to the people depending on the result?
 
 In the next part, we will start learning the language used to describe queued work. As we do, hold on to that last question: what does it mean for work to be waiting, and what can we learn from that state?
-
----
-
-## Further reading (not spoken)
-
-- [Why CPU Isn't Enough: CLIP scorer on CPU](../../05-why-gpu-clip-scorer/README.md) — the course's CPU workload and latency observations
-- [Hugging Face CLIP documentation](https://huggingface.co/docs/transformers/model_doc/clip) — the vision model used in the later CPU workload
-- [Flask quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) — the web application framework used in the course example
