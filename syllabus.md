@@ -14,7 +14,8 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 | **04** | Building & Integrating the ML Menu Satisfaction Scorer | [`04-menu-scorer/`](04-menu-scorer/) | 4 | 2 | 1 | 7 |
 | **05** | Why CPU Isn't Enough: Real Vision ML (CLIP) and the Case for GPUs | [`05-why-gpu-clip-scorer/`](05-why-gpu-clip-scorer/) | 3 | 2 | 1 | 6 |
 | **06** | Moving CLIP Scoring Out of the Portal into AWS Batch GPU | [`06-clip-scorer-aws-batch/`](06-clip-scorer-aws-batch/) | 1 | 4 | 1 | 6 |
-| **Total** | | | **13** | **16** | **6** | **35** |
+| **07** | GPU Fundamentals: From Silicon to Cloud | [`transcript/007/`](transcript/007/) | 6 | 0 | 0 | 6 |
+| **Total** | | | **19** | **16** | **6** | **41** |
 
 ---
 
@@ -110,3 +111,19 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 | 004 | Demo | `[Demo]` Running a GPU Batch Job and Reading CloudWatch Logs | Submit a manual test job, watch `RUNNABLE -> SUCCEEDED`, and compare Tesla T4 CloudWatch timings (`CUDA CLIP: ~0.03s/photo`) against Section 05 CPU logs. |
 | 005 | Demo | `[Demo]` Triggering AWS Batch GPU from the Restaurant Portal (`06c`) | Run `06c-restaurant-portal-batch/app.py`, upload photos, observe instant `< 1s` submit, and click **Refresh status** once Batch finishes to display scores. |
 | 006 | Lab | `[Lab]` End-to-End Portal-to-GPU Batch Run and Log Verification | Submit a multi-photo menu batch from `06c`, track the Batch job to `SUCCEEDED`, verify `[GPU RUN SUMMARY]` in `/aws/batch/job`, and confirm scores in the portal. |
+
+---
+
+## Section 07 — GPU Fundamentals: From Silicon to Cloud
+
+- **Transcripts:** [`transcript/007/`](transcript/007/)
+- **Topics:** [`07-gpu-fundamentals/TOPICS.md`](07-gpu-fundamentals/TOPICS.md)
+
+| # | Type | Topic Title | Focus |
+|---|------|-------------|-------|
+| 001 | Video (Theory) | [What Is a GPU, Really?](transcript/007/001-what-is-a-gpu-really.md) | Establish a clear mental model of what a GPU is and the role it plays in computing. |
+| 002 | Video (Theory) | [From Pixels to Processors: A GPU History](transcript/007/002-from-pixels-to-processors-a-gpu-history.md) | Trace the GPU's development from graphics-focused origins toward broader processor capabilities. |
+| 003 | Video (Theory) | [How GPUs Took Over Computing](transcript/007/003-how-gpus-took-over-computing.md) | Explain the shift that brought GPUs into a wider range of computing workloads. |
+| 004 | Video (Theory) | [CPU vs GPU: Why We Need Both](transcript/007/004-cpu-vs-gpu-why-we-need-both.md) | Compare the distinct roles of CPUs and GPUs and why systems often use both. |
+| 005 | Video (Theory) | [Inside the GPU: Hardware Explained](transcript/007/005-inside-the-gpu-hardware-explained.md) | Introduce the major hardware ideas inside a GPU and how they relate to its role as a processor. |
+| 006 | Video (Theory) | [GPUs in the Cloud](transcript/007/006-gpus-in-the-cloud.md) | Connect GPU fundamentals to cloud computing and managed access to GPU resources. |
