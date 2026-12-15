@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" modified="2026-12-03T12:00:00.000Z" agent="KodeFood Architecture Builder" version="24.7.17" type="device">
-  <diagram id="stage-01-portal" name="01 - Restaurant Portal (Manual 24h Baseline)">
+  <diagram id="stage-01-portal" name="01 - The Real-World GPU Problem">
     <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="920" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -8,7 +8,7 @@
         <mxCell id="hdr_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=#232F3E;arcSize=8;container=1;collapsible=0;pointerEvents=0;" vertex="1" parent="1">
           <mxGeometry x="20" y="20" width="1560" height="66" as="geometry" />
         </mxCell>
-        <mxCell id="hdr_title" value="&lt;b&gt;Stage 01 — The Restaurant Portal (Manual 24-Hour Review Baseline)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontColor=#FFFFFF;fontSize=16;" vertex="1" parent="hdr_bg">
+        <mxCell id="hdr_title" value="&lt;b&gt;Stage 01 — The Real-World GPU Problem&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontColor=#FFFFFF;fontSize=16;" vertex="1" parent="hdr_bg">
           <mxGeometry x="16" y="6" width="1230" height="28" as="geometry" />
         </mxCell>
         <mxCell id="hdr_sub" value="Source: 01-restaurant-portal/ | Local Docker Flask web app storing uploads on container disk for manual human review" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontColor=#D5DBDB;fontSize=11;" vertex="1" parent="hdr_bg">

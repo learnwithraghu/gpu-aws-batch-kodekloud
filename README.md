@@ -2,7 +2,7 @@
 
 Six parts. Full course syllabus (all sections, videos, demos, and labs): [syllabus.md](syllabus.md). Stage-by-stage architecture diagrams (`draw.io`): [`diagrams/`](diagrams/README.md).
 
-**[01 — Restaurant portal](01-restaurant-portal/)** is the back office a restaurant uses today. Staff upload a dish photo, type the name of that photo, and choose **Update our menu**. The page tells them someone from the menu team will review it and update the menu within 24 hours. It runs in Docker — see its README for cleanup, build, and run commands.
+**[01 — The Real-World GPU Problem](01-restaurant-portal/)** introduces the course through KodeFood's restaurant back office and the growing vendor-image review workload. The section's videos trace the path from manual review to GPU-backed batch processing; its portal demo and lab let learners stage and submit dish photos locally.
 
 **[02 — AWS Batch](02-aws-batch/)** is the console path that replaces that wait: a compute environment, a job queue, a job definition, one job, then the same three pieces again for a GPU on Spot. Each step is a folder with a click-by-click guide.
 
