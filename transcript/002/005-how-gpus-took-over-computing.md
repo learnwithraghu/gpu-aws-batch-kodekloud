@@ -1,7 +1,7 @@
-# Video 003 — How GPUs Took Over Computing
+# Video 005 — How GPUs Took Over Computing
 
-**Section:** 007 — GPU Fundamentals: From Silicon to Cloud
-**Lecture#:** 003
+**Section:** 002 — GPU Fundamentals: From Silicon to Cloud
+**Lecture#:** 005
 **Sheet title:** How GPUs Took Over Computing
 **Type:** Video
 **Runtime target:** 4–5 minutes maximum
@@ -21,7 +21,7 @@ For example, one operation that must finish before the next can begin does not e
 
 That is why companies and engineering teams look at the whole workload, not just the chip. They ask whether there is enough parallel work, whether data can reach the processor, and whether the result justifies the extra infrastructure. A slow application is not automatically a GPU problem. It might be waiting on storage, network traffic, or a step that cannot run in parallel.
 
-In KodeFood, we encountered the practical version of this question. A simple scoring method does not demand much computation. A deeper vision model asks for more. When processing those images on a CPU becomes the bottleneck, moving the model work to a GPU is a response to a specific workload shape, not a general rule that every web request should use an accelerator.
+In KodeFood, this is the exact question our team faces. A simple scoring method does not demand much computation, whereas a deeper vision model asks for much more. When processing dish images on a CPU becomes the bottleneck, moving the model work to a GPU is a response to a specific workload shape, not a general rule that every web request should use an accelerator.
 
 There is also a software side to this growth. Programs must be written or configured to use GPU computation, and systems need to move the inputs and results around the processor. The GPU does not take over simply by being present. The application, data flow, and operational environment all need to fit together.
 

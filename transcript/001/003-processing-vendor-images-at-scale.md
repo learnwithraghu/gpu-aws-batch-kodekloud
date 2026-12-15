@@ -27,4 +27,4 @@ That is why "slow" is too simple a description of the problem. The review queue 
 
 As the course continues, we will look at those pressures in order: the manual review baseline, the limits of a lightweight score, and the increased work involved in analyzing images more deeply. For now, keep the scale of the problem in view. How many images are arriving, how much judgment does each one require, and how does that waiting time feel to the people depending on the result?
 
-In the next part, we will start learning the language used to describe queued work. As we do, hold on to that last question: what does it mean for work to be waiting, and what can we learn from that state?
+Before we build any custom infrastructure to solve this, there is an obvious first question to ask. Instead of building our own scoring system, why not just send these dish photos to a hosted AI API and let it handle the work?

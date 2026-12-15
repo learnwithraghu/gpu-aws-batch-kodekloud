@@ -1,7 +1,7 @@
-# Video 001 — What Is a GPU, Really?
+# Video 003 — What Is a GPU, Really?
 
-**Section:** 007 — GPU Fundamentals: From Silicon to Cloud
-**Lecture#:** 001
+**Section:** 002 — GPU Fundamentals: From Silicon to Cloud
+**Lecture#:** 003
 **Sheet title:** What Is a GPU, Really?
 **Type:** Video
 **Runtime target:** 4–5 minutes maximum
@@ -9,7 +9,7 @@
 
 ---
 
-Welcome back. When you hear the word GPU, you might picture a graphics card, a gaming computer, or a cloud instance with an accelerator attached. Those are all related, but they do not answer the basic question: what kind of work is a GPU built to do?
+Welcome back. Our Data Science team just asked whether we have GPUs. When you hear the word GPU, you might picture a graphics card, a gaming computer, or a cloud instance with an accelerator attached. Those are all related, but they do not answer the basic question: what kind of work is a GPU built to do?
 
 A useful starting point is that a GPU is a processor designed to carry out many operations in parallel. Think about an image. It contains a large collection of pixels, and many of those pixels need similar calculations. Instead of handling each one as a completely separate, unrelated problem, a GPU can work on many pieces of that problem at once.
 

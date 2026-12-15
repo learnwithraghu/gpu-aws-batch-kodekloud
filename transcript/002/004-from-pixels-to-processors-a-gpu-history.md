@@ -1,7 +1,7 @@
-# Video 002 — From Pixels to Processors: A GPU History
+# Video 004 — From Pixels to Processors: A GPU History
 
-**Section:** 007 — GPU Fundamentals: From Silicon to Cloud
-**Lecture#:** 002
+**Section:** 002 — GPU Fundamentals: From Silicon to Cloud
+**Lecture#:** 004
 **Sheet title:** From Pixels to Processors: A GPU History
 **Type:** Video
 **Runtime target:** 4–5 minutes maximum

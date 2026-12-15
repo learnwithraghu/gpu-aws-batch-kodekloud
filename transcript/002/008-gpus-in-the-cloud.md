@@ -1,7 +1,7 @@
-# Video 006 — GPUs in the Cloud
+# Video 008 — GPUs in the Cloud
 
-**Section:** 007 — GPU Fundamentals: From Silicon to Cloud
-**Lecture#:** 006
+**Section:** 002 — GPU Fundamentals: From Silicon to Cloud
+**Lecture#:** 008
 **Sheet title:** GPUs in the Cloud
 **Type:** Video
 **Runtime target:** 4–5 minutes maximum

@@ -9,13 +9,13 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 | Section | Title | Folder | Videos | Demos | Labs | Total |
 |---------|-------|--------|--------|-------|------|-------|
 | **01** | The Real-World GPU Problem | [`01-restaurant-portal/`](01-restaurant-portal/) | 3 | 1 | 1 | 5 |
-| **02** | AWS Batch Fundamentals: CPU & GPU Spot in the Console | [`02-aws-batch/`](02-aws-batch/) | 1 | 5 | 1 | 7 |
-| **03** | Uploading Restaurant Portal Photos to Amazon S3 | [`03-s3-upload/`](03-s3-upload/) | 1 | 2 | 1 | 4 |
-| **04** | Building & Integrating the ML Menu Satisfaction Scorer | [`04-menu-scorer/`](04-menu-scorer/) | 4 | 2 | 1 | 7 |
-| **05** | Why CPU Isn't Enough: Real Vision ML (CLIP) and the Case for GPUs | [`05-why-gpu-clip-scorer/`](05-why-gpu-clip-scorer/) | 3 | 2 | 1 | 6 |
-| **06** | Moving CLIP Scoring Out of the Portal into AWS Batch GPU | [`06-clip-scorer-aws-batch/`](06-clip-scorer-aws-batch/) | 1 | 4 | 1 | 6 |
-| **07** | GPU Fundamentals: From Silicon to Cloud | [`transcript/007/`](transcript/007/) | 6 | 0 | 0 | 6 |
-| **Total** | | | **19** | **16** | **6** | **41** |
+| **02** | GPU Fundamentals: From Silicon to Cloud | [`transcript/002/`](transcript/002/) | 8 | 0 | 0 | 8 |
+| **03** | AWS Batch Fundamentals: CPU & GPU Spot in the Console | [`02-aws-batch/`](02-aws-batch/) | 1 | 5 | 1 | 7 |
+| **04** | Uploading Restaurant Portal Photos to Amazon S3 | [`03-s3-upload/`](03-s3-upload/) | 1 | 2 | 1 | 4 |
+| **05** | Building & Integrating the ML Menu Satisfaction Scorer | [`04-menu-scorer/`](04-menu-scorer/) | 4 | 2 | 1 | 7 |
+| **06** | Why CPU Isn't Enough: Real Vision ML (CLIP) and the Case for GPUs | [`05-why-gpu-clip-scorer/`](05-why-gpu-clip-scorer/) | 3 | 2 | 1 | 6 |
+| **07** | Moving CLIP Scoring Out of the Portal into AWS Batch GPU | [`06-clip-scorer-aws-batch/`](06-clip-scorer-aws-batch/) | 1 | 4 | 1 | 6 |
+| **Total** | | | **21** | **16** | **6** | **43** |
 
 ---
 
@@ -34,7 +34,25 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 
 ---
 
-## Section 02 — AWS Batch Fundamentals: CPU & GPU Spot in the Console
+## Section 02 — GPU Fundamentals: From Silicon to Cloud
+
+- **Transcripts:** [`transcript/002/`](transcript/002/)
+- **Topics:** [`02-gpu-fundamentals/TOPICS.md`](02-gpu-fundamentals/TOPICS.md)
+
+| # | Type | Topic Title | Focus |
+|---|------|-------------|-------|
+| 001 | Video (Theory) | [Why Not Just Call OpenAI or Claude for Image Scoring?](transcript/002/001-why-not-call-openai-or-claude-api.md) | Debate using hosted vision APIs (unit economics, rate limits, model drift, data boundaries) vs. owning a focused catalog scorer. |
+| 002 | Video (Theory) | [Choosing an In-House Model — And the First Question Data Science Asks](transcript/002/002-building-in-house-and-the-gpu-question.md) | Make the build-vs.-buy engineering decision and arrive at the first question Data Science asks: *"Do we have GPUs?"* |
+| 003 | Video (Theory) | [What Is a GPU, Really?](transcript/002/003-what-is-a-gpu-really.md) | Establish a clear mental model of what a GPU is and the role it plays in computing. |
+| 004 | Video (Theory) | [From Pixels to Processors: A GPU History](transcript/002/004-from-pixels-to-processors-a-gpu-history.md) | Trace the GPU's development from graphics-focused origins toward broader processor capabilities. |
+| 005 | Video (Theory) | [How GPUs Took Over Computing](transcript/002/005-how-gpus-took-over-computing.md) | Explain the shift that brought GPUs into a wider range of computing workloads. |
+| 006 | Video (Theory) | [CPU vs GPU: Why We Need Both](transcript/002/006-cpu-vs-gpu-why-we-need-both.md) | Compare the distinct roles of CPUs and GPUs and why systems often use both. |
+| 007 | Video (Theory) | [Inside the GPU: Hardware Explained](transcript/002/007-inside-the-gpu-hardware-explained.md) | Introduce the major hardware ideas inside a GPU and how they relate to its role as a processor. |
+| 008 | Video (Theory) | [GPUs in the Cloud](transcript/002/008-gpus-in-the-cloud.md) | Compare GPU-backed virtual machines, managed ML environments, and job-based services across cloud providers. |
+
+---
+
+## Section 03 — AWS Batch Fundamentals: CPU & GPU Spot in the Console
 
 - **Folder:** [`02-aws-batch/`](02-aws-batch/)
 - **Guides:** [`02-aws-batch/README.md`](02-aws-batch/README.md) · [`01`](02-aws-batch/01-region-roles-and-network/GUIDE.md) · [`02`](02-aws-batch/02-create-the-compute-environment/GUIDE.md) · [`03`](02-aws-batch/03-create-the-job-queue/GUIDE.md) · [`04`](02-aws-batch/04-create-the-job-definition/GUIDE.md) · [`05`](02-aws-batch/05-submit-the-first-job/GUIDE.md) · [`06`](02-aws-batch/06-create-a-gpu-spot-environment/GUIDE.md) · [`07`](02-aws-batch/07-create-the-gpu-queue-and-job/GUIDE.md) · [`08`](02-aws-batch/08-submit-the-gpu-job/GUIDE.md) · [`09`](02-aws-batch/09-clean-up/GUIDE.md)
@@ -51,7 +69,7 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 
 ---
 
-## Section 03 — Uploading Restaurant Portal Photos to Amazon S3
+## Section 04 — Uploading Restaurant Portal Photos to Amazon S3
 
 - **Folder:** [`03-s3-upload/`](03-s3-upload/)
 - **Guides:** [`03-s3-upload/README.md`](03-s3-upload/README.md) · [`03a-create-s3-bucket/GUIDE.md`](03-s3-upload/03a-create-s3-bucket/GUIDE.md) · [`03b-restaurant-portal-s3/README.md`](03-s3-upload/03b-restaurant-portal-s3/README.md)
@@ -65,7 +83,7 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 
 ---
 
-## Section 04 — Building & Integrating the ML Menu Satisfaction Scorer
+## Section 05 — Building & Integrating the ML Menu Satisfaction Scorer
 
 - **Folder:** [`04-menu-scorer/`](04-menu-scorer/)
 - **Topics & Guides:** [`04-menu-scorer/TOPICS.md`](04-menu-scorer/TOPICS.md) · [`04-menu-scorer/README.md`](04-menu-scorer/README.md) · [`04b-restaurant-portal-scorer/README.md`](04-menu-scorer/04b-restaurant-portal-scorer/README.md)
@@ -82,7 +100,7 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 
 ---
 
-## Section 05 — Why CPU Isn't Enough: Real Vision ML (CLIP) and the Case for GPUs
+## Section 06 — Why CPU Isn't Enough: Real Vision ML (CLIP) and the Case for GPUs
 
 - **Folder:** [`05-why-gpu-clip-scorer/`](05-why-gpu-clip-scorer/)
 - **Topics & Guide:** [`05-why-gpu-clip-scorer/TOPICS.md`](05-why-gpu-clip-scorer/TOPICS.md) · [`05-why-gpu-clip-scorer/README.md`](05-why-gpu-clip-scorer/README.md)
@@ -98,7 +116,7 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 
 ---
 
-## Section 06 — Moving CLIP Scoring Out of the Portal into AWS Batch GPU
+## Section 07 — Moving CLIP Scoring Out of the Portal into AWS Batch GPU
 
 - **Folder:** [`06-clip-scorer-aws-batch/`](06-clip-scorer-aws-batch/)
 - **Topics & Guides:** [`06-clip-scorer-aws-batch/TOPICS.md`](06-clip-scorer-aws-batch/TOPICS.md) · [`06-clip-scorer-aws-batch/README.md`](06-clip-scorer-aws-batch/README.md) · [`06a`](06-clip-scorer-aws-batch/06a-clip-scorer-image/README.md) · [`06b`](06-clip-scorer-aws-batch/06b-aws-batch-gpu-setup/GUIDE.md) · [`06c`](06-clip-scorer-aws-batch/06c-restaurant-portal-batch/README.md)
@@ -111,19 +129,3 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 | 004 | Demo | `[Demo]` Running a GPU Batch Job and Reading CloudWatch Logs | Submit a manual test job, watch `RUNNABLE -> SUCCEEDED`, and compare Tesla T4 CloudWatch timings (`CUDA CLIP: ~0.03s/photo`) against Section 05 CPU logs. |
 | 005 | Demo | `[Demo]` Triggering AWS Batch GPU from the Restaurant Portal (`06c`) | Run `06c-restaurant-portal-batch/app.py`, upload photos, observe instant `< 1s` submit, and click **Refresh status** once Batch finishes to display scores. |
 | 006 | Lab | `[Lab]` End-to-End Portal-to-GPU Batch Run and Log Verification | Submit a multi-photo menu batch from `06c`, track the Batch job to `SUCCEEDED`, verify `[GPU RUN SUMMARY]` in `/aws/batch/job`, and confirm scores in the portal. |
-
----
-
-## Section 07 — GPU Fundamentals: From Silicon to Cloud
-
-- **Transcripts:** [`transcript/007/`](transcript/007/)
-- **Topics:** [`07-gpu-fundamentals/TOPICS.md`](07-gpu-fundamentals/TOPICS.md)
-
-| # | Type | Topic Title | Focus |
-|---|------|-------------|-------|
-| 001 | Video (Theory) | [What Is a GPU, Really?](transcript/007/001-what-is-a-gpu-really.md) | Establish a clear mental model of what a GPU is and the role it plays in computing. |
-| 002 | Video (Theory) | [From Pixels to Processors: A GPU History](transcript/007/002-from-pixels-to-processors-a-gpu-history.md) | Trace the GPU's development from graphics-focused origins toward broader processor capabilities. |
-| 003 | Video (Theory) | [How GPUs Took Over Computing](transcript/007/003-how-gpus-took-over-computing.md) | Explain the shift that brought GPUs into a wider range of computing workloads. |
-| 004 | Video (Theory) | [CPU vs GPU: Why We Need Both](transcript/007/004-cpu-vs-gpu-why-we-need-both.md) | Compare the distinct roles of CPUs and GPUs and why systems often use both. |
-| 005 | Video (Theory) | [Inside the GPU: Hardware Explained](transcript/007/005-inside-the-gpu-hardware-explained.md) | Introduce the major hardware ideas inside a GPU and how they relate to its role as a processor. |
-| 006 | Video (Theory) | [GPUs in the Cloud](transcript/007/006-gpus-in-the-cloud.md) | Compare GPU-backed virtual machines, managed ML environments, and job-based services across cloud providers. |

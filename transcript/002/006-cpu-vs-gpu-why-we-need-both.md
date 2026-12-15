@@ -1,7 +1,7 @@
-# Video 004 — CPU vs GPU: Why We Need Both
+# Video 006 — CPU vs GPU: Why We Need Both
 
-**Section:** 007 — GPU Fundamentals: From Silicon to Cloud
-**Lecture#:** 004
+**Section:** 002 — GPU Fundamentals: From Silicon to Cloud
+**Lecture#:** 006
 **Sheet title:** CPU vs GPU: Why We Need Both
 **Type:** Video
 **Runtime target:** 4–5 minutes maximum
