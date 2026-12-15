@@ -14,7 +14,7 @@ Transcripts are written to be read aloud by the instructor and later paired with
 - **Primary persona (Sections 001–008):** A calm, clear senior platform engineer guiding a junior engineer through one real production problem — **KodeFood** (processing vendor menu photos into captions and `accepted`/`rejected` catalog decisions on AWS Batch with GPUs).
 - **Section 009 variation:** A concise magazine-explainer voice — one clear global through-line (supply chain, power, geopolitics, regulations, economics) that still reconnects to the KodeFood Batch job (`RUNNABLE` in Tokyo, Spot capacity, scale-to-zero).
 - **Teaching voice:** Clear and concise, with natural energy. Let the explanation unfold conversationally: give the learner a moment to picture the situation, build the reason for a change, and then introduce the mechanism. Use a small number of useful real-world examples or one memorable metaphor; do not introduce side topics just to add length.
-- **Linked series:** Start every spoken script with the words **"Welcome back"**. End with one short question or a brief introduction to the next part, so the videos connect. If the next part is unknown, end on a question that naturally opens the topic.
+- **Linked series:** Start every spoken script with the words **"Welcome back"**. End with one short question or a brief introduction to the next part, so the videos connect. Keep the handoff within the current video's stated topic and material: do not preview, teach, or name later course topics that have not yet been covered. If the next part is unknown, end on a question that naturally opens the current topic rather than guessing what comes next.
 
 ## 2. Strict Boundary by Lecture Type
 
@@ -28,7 +28,7 @@ Transcripts are written to be read aloud by the instructor and later paired with
 
 ## 2.1 Transcript Source Boundary
 
-For transcript-writing requests, use the user's prompt and `syllabus.md` for the section topic, titles, order, and supplied course context. Do not inspect application code, READMEs, infrastructure guides, diagrams, environment files, or repository history, and do not search the web to fill in the script. Avoid implementation details or claims that are not in the prompt or syllabus. If essential context is missing, keep the wording general or ask the user.
+For transcript-writing requests, use the user's prompt and `syllabus.md` for the section topic, titles, order, and supplied course context. Do not inspect application code, READMEs, infrastructure guides, diagrams, environment files, or repository history, and do not search the web to fill in the script. Avoid implementation details or claims that are not in the prompt or syllabus. Do not use later syllabus entries as permission to introduce future material early; teach only what belongs to the requested video and what has been discussed so far. If essential context is missing, keep the wording general or ask the user.
 
 ## 3. Audio & Teleprompter Rules
 
@@ -56,7 +56,7 @@ Structure every `Video` transcript around these five beats (without rigid headin
    - Include **at most one learner prediction or diagnostic check** per script (*"Let's make one prediction..."*, *"Notice that the application has not started yet."*).
    - In **~50% of scripts** (where backed by a link in `Further reading`), weave in **1 short industry anchor sentence** using the right company/system name for that topic (e.g., **DoorDash** for catalog/menu imagery quality, **Uber / Michelangelo** for separating storage/compute or small retryable tasks, **Netflix** for offline batch scoring, **Airbnb / Bighead** for storage lineage). State it as a natural pattern or public engineering reference — never as an academic citation dump or unverified claim.
 4. **Core Mental Model:** Distill the lesson into one crisp operating principle or analogy (e.g., *recipe = job definition, one run = job, line = queue, kitchen = compute environment*).
-5. **Short Forward Handoff:** End with one small question or a brief introduction to the next part. Keep it natural and specific; avoid formulaic closings such as *"That's it here for..."*.
+5. **Short Forward Handoff:** End with one small question or a brief introduction to the next part, without exposing its untaught topic. Prefer a question that reinforces or naturally extends the current video's subject; name a later topic only when the user explicitly asks for a preview or has already introduced it. Keep it natural and specific; avoid formulaic closings such as *"That's it here for..."*.
 
 These are beats, not a checklist of mandatory topics. Include only the ones needed to teach the video's stated idea within the runtime limit.
 
@@ -95,6 +95,7 @@ Before saving any transcript:
 - [ ] Builds the idea conversationally, using a small number of relevant real-world examples or metaphors without padding or unrelated topics.
 - [ ] Paragraphs are short, easy to scan, and pass a single-take read-aloud check.
 - [ ] Ends with a short question or next-part introduction, without formulaic *"That's it here..."* phrasing.
+- [ ] Handoff and examples stay within the requested video's scope; they do not preview or introduce untaught future topics.
 - [ ] Contains no timestamps, stage directions, or video-editing cues.
 - [ ] Include `## Further reading (not spoken)` only when the user or syllabus supplies relevant links; do not research additional sources for a transcript.
 - [ ] If any section/lecture title was changed or any video, demo, lab, topic, or section was added, removed, or reordered, `syllabus.md` (and the section's `TOPICS.md` if present) is updated to match.

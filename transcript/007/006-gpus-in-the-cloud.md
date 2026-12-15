@@ -11,22 +11,22 @@
 
 Welcome back. A GPU can be inside your own computer, or it can be part of infrastructure you access through a cloud provider. The processor's purpose does not change, but the way you obtain, prepare, and operate it does.
 
-With a cloud GPU, you request computing capacity from a provider rather than purchasing and maintaining the physical machine yourself. The GPU still exists in a real server, in a real data center. Cloud access gives your application a way to use that hardware through a service or virtual machine, while the provider manages the underlying facility.
+With a cloud GPU, you request computing capacity from a provider rather than purchasing and maintaining the physical machine yourself. The GPU still exists in a real server, in a real data center. Providers make that capacity available in different forms: a GPU-backed virtual machine, a managed machine-learning environment, or a service that runs queued compute jobs.
 
 That convenience does not remove the need to plan. You still need a workload that can use a GPU, software that is compatible with the device, and a way to deliver input data and collect results. The cloud changes where the machine lives; it does not automatically make the model faster or the application simpler.
 
-Capacity is another difference from a personal computer. A cloud service has to find a suitable machine when you request work. The job may need a particular GPU type, memory size, software environment, and network access. The more specific the request, the more important it is to understand what capacity is actually available.
+AWS, Microsoft Azure, and Google Cloud all offer ways to access GPU computing, but their options are not identical. The GPU types, machine sizes, locations, software tools, and ways to run workloads can differ. So comparing clouds is not just comparing a chip name. It is also comparing how easily the service fits the application and the team's way of working.
 
-There is a practical tradeoff here. Keeping a GPU machine ready can reduce the time before work starts, but it can also mean paying for capacity while it is idle. Asking for capacity only when work arrives can reduce idle time, but the job may need to wait for a suitable machine. Teams choose between these behaviors based on how quickly the result is needed and how consistently the workload arrives.
+There is a practical tradeoff in how that capacity is offered. A virtual machine gives a team more direct control of the environment. A managed machine-learning service can provide more of the model-development and deployment tooling. A batch or cluster service can help run work that arrives as jobs rather than as an always-on application. Each option shifts some operational responsibility between the provider and the team.
 
-This is why cloud GPU work has two different timing questions. First, how long does the job wait before the service can place it on a machine? Then, once it starts, how long does the application take to process its data? A job that is waiting for capacity has not started running its model yet, so those two delays should not be confused.
+Cost and availability matter too. Keeping a GPU machine ready can reduce the wait before work starts, but it can mean paying while the machine is idle. Requesting capacity only when work arrives can reduce idle time, though the workload may need to wait for a suitable GPU to become available. Teams weigh that tradeoff against how quickly results are needed and how regularly the work arrives.
 
-In KodeFood, AWS Batch gives us a way to submit GPU work separately from the restaurant portal. The portal can hand off a job, while Batch looks for compute capacity and runs the task when it can. With the setup described earlier in the course, the environment can scale toward zero when there is no work, rather than keeping a GPU machine active all the time.
+For KodeFood, AWS Batch is one example of a cloud service that can run GPU work as a submitted job. Other providers offer their own ways to request GPU capacity, from machines a team manages directly to managed platforms and job-based services. The broad idea is the same: use cloud-hosted GPU hardware without owning the physical server.
 
-That separation changes how we operate the system. We inspect the job's scheduling state to understand whether it has been placed, and we inspect application logs after it starts. If the job is waiting, we investigate capacity and resource requirements. If it is running and fails, then we turn to the container, model, input, or permissions.
+When comparing options, start with the workload. Does it need a GPU continuously, or only for occasional runs? Does the team want to manage the machine, or use a more managed environment? Which GPU sizes and locations are available, and how does the service charge for them? Those questions make the comparison practical without assuming that one cloud is best for every task.
 
-The cloud is not a shortcut around GPU fundamentals. It is a different way to access the hardware, with additional concerns around capacity, placement, data, and operations. Keep those layers distinct, and the next symptom becomes easier to diagnose.
+Cloud GPUs make accelerator hardware easier to access, but they do not remove the need to match the hardware and service to the work. The best fit balances compute needs, availability, software support, cost, and how much of the infrastructure the team wants to operate.
 
-So we have followed the GPU from its parallel-processing idea to its place in a cloud job. When a cloud GPU job is waiting, what can we learn before the application has even started?
+So the choice is not simply “GPU in the cloud.” It is which kind of cloud GPU offering fits the workload and the people who will run it. What would matter most for your application: control, managed tooling, availability, or cost?
 
 ---

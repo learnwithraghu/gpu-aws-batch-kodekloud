@@ -13,7 +13,7 @@
 | 003 | Video (Theory) | How GPUs Took Over Computing | Explain the shift that brought GPUs into a wider range of computing workloads. |
 | 004 | Video (Theory) | CPU vs GPU: Why We Need Both | Compare the distinct roles of CPUs and GPUs and why systems often use both. |
 | 005 | Video (Theory) | Inside the GPU: Hardware Explained | Introduce the major hardware ideas inside a GPU and how they relate to its role as a processor. |
-| 006 | Video (Theory) | GPUs in the Cloud | Connect GPU fundamentals to cloud computing and managed access to GPU resources. |
+| 006 | Video (Theory) | GPUs in the Cloud | Compare GPU-backed virtual machines, managed ML environments, and job-based services across cloud providers. |
 
 ## Topic summaries
 
@@ -33,4 +33,4 @@
    Introduces GPU hardware concepts to connect the physical processor to the computing behavior discussed earlier.
 
 6. **Video — GPUs in the Cloud**
-   Brings the section's silicon-to-cloud progression together by explaining the role of cloud GPU resources.
+   Compares common cloud GPU access patterns—virtual machines, managed machine-learning environments, and job-based services—and the tradeoffs teams consider.

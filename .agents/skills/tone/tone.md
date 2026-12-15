@@ -11,7 +11,7 @@ This reference accompanies [`SKILL.md`](SKILL.md) with concrete patterns and bef
 | *"Submit to `gpu-teaching-gpu-smoke-queue-spot` using `gpu-teaching-caption-job` with overrides `IMAGE_PREFIX` and `python /app/describe_items.py`."* | *"Welcome back. Now we tell Batch which vendor folder to process, and Batch figures out where that job should run."* |
 | *"According to DoorDash's blog post at URL X, they solved this exact problem with GPU batch jobs."* | *"Welcome back. DoorDash has written publicly about treating menu imagery as part of product quality. Why does that matter when we build a catalog?"* |
 | *"In `describe_items.py`, line 42 calls `processor(images=batch)` and moves tensors to `cuda:0`."* | *"Welcome back. Inside the caption step, each image becomes numbers the model can process in parallel on the GPU. What makes that work practical at scale?"* |
-| *"That's it here for IAM roles. In the next video we will cover networking."* | *"Welcome back. The key is separating orchestrator, host, and application permissions. Next, how does the network path affect a Batch job?"* |
+| *"That's it here for IAM roles. In the next video we will cover networking."* | *"Welcome back. The key is separating orchestrator, host, and application permissions. Which permission boundary would you check first for this job?"* |
 
 ---
 
@@ -42,7 +42,7 @@ Those two concerns often fail for very different reasons. A missing object, wron
 
 That is why this separation is so helpful. It gives the team a clean first question when something breaks: is this a data-path problem, or is this a model-path problem?
 
-Next, what happens when the data is ready but the GPU job still cannot start?
+When the data is ready, what is the first sign that the GPU job itself has not started?
 ```
 
 ### Example B — Operational State & Symptom Thinking (`007/006`)
@@ -68,5 +68,5 @@ Welcome back. Batch, ECS, EKS, and SageMaker all depend on the same thing: an av
 ...
 KodeFood shows the practical response. It uses finite inference jobs, prefers Spot capacity, and scales toward zero. Captioning vendor dishes does not need a supercluster. It needs a small amount of reliable GPU time, followed by no GPU bill at all.
 
-Treat accelerator capacity as a dependency, not an assumption. Next, how does the accelerator supply chain reach the cloud rack running our Batch job?
+Treat accelerator capacity as a dependency, not an assumption. What does that change about how we think about GPU availability?
 ```

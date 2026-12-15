@@ -126,4 +126,4 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 | 003 | Video (Theory) | [How GPUs Took Over Computing](transcript/007/003-how-gpus-took-over-computing.md) | Explain the shift that brought GPUs into a wider range of computing workloads. |
 | 004 | Video (Theory) | [CPU vs GPU: Why We Need Both](transcript/007/004-cpu-vs-gpu-why-we-need-both.md) | Compare the distinct roles of CPUs and GPUs and why systems often use both. |
 | 005 | Video (Theory) | [Inside the GPU: Hardware Explained](transcript/007/005-inside-the-gpu-hardware-explained.md) | Introduce the major hardware ideas inside a GPU and how they relate to its role as a processor. |
-| 006 | Video (Theory) | [GPUs in the Cloud](transcript/007/006-gpus-in-the-cloud.md) | Connect GPU fundamentals to cloud computing and managed access to GPU resources. |
+| 006 | Video (Theory) | [GPUs in the Cloud](transcript/007/006-gpus-in-the-cloud.md) | Compare GPU-backed virtual machines, managed ML environments, and job-based services across cloud providers. |
