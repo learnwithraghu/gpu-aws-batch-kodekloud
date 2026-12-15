@@ -1,17 +1,17 @@
-# Reference & Examples for `tone` Skill (`tone.md`)
+# Audio-First Reference & Examples for `tone` Skill (`tone.md`)
 
 This reference accompanies [`SKILL.md`](SKILL.md) with concrete patterns and before/after examples drawn from the repository's `transcript/` directory.
 
 ---
 
-## 1. Spoken Phrasing Shifts (Documentation vs. Teleprompter)
+## 1. Spoken Phrasing Shifts (Documentation vs. Audio-First Teleprompter)
 
 | Avoid (Documentation / Monotone / Code-Heavy) | Prefer (Teleprompter / Question-Led / Senior Engineer Voice) |
 |---|---|
-| *"Submit to `gpu-teaching-gpu-smoke-queue-spot` using `gpu-teaching-caption-job` with overrides `IMAGE_PREFIX` and `python /app/describe_items.py`."* | *"Now we tell Batch which vendor folder to process, and Batch figures out where that job should run."* |
-| *"According to DoorDash's blog post at URL X, they solved this exact problem with GPU batch jobs."* | *"That is not just a teaching problem. DoorDash has also written publicly about treating menu and storefront imagery as part of product quality, not as decoration around the product."* |
-| *"In `describe_items.py`, line 42 calls `processor(images=batch)` and moves tensors to `cuda:0`."* | *"Inside that caption step, each image becomes a grid of numbers that passes through the model layers in parallel on the GPU."* |
-| *"That's it here for IAM roles. In the next video we will cover networking."* | *"So the real lesson here is not memorizing role names. It is learning to separate orchestrator permissions, host permissions, and application permissions. Next, we pair permission with connectivity and look at the network path a Batch GPU job still needs in order to work."* |
+| *"Submit to `gpu-teaching-gpu-smoke-queue-spot` using `gpu-teaching-caption-job` with overrides `IMAGE_PREFIX` and `python /app/describe_items.py`."* | *"Welcome back. Now we tell Batch which vendor folder to process, and Batch figures out where that job should run."* |
+| *"According to DoorDash's blog post at URL X, they solved this exact problem with GPU batch jobs."* | *"Welcome back. DoorDash has written publicly about treating menu imagery as part of product quality. Why does that matter when we build a catalog?"* |
+| *"In `describe_items.py`, line 42 calls `processor(images=batch)` and moves tensors to `cuda:0`."* | *"Welcome back. Inside the caption step, each image becomes numbers the model can process in parallel on the GPU. What makes that work practical at scale?"* |
+| *"That's it here for IAM roles. In the next video we will cover networking."* | *"Welcome back. The key is separating orchestrator, host, and application permissions. Next, how does the network path affect a Batch job?"* |
 
 ---
 
@@ -29,10 +29,10 @@ Only name a company when the concept matches the linked `Further reading` source
 
 ## 3. Canonical Examples from This Repo
 
-### Example A — Opening with "Why" and Company Debugging (`004/001`)
+### Example A — Greeting, "Why," and Company Debugging (`004/001`)
 
 ```markdown
-Why separate storage logic from GPU processing at all?
+Welcome back. Why separate storage logic from GPU processing at all?
 
 Because they are different kinds of work, and companies debug them differently.
 
@@ -41,12 +41,14 @@ One side of the application is about data movement. Which images are we reading?
 Those two concerns often fail for very different reasons. A missing object, wrong prefix, or write problem is not the same kind of issue as a GPU memory problem or an inference failure. If you mix them together mentally, every failure starts to look the same.
 
 That is why this separation is so helpful. It gives the team a clean first question when something breaks: is this a data-path problem, or is this a model-path problem?
+
+Next, what happens when the data is ready but the GPU job still cannot start?
 ```
 
 ### Example B — Operational State & Symptom Thinking (`007/006`)
 
 ```markdown
-`RUNNABLE` sounds encouraging, but it often frustrates beginners.
+Welcome back. `RUNNABLE` sounds encouraging, but it often frustrates beginners.
 
 The important meaning is this: the job is ready in theory, but Batch still has nowhere to place it.
 
@@ -55,14 +57,16 @@ That also means the application is not running yet. No container has started. So
 In real teams, `RUNNABLE` usually points to one of a few operational questions. Is GPU capacity actually available? Is the chosen purchase model currently placeable? Is the account allowed to launch that kind of instance? Or did the job ask for a resource profile that does not fit the target machine?
 
 Notice what all of those have in common: they are placement questions, not application questions.
+
+So before we inspect application logs, what should we check about capacity?
 ```
 
 ### Example C — Section 009 Global Context Connected Back to KodeFood (`009/000`)
 
 ```markdown
-Batch, ECS, EKS, and SageMaker all depend on the same thing: an available accelerator. When the KodeFood job remains RUNNABLE in Tokyo, a small application is meeting a global infrastructure constraint.
+Welcome back. Batch, ECS, EKS, and SageMaker all depend on the same thing: an available accelerator. When the KodeFood job remains RUNNABLE in Tokyo, a small application is meeting a global infrastructure constraint.
 ...
 KodeFood shows the practical response. It uses finite inference jobs, prefers Spot capacity, and scales toward zero. Captioning vendor dishes does not need a supercluster. It needs a small amount of reliable GPU time, followed by no GPU bill at all.
 
-Treat accelerator capacity as a dependency, not an assumption. Next we follow the supply chain from chip design to the cloud rack that runs the Batch job.
+Treat accelerator capacity as a dependency, not an assumption. Next, how does the accelerator supply chain reach the cloud rack running our Batch job?
 ```
