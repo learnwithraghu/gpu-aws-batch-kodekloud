@@ -9,13 +9,13 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 | Section | Title | Folder | Videos | Demos | Labs | Total |
 |---------|-------|--------|--------|-------|------|-------|
 | **01** | The Real-World GPU Problem | [`01-restaurant-portal/`](01-restaurant-portal/) | 3 | 1 | 1 | 5 |
-| **02** | GPU Fundamentals: From Silicon to Cloud | [`transcript/002/`](transcript/002/) | 8 | 0 | 0 | 8 |
+| **02** | GPU Fundamentals: From Silicon to Cloud | [`transcript/002/`](transcript/002/) | 7 | 0 | 0 | 7 |
 | **03** | AWS Batch Fundamentals: CPU & GPU Spot in the Console | [`02-aws-batch/`](02-aws-batch/) | 1 | 5 | 1 | 7 |
 | **04** | Uploading Restaurant Portal Photos to Amazon S3 | [`03-s3-upload/`](03-s3-upload/) | 1 | 2 | 1 | 4 |
 | **05** | Building & Integrating the ML Menu Satisfaction Scorer | [`04-menu-scorer/`](04-menu-scorer/) | 4 | 2 | 1 | 7 |
 | **06** | Why CPU Isn't Enough: Real Vision ML (CLIP) and the Case for GPUs | [`05-why-gpu-clip-scorer/`](05-why-gpu-clip-scorer/) | 3 | 2 | 1 | 6 |
 | **07** | Moving CLIP Scoring Out of the Portal into AWS Batch GPU | [`06-clip-scorer-aws-batch/`](06-clip-scorer-aws-batch/) | 1 | 4 | 1 | 6 |
-| **Total** | | | **21** | **16** | **6** | **43** |
+| **Total** | | | **20** | **16** | **6** | **42** |
 
 ---
 
@@ -45,10 +45,9 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 | 002 | Video (Theory) | [Choosing an In-House Model — And the First Question Data Science Asks](transcript/002/002-building-in-house-and-the-gpu-question.md) | Make the build-vs.-buy engineering decision and arrive at the first question Data Science asks: *"Do we have GPUs?"* |
 | 003 | Video (Theory) | [What Is a GPU, Really?](transcript/002/003-what-is-a-gpu-really.md) | Establish a clear mental model of what a GPU is and the role it plays in computing. |
 | 004 | Video (Theory) | [Why Our Image Scoring Model Needs a GPU](transcript/002/004-why-our-image-scoring-model-needs-a-gpu.md) | Answer the fundamental question of why KodeFood's image-scoring model needs parallel GPU compute rather than simple sequential checks. |
-| 005 | Video (Theory) | [How GPUs Took Over Computing](transcript/002/005-how-gpus-took-over-computing.md) | Explain the shift that brought GPUs into a wider range of computing workloads. |
-| 006 | Video (Theory) | [CPU vs GPU: Why We Need Both](transcript/002/006-cpu-vs-gpu-why-we-need-both.md) | Compare the distinct roles of CPUs and GPUs and why systems often use both. |
-| 007 | Video (Theory) | [Inside the GPU: Hardware Explained](transcript/002/007-inside-the-gpu-hardware-explained.md) | Introduce the major hardware ideas inside a GPU and how they relate to its role as a processor. |
-| 008 | Video (Theory) | [GPUs in the Cloud](transcript/002/008-gpus-in-the-cloud.md) | Compare GPU-backed virtual machines, managed ML environments, and job-based services across cloud providers. |
+| 005 | Video (Theory) | [CPU vs GPU: Why We Need Both](transcript/002/005-cpu-vs-gpu-why-we-need-both.md) | Compare the distinct roles of CPUs and GPUs and why systems often use both. |
+| 006 | Video (Theory) | [Inside the GPU: Hardware Explained](transcript/002/006-inside-the-gpu-hardware-explained.md) | Introduce the major hardware ideas inside a GPU and how they relate to its role as a processor. |
+| 007 | Video (Theory) | [GPUs in the Cloud](transcript/002/007-gpus-in-the-cloud.md) | Compare GPU-backed virtual machines, managed ML environments, and job-based services across cloud providers. |
 
 ---
 

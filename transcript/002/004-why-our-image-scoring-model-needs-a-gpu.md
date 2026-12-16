@@ -27,6 +27,6 @@ That is why Data Science asked about GPUs before anyone wrote application code. 
 
 Keep this simple mental model in mind. A dish photo becomes a grid of numbers. Scoring that photo becomes massive, repeatable math across those numbers. Repeating similar math across huge sets of numbers in parallel is the exact job a GPU was built to do.
 
-We have answered the fundamental question for KodeFood without even opening the hardware yet: our model needs a GPU because the shape of image scoring matches parallel computation. Our menu scorer is just one example of a workload with that shape. Once you recognize it, a bigger question opens up: how many other modern computing problems look just like this?
+We have answered the fundamental question for KodeFood without even opening the hardware yet: our model needs a GPU because the shape of image scoring matches parallel computation. That raises a very practical follow-up question for our platform: if a GPU is so effective at this kind of work, why do we still need a CPU at all?
 
 ---

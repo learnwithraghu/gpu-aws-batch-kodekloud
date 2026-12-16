@@ -1,7 +1,7 @@
-# Video 007 — Inside the GPU: Hardware Explained
+# Video 006 — Inside the GPU: Hardware Explained
 
 **Section:** 002 — GPU Fundamentals: From Silicon to Cloud
-**Lecture#:** 007
+**Lecture#:** 006
 **Sheet title:** Inside the GPU: Hardware Explained
 **Type:** Video
 **Runtime target:** 4–5 minutes maximum
