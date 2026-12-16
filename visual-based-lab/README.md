@@ -1,16 +1,20 @@
 # Section 02 — Visual-Based Labs
 
-Self-contained, offline interactive visual labs built for **Section 02 — GPU Fundamentals: From Silicon to Cloud**.
+Self-contained, offline **guided visual labs** built for **Section 02 — GPU Fundamentals: From Silicon to Cloud**. Each lab uses a clean 3-step structure: **Guided Task 1 → Guided Task 2 → 3-Question Observation Quiz**.
 
 ## Included Labs
 
-1. [`lab-01-api-vs-inhouse-gpu-decision.html`](lab-01-api-vs-inhouse-gpu-decision.html) — **Hosted AI API vs. In-House ML Model**
-   - Pairs with Section 02 Videos `001` and `002`.
-   - Visualizes request pipelines under weekend bursts, silent upstream threshold drift (`8.0` gate), VPC privacy & inspectability boundaries, the compute-ownership shift to Data Science (*"Do we have GPUs?"*), and a 5-workload build-vs.-buy design review.
+1. [`lab-01-sequential-cpu-vs-parallel-gpu.html`](lab-01-sequential-cpu-vs-parallel-gpu.html) — **Sequential CPU vs. Parallel GPU**
+   - Pairs with Section 02 Videos `003`–`006`.
+   - Task 1: Watch 4 CPU cores handle a quiet morning batch of 4 dish photos in 1 pass (`192 ms` vs. `60 ms` GPU).
+   - Task 2: Watch a 64-photo lunch rush push the 4 CPU cores through 16 slow passes (`3,072 ms`) while 32 GPU lanes sweep it in 2 waves (`96 ms`).
+   - Step 3: 3 observation MCQs based directly on Task 1 and Task 2.
 
-2. [`lab-02-sequential-cpu-vs-parallel-gpu.html`](lab-02-sequential-cpu-vs-parallel-gpu.html) — **Sequential CPU vs. Parallel GPU**
-   - Pairs with Section 02 Videos `003`–`007`.
-   - Features a live animated tile-wave race across 4 CPU cores vs. 32 GPU lanes, a dependency-chain trap, an interactive GPU hardware cross-section (`Host CPU` → `PCIe Bus` → `Compute Array` → `16 GB VRAM Reservoir`), a choked conveyor-belt bottleneck, and a 6-component topology board.
+2. [`lab-02-gpus-in-the-cloud-always-on-vs-batch.html`](lab-02-gpus-in-the-cloud-always-on-vs-batch.html) — **GPUs in the Cloud: Always-On vs. Scale-to-Zero**
+   - Pairs with Section 02 Video `008`.
+   - Task 1: Watch a 24-hour KodeFood day run on an always-on cloud GPU (`0s` wait, `21` idle hours).
+   - Task 2: Watch the same 24-hour day run on scale-to-zero cloud jobs (`~90s` warm-up per rush, `0` idle hours).
+   - Step 3: 3 observation MCQs based directly on Task 1 and Task 2.
 
 ## How to Open
 

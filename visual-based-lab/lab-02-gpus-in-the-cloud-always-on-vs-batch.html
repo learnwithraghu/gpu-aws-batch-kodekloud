@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F4F6FA">
+  <title>Visual Lab 02: GPUs in the Cloud (Always-On vs. Scale-to-Zero) — KodeFood Visual Lab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F4F6FA; --surface: #FFFFFF; --surface-elevated: #EAF0F7;
+      --border: #CBD5E1; --border-strong: #94A3B8;
+      --text: #0F172A; --text-muted: #475569; --code-bg: #F1F5F9;
+      --dot-color: rgba(15, 23, 42, 0.11);
+      --primary: #1D4ED8; --primary-solid: #1D4ED8; --primary-soft: #DBEAFE;
+      --ok: #0F766E; --ok-solid: #0D9488; --ok-soft: #CCFBF1;
+      --warn: #B45309; --warn-solid: #D97706; --warn-soft: #FEF3C7;
+      --alert: #BE123C; --alert-solid: #E11D48; --alert-soft: #FFE4E6;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg); color: var(--text);
+      font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; background: var(--primary-solid); color: #FFFFFF;
+      padding: 8px 14px; border-radius: 6px; z-index: 1000; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; }
+    button, a { touch-action: manipulation; }
+    button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--primary); outline-offset: 2px;
+    }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .icon { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; vertical-align: -3px; }
+
+    .topbar { position: sticky; top: 0; z-index: 40; background-color: var(--surface); border-bottom: 1px solid var(--border); }
+    .topbar-inner {
+      max-width: 1400px; margin: 0 auto; padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 7px;
+      background-color: var(--primary-soft); border: 1px solid var(--primary);
+      color: var(--primary); display: grid; place-items: center;
+    }
+    .lesson-title { font-weight: 700; font-size: 15.5px; letter-spacing: -0.01em; }
+    .phase-tag {
+      font-family: var(--font-mono); font-size: 12px; padding: 2px 9px; border-radius: 999px;
+      background-color: var(--surface-elevated); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .step-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .step-pill {
+      height: 30px; padding: 0 11px; border-radius: 6px; border: 1px solid var(--border);
+      background-color: var(--surface); color: var(--text-muted);
+      font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .step-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .step-pill.visited { background-color: var(--surface-elevated); color: var(--text); }
+    .step-pill.done { border-color: var(--ok); color: var(--ok); }
+    .step-pill[aria-current="step"] { background-color: var(--primary-solid); border-color: var(--primary-solid); color: #FFFFFF; }
+    .step-pill.done[aria-current="step"] { background-color: var(--ok-solid); border-color: var(--ok-solid); color: #FFFFFF; }
+    .step-pill:disabled { opacity: 0.42; cursor: not-allowed; }
+    .step-pill:disabled:hover { border-color: var(--border); color: var(--text-muted); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 7px; border: 1px solid var(--border);
+      background-color: var(--surface); color: var(--text);
+      font-family: var(--font-sans); font-size: 13.5px; font-weight: 500; cursor: pointer; text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { background-color: var(--surface-elevated); border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background-color: var(--primary-solid); border-color: var(--primary-solid); color: #FFFFFF; font-weight: 600; }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); background-color: var(--primary-solid); border-color: var(--primary-solid); }
+    .btn-lg { width: 100%; padding: 11px 16px; font-size: 14.5px; }
+    .btn-danger { border-color: var(--alert); color: var(--alert); }
+    .btn-danger:hover { background-color: var(--alert-soft); }
+
+    .workspace {
+      max-width: 1400px; margin: 0 auto; padding: 20px 18px 34px;
+      display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(360px, 1fr); gap: 20px; align-items: start;
+    }
+    @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
+    .pane { background-color: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; min-width: 0; }
+    .stage-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .stage-title { margin: 0; font-size: 15px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-box { padding: 10px 12px; border-radius: 8px; background-color: var(--surface-elevated); border: 1px solid var(--border); }
+    .kpi-label { font-size: 12px; color: var(--text-muted); }
+    .kpi-val { font-size: 16.5px; font-weight: 700; margin-top: 2px; }
+    .kpi-val.primary { color: var(--primary); }
+    .kpi-val.ok { color: var(--ok); }
+    .kpi-val.warn { color: var(--warn); }
+    .kpi-val.alert { color: var(--alert); }
+
+    .stage-canvas {
+      width: 100%; overflow-x: auto; background-color: var(--code-bg);
+      background-image: radial-gradient(var(--dot-color) 1.15px, transparent 1.15px);
+      background-size: 20px 20px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+
+    .beat-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      padding: 3px 9px; border-radius: 5px; margin-bottom: 10px;
+      background-color: var(--primary-soft); color: var(--primary);
+    }
+    .beat-badge.quiz { background-color: var(--ok-soft); color: var(--ok); }
+    .step-h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.25; text-wrap: balance; }
+    .step-copy { margin: 0 0 14px; color: var(--text-muted); max-width: 65ch; }
+
+    .action-panel {
+      display: grid; gap: 10px; padding: 14px; border-radius: 8px;
+      background-color: var(--surface-elevated); border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .obs-card {
+      padding: 13px 15px; border-radius: 8px; border: 1px solid var(--ok);
+      background-color: var(--ok-soft); margin-bottom: 14px; font-size: 13.5px;
+    }
+    .obs-card h3 { margin: 0 0 6px; font-size: 13px; font-family: var(--font-mono); color: var(--ok); text-transform: uppercase; letter-spacing: 0.03em; }
+    .obs-card p { margin: 0; color: var(--text); }
+
+    .quiz-block {
+      padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background-color: var(--surface-elevated); margin-bottom: 12px;
+    }
+    .quiz-q { margin: 0 0 9px; font-size: 13.5px; font-weight: 650; color: var(--text); }
+    .options-list { display: grid; gap: 7px; }
+    .option-btn {
+      text-align: left; padding: 10px 12px; border-radius: 7px; border: 1px solid var(--border);
+      background-color: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 13px; line-height: 1.4; cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .option-btn:hover { background-color: var(--code-bg); border-color: var(--border-strong); }
+    .option-btn.correct { border-color: var(--ok); background-color: var(--ok-soft); }
+    .option-btn.wrong { border-color: var(--alert); background-color: var(--alert-soft); }
+    .q-feedback { margin-top: 8px; font-size: 12.5px; font-weight: 600; }
+    .q-feedback.ok { color: var(--ok); }
+    .q-feedback.err { color: var(--alert); }
+
+    .feedback-box { padding: 12px 14px; border-radius: 7px; border: 1px solid var(--border); font-size: 13.5px; margin-bottom: 14px; }
+    .feedback-box.info { background-color: var(--surface-elevated); border-color: var(--border-strong); }
+    .feedback-box.ok { background-color: var(--ok-soft); border-color: var(--ok); }
+
+    .step-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 14px; border-top: 1px solid var(--border); margin-top: 8px;
+    }
+    .step-counter { font-size: 13px; color: var(--text-muted); }
+
+    .disclaimer { max-width: 1400px; margin: 0 auto 24px; padding: 0 18px; font-size: 12.5px; color: var(--text-muted); }
+
+    .takeaways-page { max-width: 860px; margin: 0 auto; padding: 24px 18px 36px; display: grid; gap: 16px; }
+    .workspace[hidden], .takeaways-page[hidden] { display: none; }
+    .tk-hero {
+      background-color: var(--surface); border: 1px solid var(--ok); border-radius: 12px; padding: 20px 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .tk-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; background-color: var(--ok-soft); color: var(--ok); margin-bottom: 8px;
+    }
+    .tk-hero h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.25; }
+    .tk-sub { margin: 0; font-size: 14px; color: var(--text-muted); max-width: 58ch; }
+    .tk-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tk-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; }
+    .tk-card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+    .tk-list { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+    .tk-list li { font-size: 14px; color: var(--text); }
+    .tk-spotlight {
+      background-color: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary-solid);
+      border-radius: 10px; padding: 18px 22px;
+    }
+    .tk-eyebrow { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .tk-spotlight h2 { margin: 0 0 8px; font-size: 16px; }
+    .tk-spotlight p { margin: 0; font-size: 14px; color: var(--text-muted); }
+    .tk-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .tk-link-card {
+      display: grid; gap: 4px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background-color: var(--surface-elevated); color: var(--text); text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .tk-link-card:hover { border-color: var(--primary); background-color: var(--surface); }
+    .tk-link-src { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--primary); }
+    .tk-link-title { font-size: 13.5px; font-weight: 650; color: var(--text); }
+    .tk-link-desc { font-size: 12.5px; color: var(--text-muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#stepBody" class="skip-link">Skip to guided task</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div class="brand-mark" id="brandIcon" aria-hidden="true"></div>
+        <span class="lesson-title">Visual Lab 02: GPUs in the Cloud (Always-On vs. Scale-to-Zero)</span>
+        <span class="phase-tag">SECTION 02 · GUIDED LAB</span>
+      </div>
+      <nav class="step-pills" id="stepPills" aria-label="Lab Steps"></nav>
+      <div class="topbar-right">
+        <a href="index.html" class="btn">All Labs</a>
+        <button type="button" class="btn" id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace" id="mainWorkspace">
+    <section class="pane" aria-label="Interactive Cloud GPU Timeline">
+      <div class="stage-header">
+        <h1 class="stage-title" id="stageTitle">24-Hour Day: Always-On Cloud GPU</h1>
+        <span class="phase-tag" id="stageTag">TASK 1 OF 2</span>
+      </div>
+      <div id="stageContent"></div>
+    </section>
+
+    <section class="pane" aria-label="Guided Instructions and Observation Quiz">
+      <div id="stepBody" tabindex="-1"></div>
+      <footer class="step-footer">
+        <button type="button" class="btn" id="prevBtn">&larr; Prev</button>
+        <span class="step-counter num" id="stepCounter">Step 1 of 3</span>
+        <span id="nextSlot"></span>
+      </footer>
+    </section>
+  </main>
+
+  <section class="takeaways-page" id="takeawaysPage" hidden aria-label="Lab Takeaways">
+    <div class="tk-hero">
+      <div>
+        <div class="tk-badge">LAB COMPLETE · VISUAL LAB 02</div>
+        <h1>GPUs in the Cloud: Always-On vs. Scale-to-Zero</h1>
+        <p class="tk-sub">You watched the exact same 24-hour KodeFood menu upload schedule under two cloud GPU models—seeing the core tradeoff between instant readiness and idle waste.</p>
+      </div>
+      <div class="tk-actions">
+        <button type="button" class="btn" id="tkBackBtn">&larr; Back to Quiz</button>
+        <button type="button" class="btn btn-primary" id="tkRestartBtn">Restart Lab</button>
+      </div>
+    </div>
+
+    <div class="tk-card">
+      <h2>Key Takeaways From Your Observations</h2>
+      <ul class="tk-list">
+        <li><strong>Always-On GPUs give 0s wait but high idle time:</strong> During KodeFood&rsquo;s 3 rush hours, scoring started instantly—but the GPU sat powered on and idle for the other 21 hours.</li>
+        <li><strong>Scale-to-Zero Jobs eliminate idle GPU hours:</strong> GPUs launched only for breakfast, lunch, and dinner batches and returned to <code>0</code> running GPUs afterward.</li>
+        <li><strong>The batch tradeoff is warm-up time:</strong> Job-based cloud GPUs take a brief ~90s provisioning warm-up when a burst arrives—completely fine for queued menu batches, unsuitable for continuous sub-second traffic.</li>
+      </ul>
+    </div>
+
+    <div class="tk-spotlight">
+      <div class="tk-eyebrow">KodeFood Connection · Next Up</div>
+      <h2>Why KodeFood Uses Job-Based Cloud GPUs</h2>
+      <p>Because restaurant photo batches arrive in waves and do not require sub-second live responses, running finite GPU jobs that scale back to zero fits KodeFood&rsquo;s workload cleanly—setting up the exact batch concepts coming next in the course.</p>
+    </div>
+
+    <div class="tk-card">
+      <h2>Navigate Section 02 Visual Labs</h2>
+      <div class="tk-links">
+        <a class="tk-link-card" href="lab-01-sequential-cpu-vs-parallel-gpu.html">
+          <span class="tk-link-src">PREVIOUS · VISUAL LAB 01</span>
+          <span class="tk-link-title">Sequential CPU vs. Parallel GPU</span>
+          <span class="tk-link-desc">Review the 32-photo parallel GPU race vs. the 16-step sequential dependency chain.</span>
+        </a>
+        <a class="tk-link-card" href="index.html">
+          <span class="tk-link-src">LAB HUB</span>
+          <span class="tk-link-title">Section 02 Visual-Based Labs Index</span>
+          <span class="tk-link-desc">View completion status across both guided visual labs.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <p class="disclaimer">Guided 24-hour timeline visual for KodeFood Section 02 (Video 008). Self-contained offline HTML lab.</p>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'kodefood_visual_lab02_v3';
+      var DEFAULT_STATE = {
+        step: 1,
+        visited: { '1': true },
+        completed: {},
+        t1Done: false,
+        t2Done: false,
+        q1: null,
+        q2: null,
+        q3: null
+      };
+
+      function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function safeDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+      var state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      var savedRaw = safeGet(STORAGE_KEY);
+      if (savedRaw) {
+        try {
+          var parsed = JSON.parse(savedRaw);
+          if (parsed && typeof parsed === 'object') {
+            Object.keys(DEFAULT_STATE).forEach(function (k) {
+              if (parsed[k] !== undefined) state[k] = parsed[k];
+            });
+          }
+        } catch (e) {}
+      }
+
+      var showTakeaways = false;
+      var resetConfirmPending = false;
+      var resetTimer = null;
+      var animHour = 0;
+      var animRunning = false;
+      var rafId = null;
+
+      var RUSH_HOURS = { 9: 'Breakfast Prep', 12: 'Lunch Rush', 18: 'Dinner Rush' };
+
+      var ICONS = {
+        cloud: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',
+        check: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+      };
+
+      var QUIZ = [
+        {
+          id: 'q1',
+          question: 'Q1. In Task 1 (Always-On Cloud GPU), what happened during the 21 quiet hours when no restaurants uploaded photos?',
+          opts: [
+            { id: 'A', text: 'The cloud GPU automatically vanished and scaled down to zero', ok: false, msg: 'Look back at Task 1: the 21 quiet blocks stayed amber (GPU ON · IDLE).' },
+            { id: 'B', text: 'The cloud GPU stayed powered on and idle for 21 hours waiting for the next upload', ok: true, msg: 'Correct! Always-on machines eliminate startup wait, at the cost of 21 idle hours.' },
+            { id: 'C', text: 'The cloud GPU scored future photos before restaurants took them', ok: false, msg: 'No photos arrived during those 21 hours—the GPU simply waited idly.' }
+          ]
+        },
+        {
+          id: 'q2',
+          question: 'Q2. In Task 2 (Scale-to-Zero GPU Jobs), what small tradeoff appeared right when a menu rush arrived?',
+          opts: [
+            { id: 'A', text: 'Each batch waited briefly (~90s warm-up) for a cloud GPU to start before scoring began', ok: true, msg: 'Right! Requesting GPU capacity on demand trades 0 idle hours for a brief warm-up wait.' },
+            { id: 'B', text: 'All 21 quiet hours stayed powered on and idle', ok: false, msg: 'Look at Task 2: quiet hours showed 0 GPUs running.' },
+            { id: 'C', text: 'The Scale-to-Zero job refused to run during the dinner rush', ok: false, msg: 'It ran all 3 rushes (09:00, 12:00, 18:00), each after a brief warm-up.' }
+          ]
+        },
+        {
+          id: 'q3',
+          question: 'Q3. Based on both 24-hour timelines, when does Scale-to-Zero Jobs fit KodeFood better than an Always-On GPU?',
+          opts: [
+            { id: 'A', text: 'Always-On is better whenever traffic arrives in a few bursts per day', ok: false, msg: 'A few bursts per day leaves an Always-On GPU idle nearly 88% of the time.' },
+            { id: 'B', text: 'Scale-to-Zero fits periodic dish-photo batches that tolerate ~90s warm-up; keep Always-On only for continuous live traffic', ok: true, msg: 'Spot on! Match the cloud GPU pattern to whether work arrives continuously or in periodic jobs.' },
+            { id: 'C', text: 'Neither works in the cloud—GPUs only run inside a desktop computer', ok: false, msg: 'Cloud providers offer both always-on GPU servers and job-based GPUs.' }
+          ]
+        }
+      ];
+
+      function saveState() { safeSet(STORAGE_KEY, JSON.stringify(state)); }
+
+      function maxUnlockedStep() {
+        var m = 1;
+        if (state.completed['1']) m = 2;
+        if (state.completed['1'] && state.completed['2']) m = 3;
+        return m;
+      }
+
+      function quizAllCorrect() {
+        return QUIZ.every(function (q) {
+          var pick = state[q.id];
+          var opt = q.opts.find(function (o) { return o.id === pick; });
+          return !!(opt && opt.ok);
+        });
+      }
+
+      function currentHourForStep(stepNum) {
+        if (animRunning && state.step === stepNum) return animHour;
+        if (stepNum === 1) return state.t1Done ? 24 : 0;
+        if (stepNum === 2) return state.t2Done ? 24 : 0;
+        return 24;
+      }
+
+      function runAnimation(stepNum) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        var doneKey = stepNum === 1 ? 't1Done' : 't2Done';
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          animRunning = false;
+          animHour = 24;
+          state[doneKey] = true;
+          state.completed[String(stepNum)] = true;
+          saveState();
+          renderAll();
+          return;
+        }
+        animRunning = true;
+        animHour = 0;
+        var start = null;
+        var duration = 1800;
+        function tick(ts) {
+          if (!start) start = ts;
+          animHour = Math.min(24, Math.floor(((ts - start) / duration) * 24 + 0.99));
+          renderStage();
+          if (animHour < 24 && state.step === stepNum && !showTakeaways) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = null;
+            animRunning = false;
+            animHour = 24;
+            state[doneKey] = true;
+            state.completed[String(stepNum)] = true;
+            saveState();
+            renderAll();
+          }
+        }
+        renderStage();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function buildTimelineSvg(mode, upToHour) {
+        var blocks = '';
+        for (var h = 0; h < 24; h++) {
+          var x = 24 + h * 29;
+          var visited = h < upToHour;
+          var isRush = !!RUSH_HOURS[h];
+          var fill = '#E2E8F0';
+          var stroke = '#94A3B8';
+          var topCap = '';
+
+          if (visited) {
+            if (isRush) {
+              fill = '#0D9488';
+              stroke = '#0F766E';
+              if (mode === 'batch') {
+                topCap = '<rect x="' + x + '" y="76" width="25" height="14" rx="2" fill="#1D4ED8"/>';
+              }
+            } else if (mode === 'always') {
+              fill = '#FEF3C7';
+              stroke = '#D97706';
+            } else {
+              fill = '#F1F5F9';
+              stroke = '#CBD5E1';
+            }
+          }
+          blocks += '<rect x="' + x + '" y="76" width="25" height="92" rx="4" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/>';
+          blocks += topCap;
+          if (h % 3 === 0) {
+            var lbl = (h < 10 ? '0' : '') + h + 'h';
+            blocks += '<text x="' + (x + 12) + '" y="186" text-anchor="middle" fill="#475569" font-size="10" font-family="var(--font-mono)">' + lbl + '</text>';
+          }
+          if (isRush) {
+            blocks += '<text x="' + (x + 12) + '" y="66" text-anchor="middle" fill="#0F766E" font-size="9.5" font-weight="700" font-family="var(--font-mono)">RUSH</text>';
+          }
+        }
+
+        var statusBox = '';
+        if (upToHour === 0) {
+          statusBox = '<rect x="24" y="206" width="692" height="50" rx="8" fill="#FFFFFF" stroke="#94A3B8"/><text x="370" y="236" text-anchor="middle" fill="#475569" font-size="12.5" font-weight="600">Press Play to watch all 24 hours unfold</text>';
+        } else if (mode === 'always') {
+          statusBox = '<rect x="24" y="206" width="692" height="50" rx="8" fill="#FEF3C7" stroke="#D97706"/><text x="370" y="236" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="700" font-family="var(--font-mono)">GPU POWER: ON 24/7 · 0s STARTUP WAIT · 21 HOURS IDLE (AMBER)</text>';
+        } else {
+          statusBox = '<rect x="24" y="206" width="692" height="50" rx="8" fill="#CCFBF1" stroke="#0F766E"/><text x="370" y="236" text-anchor="middle" fill="#0F766E" font-size="12.5" font-weight="700" font-family="var(--font-mono)">GPU POWER: ON ONLY FOR RUSHES · ~90s BLUE WARM-UP · 0 HOURS IDLE</text>';
+        }
+
+        return '<svg viewBox="0 0 740 274" role="img" aria-label="24-hour cloud GPU timeline">' +
+          '<text x="24" y="34" fill="#0F172A" font-size="12" font-weight="700" font-family="var(--font-mono)">24-HOUR KODEFOOD UPLOAD SCHEDULE (09h, 12h, 18h RUSHES)</text>' +
+          blocks + statusBox + '</svg>';
+      }
+
+      function renderStage() {
+        var s = state.step;
+        var stTitle = document.getElementById('stageTitle');
+        var stTag = document.getElementById('stageTag');
+        var wrap = document.getElementById('stageContent');
+
+        if (s === 1) {
+          stTitle.innerHTML = ICONS.cloud + ' Task 1: 24-Hour Day (Always-On Cloud GPU)';
+          stTag.textContent = state.t1Done ? 'COMPLETE · 21h IDLE' : (animRunning ? 'SIMULATING 24H...' : 'READY TO PLAY');
+          var h1 = currentHourForStep(1);
+          var act1 = (h1 > 9 ? 1 : 0) + (h1 > 12 ? 1 : 0) + (h1 > 18 ? 1 : 0);
+          var idle1 = Math.max(0, h1 - act1);
+
+          wrap.innerHTML =
+            '<div class="kpi-strip">' +
+              '<div class="kpi-box"><div class="kpi-label">Clock Progress</div><div class="kpi-val num primary">' + (h1 < 10 ? '0' : '') + h1 + ':00 / 24:00</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">Active Scoring</div><div class="kpi-val num ok">' + act1 + ' hrs</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">Powered On · Idle</div><div class="kpi-val num warn">' + idle1 + ' hrs</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">Startup Wait</div><div class="kpi-val num ok">0s (Instant)</div></div>' +
+            '</div>' +
+            '<div class="stage-canvas">' + buildTimelineSvg('always', h1) + '</div>';
+          return;
+        }
+
+        if (s === 2) {
+          stTitle.innerHTML = ICONS.cloud + ' Task 2: 24-Hour Day (Scale-to-Zero Jobs)';
+          stTag.textContent = state.t2Done ? 'COMPLETE · 0h IDLE' : (animRunning ? 'SIMULATING 24H...' : 'READY TO PLAY');
+          var h2 = currentHourForStep(2);
+          var act2 = (h2 > 9 ? 1 : 0) + (h2 > 12 ? 1 : 0) + (h2 > 18 ? 1 : 0);
+
+          wrap.innerHTML =
+            '<div class="kpi-strip">' +
+              '<div class="kpi-box"><div class="kpi-label">Clock Progress</div><div class="kpi-val num primary">' + (h2 < 10 ? '0' : '') + h2 + ':00 / 24:00</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">Active Scoring</div><div class="kpi-val num ok">' + act2 + ' hrs</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">Idle GPU Hours</div><div class="kpi-val num ok">0 hrs</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">Batch Warm-Up</div><div class="kpi-val num primary">~90s per rush</div></div>' +
+            '</div>' +
+            '<div class="stage-canvas">' + buildTimelineSvg('batch', h2) + '</div>';
+          return;
+        }
+
+        stTitle.innerHTML = ICONS.check + ' Side-by-Side 24-Hour Recap';
+        stTag.textContent = 'OBSERVATION RECAP';
+
+        var topBars = '';
+        var botBars = '';
+        for (var h = 0; h < 24; h++) {
+          var x = 24 + h * 29;
+          var isRush = !!RUSH_HOURS[h];
+          topBars += '<rect x="' + x + '" y="48" width="25" height="54" rx="3" fill="' + (isRush ? '#0D9488' : '#FEF3C7') + '" stroke="' + (isRush ? '#0F766E' : '#D97706') + '" stroke-width="1"/>';
+          botBars += '<rect x="' + x + '" y="162" width="25" height="54" rx="3" fill="' + (isRush ? '#0D9488' : '#F1F5F9') + '" stroke="' + (isRush ? '#0F766E' : '#CBD5E1') + '" stroke-width="1"/>';
+          if (isRush) {
+            botBars += '<rect x="' + x + '" y="162" width="25" height="10" rx="2" fill="#1D4ED8"/>';
+          }
+        }
+
+        wrap.innerHTML =
+          '<div class="kpi-strip">' +
+            '<div class="kpi-box"><div class="kpi-label">Task 1 (Always-On)</div><div class="kpi-val num warn">0s Wait · 21h Idle</div></div>' +
+            '<div class="kpi-box"><div class="kpi-label">Task 2 (Scale-to-Zero)</div><div class="kpi-val num ok">~90s Warm-up · 0h Idle</div></div>' +
+            '<div class="kpi-box"><div class="kpi-label">Quiz Progress</div><div class="kpi-val num ' + (quizAllCorrect() ? 'ok' : 'primary') + '">' +
+              (QUIZ.filter(function (q) { var o = q.opts.find(function (x) { return x.id === state[q.id]; }); return o && o.ok; }).length) + ' / 3 Correct</div></div>' +
+          '</div>' +
+          '<div class="stage-canvas">' +
+            '<svg viewBox="0 0 740 256" role="img" aria-label="Side by side recap comparing Always-On 24h bar and Scale-to-Zero 24h bar">' +
+              '<text x="24" y="34" fill="#B45309" font-size="11.5" font-weight="700" font-family="var(--font-mono)">TASK 1: ALWAYS-ON GPU SERVER — 3h SCORING (TEAL) · 21h IDLE (AMBER) · 0s WAIT</text>' +
+              topBars +
+              '<line x1="24" y1="122" x2="716" y2="122" stroke="#CBD5E1" stroke-dasharray="5 5"/>' +
+              '<text x="24" y="148" fill="#0F766E" font-size="11.5" font-weight="700" font-family="var(--font-mono)">TASK 2: SCALE-TO-ZERO JOBS — 3h SCORING · ~90s BLUE WARM-UP · 0h IDLE</text>' +
+              botBars +
+              '<text x="370" y="240" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="600">09:00 Breakfast · 12:00 Lunch · 18:00 Dinner</text>' +
+            '</svg>' +
+          '</div>';
+      }
+
+      function renderStepPane() {
+        var s = state.step;
+        var el = document.getElementById('stepBody');
+
+        if (s === 1) {
+          el.innerHTML =
+            '<span class="beat-badge">Guided Visual Task 1 of 2</span>' +
+            '<h2 class="step-h2">Watch an Always-On Cloud GPU</h2>' +
+            '<p class="step-copy">KodeFood receives vendor menu photo rushes three times a day: 9 AM breakfast, 12 PM lunch, and 6 PM dinner. Click Play to watch a dedicated 24/7 cloud GPU handle that day.</p>' +
+            '<div class="action-panel">' +
+              '<button type="button" class="btn btn-primary btn-lg" id="runTask1Btn"' + (animRunning ? ' disabled' : '') + '>' +
+                (animRunning ? 'Playing 24-Hour Day...' : (state.t1Done ? '&#8635; Replay 24-Hour Day (Always-On)' : '&#9654; Play 24-Hour Day (Always-On GPU)')) +
+              '</button>' +
+            '</div>' +
+            (state.t1Done
+              ? '<div class="obs-card"><h3>What You Just Observed</h3><p>Every rush scored with <strong>0 seconds of wait</strong>, because the GPU was already running. However, the GPU also stayed powered on and idle for <strong>21 out of 24 hours</strong>. Click <strong>Next: Task 2</strong> to compare Scale-to-Zero jobs.</p></div>'
+              : '<div class="feedback-box info">Click <strong>Play 24-Hour Day (Always-On GPU)</strong> above to watch all 24 hours and unlock Task 2.</div>');
+          return;
+        }
+
+        if (s === 2) {
+          el.innerHTML =
+            '<span class="beat-badge">Guided Visual Task 2 of 2</span>' +
+            '<h2 class="step-h2">Now Watch Scale-to-Zero Cloud Jobs</h2>' +
+            '<p class="step-copy">Instead of keeping a GPU server on all day, KodeFood submits a job only when a menu batch arrives—and shuts the GPU down right after scoring finishes.</p>' +
+            '<div class="action-panel">' +
+              '<button type="button" class="btn btn-primary btn-lg" id="runTask2Btn"' + (animRunning ? ' disabled' : '') + '>' +
+                (animRunning ? 'Playing 24-Hour Day...' : (state.t2Done ? '&#8635; Replay 24-Hour Day (Scale-to-Zero)' : '&#9654; Play 24-Hour Day (Scale-to-Zero)')) +
+              '</button>' +
+            '</div>' +
+            (state.t2Done
+              ? '<div class="obs-card"><h3>Compare Task 1 vs. Task 2</h3><p>Quiet hours dropped from <strong>21 idle GPU hours to 0</strong>! The tradeoff appeared right at each rush hour: a brief <strong>~90s blue warm-up</strong> while the cloud provisions the GPU before scoring begins. Click <strong>Next: Observation Quiz</strong>.</p></div>'
+              : '<div class="feedback-box info">Click <strong>Play 24-Hour Day (Scale-to-Zero)</strong> above to watch the difference and unlock the quiz.</div>');
+          return;
+        }
+
+        var quizHtml = QUIZ.map(function (q) {
+          var pick = state[q.id];
+          var chosenOpt = q.opts.find(function (o) { return o.id === pick; });
+          var optsHtml = q.opts.map(function (o) {
+            var cls = 'option-btn';
+            if (pick === o.id) cls += o.ok ? ' correct' : ' wrong';
+            return '<button type="button" class="' + cls + '" data-q="' + q.id + '" data-opt="' + o.id + '"><strong>' + o.id + '.</strong> ' + o.text + '</button>';
+          }).join('');
+          return '<div class="quiz-block">' +
+            '<p class="quiz-q">' + q.question + '</p>' +
+            '<div class="options-list">' + optsHtml + '</div>' +
+            (chosenOpt ? '<div class="q-feedback ' + (chosenOpt.ok ? 'ok' : 'err') + '">' + chosenOpt.msg + '</div>' : '') +
+          '</div>';
+        }).join('');
+
+        el.innerHTML =
+          '<span class="beat-badge quiz">Observation Quiz</span>' +
+          '<h2 class="step-h2">Check What You Observed</h2>' +
+          '<p class="step-copy">Use the side-by-side 24-hour timelines on the left to answer these three short questions from Task 1 and Task 2.</p>' +
+          quizHtml +
+          (quizAllCorrect()
+            ? '<div class="feedback-box ok">All 3 answers correct! Click <strong>Finish &amp; View Takeaways</strong> below.</div>'
+            : '<div class="feedback-box info">Answer all 3 observation questions correctly to complete this lab.</div>');
+      }
+
+      function renderTopbar() {
+        var pills = document.getElementById('stepPills');
+        var maxU = maxUnlockedStep();
+        var labels = ['1 · Always-On GPU', '2 · Scale-to-Zero Jobs', '3 · Observation Quiz'];
+        var html = '';
+        for (var i = 1; i <= 3; i++) {
+          var cls = 'step-pill';
+          if (state.visited[String(i)]) cls += ' visited';
+          if (state.completed[String(i)]) cls += ' done';
+          var cur = (state.step === i) ? ' aria-current="step"' : '';
+          var dis = (i > maxU) ? ' disabled' : '';
+          html += '<button type="button" class="' + cls + '" data-step="' + i + '"' + cur + dis + '>' + labels[i - 1] + '</button>';
+        }
+        pills.innerHTML = html;
+      }
+
+      function renderFooter() {
+        document.getElementById('prevBtn').disabled = state.step <= 1 || animRunning;
+        document.getElementById('stepCounter').textContent = 'Step ' + state.step + ' of 3';
+        var slot = document.getElementById('nextSlot');
+        if (state.step === 1) {
+          slot.innerHTML = '<button type="button" class="btn btn-primary" id="nextBtn"' + (!state.completed['1'] || animRunning ? ' disabled' : '') + '>Next: Task 2 &rarr;</button>';
+        } else if (state.step === 2) {
+          slot.innerHTML = '<button type="button" class="btn btn-primary" id="nextBtn"' + (!state.completed['2'] || animRunning ? ' disabled' : '') + '>Next: Observation Quiz &rarr;</button>';
+        } else {
+          slot.innerHTML = '<button type="button" class="btn btn-primary" id="finishBtn"' + (!state.completed['3'] ? ' disabled' : '') + '>Finish &amp; View Takeaways</button>';
+        }
+      }
+
+      function renderAll() {
+        document.getElementById('mainWorkspace').hidden = showTakeaways;
+        document.getElementById('takeawaysPage').hidden = !showTakeaways;
+        renderTopbar();
+        if (!showTakeaways) {
+          renderStage();
+          renderStepPane();
+          renderFooter();
+        }
+      }
+
+      function goToStep(n) {
+        if (n < 1 || n > 3 || n > maxUnlockedStep() || animRunning) return;
+        showTakeaways = false;
+        state.step = n;
+        state.visited[String(n)] = true;
+        saveState();
+        renderAll();
+      }
+
+      document.getElementById('brandIcon').innerHTML = ICONS.cloud;
+
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        var btn = document.getElementById('resetBtn');
+        if (!resetConfirmPending) {
+          resetConfirmPending = true; btn.textContent = 'Confirm Reset'; btn.classList.add('btn-danger');
+          resetTimer = setTimeout(function () { resetConfirmPending = false; btn.textContent = 'Reset'; btn.classList.remove('btn-danger'); }, 3000);
+        } else {
+          clearTimeout(resetTimer); resetConfirmPending = false; btn.textContent = 'Reset'; btn.classList.remove('btn-danger');
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          animRunning = false; animHour = 0;
+          safeDel(STORAGE_KEY);
+          state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); goToStep(1);
+        }
+      });
+
+      document.getElementById('stepPills').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-step]');
+        if (b && !b.disabled) goToStep(parseInt(b.getAttribute('data-step'), 10));
+      });
+      document.getElementById('prevBtn').addEventListener('click', function () { goToStep(state.step - 1); });
+      document.getElementById('nextSlot').addEventListener('click', function (e) {
+        var nb = e.target.closest('#nextBtn');
+        if (nb && !nb.disabled) goToStep(state.step + 1);
+        var fb = e.target.closest('#finishBtn');
+        if (fb && !fb.disabled && state.completed['3']) { showTakeaways = true; renderAll(); }
+      });
+
+      document.getElementById('tkBackBtn').addEventListener('click', function () { showTakeaways = false; renderAll(); });
+      document.getElementById('tkRestartBtn').addEventListener('click', function () {
+        safeDel(STORAGE_KEY);
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); goToStep(1);
+      });
+
+      document.getElementById('stepBody').addEventListener('click', function (e) {
+        if (e.target.closest('#runTask1Btn')) { runAnimation(1); return; }
+        if (e.target.closest('#runTask2Btn')) { runAnimation(2); return; }
+        var qBtn = e.target.closest('[data-q]');
+        if (qBtn) {
+          var qid = qBtn.getAttribute('data-q');
+          var optId = qBtn.getAttribute('data-opt');
+          state[qid] = optId;
+          if (quizAllCorrect()) state.completed['3'] = true;
+          else delete state.completed['3'];
+          saveState();
+          renderAll();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        var tg = e.target.tagName;
+        if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || e.target.isContentEditable) return;
+        if (showTakeaways && e.key === 'ArrowLeft') { showTakeaways = false; renderAll(); return; }
+        if (showTakeaways) return;
+        if (e.key === 'ArrowRight' && state.step < maxUnlockedStep()) goToStep(state.step + 1);
+        if (e.key === 'ArrowLeft' && state.step > 1) goToStep(state.step - 1);
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

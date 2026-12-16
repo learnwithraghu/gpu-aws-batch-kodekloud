@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F4F6FA">
+  <title>Visual Lab 01: Sequential CPU vs. Parallel GPU — KodeFood Visual Lab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F4F6FA; --surface: #FFFFFF; --surface-elevated: #EAF0F7;
+      --border: #CBD5E1; --border-strong: #94A3B8;
+      --text: #0F172A; --text-muted: #475569; --code-bg: #F1F5F9;
+      --dot-color: rgba(15, 23, 42, 0.11);
+      --primary: #1D4ED8; --primary-solid: #1D4ED8; --primary-soft: #DBEAFE;
+      --ok: #0F766E; --ok-solid: #0D9488; --ok-soft: #CCFBF1;
+      --warn: #B45309; --warn-solid: #D97706; --warn-soft: #FEF3C7;
+      --alert: #BE123C; --alert-solid: #E11D48; --alert-soft: #FFE4E6;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg); color: var(--text);
+      font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; background: var(--primary-solid); color: #FFFFFF;
+      padding: 8px 14px; border-radius: 6px; z-index: 1000; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; }
+    button, a { touch-action: manipulation; }
+    button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--primary); outline-offset: 2px;
+    }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .icon { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; vertical-align: -3px; }
+
+    .topbar { position: sticky; top: 0; z-index: 40; background-color: var(--surface); border-bottom: 1px solid var(--border); }
+    .topbar-inner {
+      max-width: 1400px; margin: 0 auto; padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 7px;
+      background-color: var(--primary-soft); border: 1px solid var(--primary);
+      color: var(--primary); display: grid; place-items: center;
+    }
+    .lesson-title { font-weight: 700; font-size: 15.5px; letter-spacing: -0.01em; }
+    .phase-tag {
+      font-family: var(--font-mono); font-size: 12px; padding: 2px 9px; border-radius: 999px;
+      background-color: var(--surface-elevated); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .step-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .step-pill {
+      height: 30px; padding: 0 11px; border-radius: 6px; border: 1px solid var(--border);
+      background-color: var(--surface); color: var(--text-muted);
+      font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .step-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .step-pill.visited { background-color: var(--surface-elevated); color: var(--text); }
+    .step-pill.done { border-color: var(--ok); color: var(--ok); }
+    .step-pill[aria-current="step"] { background-color: var(--primary-solid); border-color: var(--primary-solid); color: #FFFFFF; }
+    .step-pill.done[aria-current="step"] { background-color: var(--ok-solid); border-color: var(--ok-solid); color: #FFFFFF; }
+    .step-pill:disabled { opacity: 0.42; cursor: not-allowed; }
+    .step-pill:disabled:hover { border-color: var(--border); color: var(--text-muted); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 7px; border: 1px solid var(--border);
+      background-color: var(--surface); color: var(--text);
+      font-family: var(--font-sans); font-size: 13.5px; font-weight: 500; cursor: pointer; text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { background-color: var(--surface-elevated); border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background-color: var(--primary-solid); border-color: var(--primary-solid); color: #FFFFFF; font-weight: 600; }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); background-color: var(--primary-solid); border-color: var(--primary-solid); }
+    .btn-lg { width: 100%; padding: 11px 16px; font-size: 14.5px; }
+    .btn-danger { border-color: var(--alert); color: var(--alert); }
+    .btn-danger:hover { background-color: var(--alert-soft); }
+
+    .workspace {
+      max-width: 1400px; margin: 0 auto; padding: 20px 18px 34px;
+      display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(360px, 1fr); gap: 20px; align-items: start;
+    }
+    @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
+    .pane { background-color: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; min-width: 0; }
+    .stage-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .stage-title { margin: 0; font-size: 15px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-box { padding: 10px 12px; border-radius: 8px; background-color: var(--surface-elevated); border: 1px solid var(--border); }
+    .kpi-label { font-size: 12px; color: var(--text-muted); }
+    .kpi-val { font-size: 16.5px; font-weight: 700; margin-top: 2px; }
+    .kpi-val.primary { color: var(--primary); }
+    .kpi-val.ok { color: var(--ok); }
+    .kpi-val.warn { color: var(--warn); }
+    .kpi-val.alert { color: var(--alert); }
+
+    .stage-canvas {
+      width: 100%; overflow-x: auto; background-color: var(--code-bg);
+      background-image: radial-gradient(var(--dot-color) 1.15px, transparent 1.15px);
+      background-size: 20px 20px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+
+    .beat-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      padding: 3px 9px; border-radius: 5px; margin-bottom: 10px;
+      background-color: var(--primary-soft); color: var(--primary);
+    }
+    .beat-badge.quiz { background-color: var(--ok-soft); color: var(--ok); }
+    .step-h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.25; text-wrap: balance; }
+    .step-copy { margin: 0 0 14px; color: var(--text-muted); max-width: 65ch; }
+
+    .action-panel {
+      display: grid; gap: 10px; padding: 14px; border-radius: 8px;
+      background-color: var(--surface-elevated); border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .obs-card {
+      padding: 13px 15px; border-radius: 8px; border: 1px solid var(--ok);
+      background-color: var(--ok-soft); margin-bottom: 14px; font-size: 13.5px;
+    }
+    .obs-card h3 { margin: 0 0 6px; font-size: 13px; font-family: var(--font-mono); color: var(--ok); text-transform: uppercase; letter-spacing: 0.03em; }
+    .obs-card p { margin: 0; color: var(--text); }
+
+    .quiz-block {
+      padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background-color: var(--surface-elevated); margin-bottom: 12px;
+    }
+    .quiz-q { margin: 0 0 9px; font-size: 13.5px; font-weight: 650; color: var(--text); }
+    .options-list { display: grid; gap: 7px; }
+    .option-btn {
+      text-align: left; padding: 10px 12px; border-radius: 7px; border: 1px solid var(--border);
+      background-color: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 13px; line-height: 1.4; cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .option-btn:hover { background-color: var(--code-bg); border-color: var(--border-strong); }
+    .option-btn.correct { border-color: var(--ok); background-color: var(--ok-soft); }
+    .option-btn.wrong { border-color: var(--alert); background-color: var(--alert-soft); }
+    .q-feedback { margin-top: 8px; font-size: 12.5px; font-weight: 600; }
+    .q-feedback.ok { color: var(--ok); }
+    .q-feedback.err { color: var(--alert); }
+
+    .feedback-box { padding: 12px 14px; border-radius: 7px; border: 1px solid var(--border); font-size: 13.5px; margin-bottom: 14px; }
+    .feedback-box.info { background-color: var(--surface-elevated); border-color: var(--border-strong); }
+    .feedback-box.ok { background-color: var(--ok-soft); border-color: var(--ok); }
+
+    .step-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 14px; border-top: 1px solid var(--border); margin-top: 8px;
+    }
+    .step-counter { font-size: 13px; color: var(--text-muted); }
+
+    .disclaimer { max-width: 1400px; margin: 0 auto 24px; padding: 0 18px; font-size: 12.5px; color: var(--text-muted); }
+
+    .takeaways-page { max-width: 860px; margin: 0 auto; padding: 24px 18px 36px; display: grid; gap: 16px; }
+    .workspace[hidden], .takeaways-page[hidden] { display: none; }
+    .tk-hero {
+      background-color: var(--surface); border: 1px solid var(--ok); border-radius: 12px; padding: 20px 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .tk-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; background-color: var(--ok-soft); color: var(--ok); margin-bottom: 8px;
+    }
+    .tk-hero h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.25; }
+    .tk-sub { margin: 0; font-size: 14px; color: var(--text-muted); max-width: 58ch; }
+    .tk-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tk-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; }
+    .tk-card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+    .tk-list { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+    .tk-list li { font-size: 14px; color: var(--text); }
+    .tk-spotlight {
+      background-color: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary-solid);
+      border-radius: 10px; padding: 18px 22px;
+    }
+    .tk-eyebrow { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .tk-spotlight h2 { margin: 0 0 8px; font-size: 16px; }
+    .tk-spotlight p { margin: 0; font-size: 14px; color: var(--text-muted); }
+    .tk-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .tk-link-card {
+      display: grid; gap: 4px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background-color: var(--surface-elevated); color: var(--text); text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .tk-link-card:hover { border-color: var(--primary); background-color: var(--surface); }
+    .tk-link-src { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--primary); }
+    .tk-link-title { font-size: 13.5px; font-weight: 650; color: var(--text); }
+    .tk-link-desc { font-size: 12.5px; color: var(--text-muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#stepBody" class="skip-link">Skip to guided task</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div class="brand-mark" id="brandIcon" aria-hidden="true"></div>
+        <span class="lesson-title">Visual Lab 01: Sequential CPU vs. Parallel GPU</span>
+        <span class="phase-tag">SECTION 02 · GUIDED LAB</span>
+      </div>
+      <nav class="step-pills" id="stepPills" aria-label="Lab Steps"></nav>
+      <div class="topbar-right">
+        <a href="index.html" class="btn">All Labs</a>
+        <button type="button" class="btn" id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace" id="mainWorkspace">
+    <section class="pane" aria-label="Interactive Execution Stage">
+      <div class="stage-header">
+        <h1 class="stage-title" id="stageTitle">Task 1: Quiet Morning (4 Dish Photos)</h1>
+        <span class="phase-tag" id="stageTag">TASK 1 OF 2</span>
+      </div>
+      <div id="stageContent"></div>
+    </section>
+
+    <section class="pane" aria-label="Guided Instructions and Observation Quiz">
+      <div id="stepBody" tabindex="-1"></div>
+      <footer class="step-footer">
+        <button type="button" class="btn" id="prevBtn">&larr; Prev</button>
+        <span class="step-counter num" id="stepCounter">Step 1 of 3</span>
+        <span id="nextSlot"></span>
+      </footer>
+    </section>
+  </main>
+
+  <section class="takeaways-page" id="takeawaysPage" hidden aria-label="Lab Takeaways">
+    <div class="tk-hero">
+      <div>
+        <div class="tk-badge">LAB COMPLETE · VISUAL LAB 01</div>
+        <h1>Why KodeFood Scales Into GPUs</h1>
+        <p class="tk-sub">You watched a 4-photo quiet morning feel easy on CPU, then saw CPU time explode 16x during a 64-photo lunch rush while 32 GPU lanes swept the batch in just 2 parallel waves.</p>
+      </div>
+      <div class="tk-actions">
+        <button type="button" class="btn" id="tkBackBtn">&larr; Back to Quiz</button>
+        <button type="button" class="btn btn-primary" id="tkRestartBtn">Restart Lab</button>
+      </div>
+    </div>
+
+    <div class="tk-card">
+      <h2>Key Takeaways From Your Observations</h2>
+      <ul class="tk-list">
+        <li><strong>Small batches hide the CPU wall:</strong> With 4 dish photos, 4 CPU cores finish in 1 pass (<code>192 ms</code>), making it look like a GPU is unnecessary.</li>
+        <li><strong>Real vendor volume breaks sequential CPU passes:</strong> At 64 photos during a lunch rush, 4 CPU cores must march through 16 passes (<code>3,072 ms</code>) while restaurant queues wait.</li>
+        <li><strong>GPU lanes scale across waves:</strong> Lighting up 32 parallel GPU lanes finishes all 64 dish photos in just 2 waves (<code>96 ms</code> — <strong>32x faster</strong>).</li>
+      </ul>
+    </div>
+
+    <div class="tk-spotlight">
+      <div class="tk-eyebrow">KodeFood Connection · Section 02</div>
+      <h2>Why Data Science Asked: "Do We Have GPUs?"</h2>
+      <p>Now you can picture why KodeFood&rsquo;s Data Science team asked about GPUs on Day 1: vision scoring across restaurant batches creates massive parallel image math—now let&rsquo;s see how teams provision those GPUs in the cloud.</p>
+    </div>
+
+    <div class="tk-card">
+      <h2>Next Visual Lab</h2>
+      <div class="tk-links">
+        <a class="tk-link-card" href="lab-02-gpus-in-the-cloud-always-on-vs-batch.html">
+          <span class="tk-link-src">NEXT · VISUAL LAB 02</span>
+          <span class="tk-link-title">GPUs in the Cloud: Always-On vs. Scale-to-Zero</span>
+          <span class="tk-link-desc">Watch a 24-hour KodeFood day compare an always-on GPU server against job-based scale-to-zero GPUs.</span>
+        </a>
+        <a class="tk-link-card" href="index.html">
+          <span class="tk-link-src">LAB HUB</span>
+          <span class="tk-link-title">Section 02 Visual-Based Labs Index</span>
+          <span class="tk-link-desc">View completion status across both guided visual labs.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <p class="disclaimer">Guided visual simulation for KodeFood Section 02 (Videos 003–006). Self-contained offline HTML lab.</p>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'kodefood_visual_lab01_v4';
+      var DEFAULT_STATE = {
+        step: 1,
+        visited: { '1': true },
+        completed: {},
+        t1Done: false,
+        t2Done: false,
+        q1: null,
+        q2: null,
+        q3: null
+      };
+
+      function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function safeDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+      var state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      var savedRaw = safeGet(STORAGE_KEY);
+      if (savedRaw) {
+        try {
+          var parsed = JSON.parse(savedRaw);
+          if (parsed && typeof parsed === 'object') {
+            Object.keys(DEFAULT_STATE).forEach(function (k) {
+              if (parsed[k] !== undefined) state[k] = parsed[k];
+            });
+          }
+        } catch (e) {}
+      }
+
+      var showTakeaways = false;
+      var resetConfirmPending = false;
+      var resetTimer = null;
+      var animPct = 0;
+      var animRunning = false;
+      var rafId = null;
+
+      var ICONS = {
+        cpuGpu: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
+        check: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+      };
+
+      var QUIZ = [
+        {
+          id: 'q1',
+          question: 'Q1. In Task 1 (4 dish photos on a quiet morning), why did the 4-core CPU seem good enough at first?',
+          opts: [
+            { id: 'A', text: '4 CPU cores handled all 4 photos in a single pass (192 ms), so the scaling limit was not obvious yet', ok: true, msg: 'Correct! Tiny batches fit across 4 CPU cores in 1 pass, hiding what happens at real rush volume.' },
+            { id: 'B', text: 'Because a 4-core CPU processed 4 photos faster than a 32-lane GPU', ok: false, msg: 'Look back at Task 1: the GPU still finished faster (60 ms vs. 192 ms)—CPU just felt acceptable at 4 photos.' },
+            { id: 'C', text: 'Because the CPU skipped scoring 3 of the 4 photos', ok: false, msg: 'All 4 photo tiles completed—it only took 1 pass because there were only 4 photos.' }
+          ]
+        },
+        {
+          id: 'q2',
+          question: 'Q2. In Task 2 (64 dish photos during the lunch rush), what happened to CPU time vs. GPU time?',
+          opts: [
+            { id: 'A', text: 'CPU time stayed at 192 ms because 4 cores can score 64 photos in 1 pass too', ok: false, msg: '4 CPU cores can only score 4 photos at a time—64 photos required 16 sequential passes (3,072 ms)!' },
+            { id: 'B', text: 'The 4 CPU cores marched through 16 slow passes (3,072 ms), while all 32 GPU lanes swept 64 photos in 2 waves (96 ms)', ok: true, msg: 'Spot on! CPU time jumped 16x while the GPU stayed fast at 32x speedup.' },
+            { id: 'C', text: 'The GPU slowed down to 3,072 ms because 64 photos filled all 32 lanes', ok: false, msg: 'Filling all 32 lanes is what makes the GPU fast—completing 64 photos in just 2 parallel waves.' }
+          ]
+        },
+        {
+          id: 'q3',
+          question: 'Q3. Based on both runs, why did KodeFood\'s Data Science team immediately ask "Do we have GPUs?"',
+          opts: [
+            { id: 'A', text: 'Because scoring large vendor photo batches creates heavy parallel work that piles up on CPUs but flies across GPU lanes', ok: true, msg: 'Exactly! GPUs turn 16 slow CPU passes into 2 fast parallel waves when restaurant batches grow.' },
+            { id: 'B', text: 'Because CPUs cannot open JPEG files without a graphics card', ok: false, msg: 'CPUs scored all 4 photos in Task 1—the bottleneck is parallel vision throughput at scale.' },
+            { id: 'C', text: 'Because KodeFood only ever receives 4 photos per day', ok: false, msg: 'Task 2 showed real lunch-rush batches (64+ photos) where CPUs crawl and GPUs shine.' }
+          ]
+        }
+      ];
+
+      function saveState() { safeSet(STORAGE_KEY, JSON.stringify(state)); }
+
+      function maxUnlockedStep() {
+        var m = 1;
+        if (state.completed['1']) m = 2;
+        if (state.completed['1'] && state.completed['2']) m = 3;
+        return m;
+      }
+
+      function quizAllCorrect() {
+        return QUIZ.every(function (q) {
+          var pick = state[q.id];
+          var opt = q.opts.find(function (o) { return o.id === pick; });
+          return !!(opt && opt.ok);
+        });
+      }
+
+      function currentPctForStep(stepNum) {
+        if (animRunning && state.step === stepNum) return animPct;
+        if (stepNum === 1) return state.t1Done ? 100 : 0;
+        if (stepNum === 2) return state.t2Done ? 100 : 0;
+        return 100;
+      }
+
+      function runAnimation(stepNum) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        var doneKey = stepNum === 1 ? 't1Done' : 't2Done';
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          animRunning = false;
+          animPct = 100;
+          state[doneKey] = true;
+          state.completed[String(stepNum)] = true;
+          saveState();
+          renderAll();
+          return;
+        }
+        animRunning = true;
+        animPct = 0;
+        var start = null;
+        var duration = stepNum === 1 ? 950 : 1850;
+        function tick(ts) {
+          if (!start) start = ts;
+          animPct = Math.min(100, ((ts - start) / duration) * 100);
+          renderStage();
+          if (animPct < 100 && state.step === stepNum && !showTakeaways) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = null;
+            animRunning = false;
+            state[doneKey] = true;
+            state.completed[String(stepNum)] = true;
+            saveState();
+            renderAll();
+          }
+        }
+        renderStage();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function renderStage() {
+        var s = state.step;
+        var stTitle = document.getElementById('stageTitle');
+        var stTag = document.getElementById('stageTag');
+        var wrap = document.getElementById('stageContent');
+
+        if (s === 1) {
+          stTitle.innerHTML = ICONS.cpuGpu + ' Task 1: Quiet Morning (4 Dish Photos)';
+          stTag.textContent = state.t1Done ? 'COMPLETE · 1 CPU PASS' : (animRunning ? 'SCORING 4 PHOTOS...' : 'READY TO RUN');
+          var pct1 = currentPctForStep(1);
+          var elapsed1 = (pct1 / 100) * 192;
+          var cpuDone1 = pct1 === 0 ? 0 : Math.min(4, Math.floor((elapsed1 / 192) * 4 + 0.0001));
+          var gpuDone1 = pct1 === 0 ? 0 : (elapsed1 >= 60 ? 4 : Math.min(4, Math.floor((elapsed1 / 60) * 4 + 0.0001)));
+
+          var cpuSvg1 = '';
+          var gpuSvg1 = '';
+          for (var i = 0; i < 4; i++) {
+            var x1 = 44 + i * 168;
+            cpuSvg1 += '<rect x="' + x1 + '" y="62" width="144" height="44" rx="7" fill="' + (i < cpuDone1 ? '#1D4ED8' : '#E2E8F0') + '" stroke="#94A3B8" stroke-width="1.2"/>';
+            cpuSvg1 += '<text x="' + (x1 + 72) + '" y="89" text-anchor="middle" fill="' + (i < cpuDone1 ? '#FFFFFF' : '#475569') + '" font-size="12" font-weight="700" font-family="var(--font-mono)">Photo #' + (i + 1) + '</text>';
+
+            gpuSvg1 += '<rect x="' + x1 + '" y="186" width="144" height="44" rx="7" fill="' + (i < gpuDone1 ? '#0D9488' : '#E2E8F0') + '" stroke="#94A3B8" stroke-width="1.2"/>';
+            gpuSvg1 += '<text x="' + (x1 + 72) + '" y="213" text-anchor="middle" fill="' + (i < gpuDone1 ? '#FFFFFF' : '#475569') + '" font-size="12" font-weight="700" font-family="var(--font-mono)">Lane ' + (i + 1) + '</text>';
+          }
+
+          wrap.innerHTML =
+            '<div class="kpi-strip">' +
+              '<div class="kpi-box"><div class="kpi-label">CPU (4 Cores · 1 Pass)</div><div class="kpi-val num primary">' + (pct1 === 0 ? '0 / 4' : (cpuDone1 + ' / 4 (' + Math.round(elapsed1) + ' ms)')) + '</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">GPU (4/32 Lanes · 1 Wave)</div><div class="kpi-val num ok">' + (pct1 === 0 ? '0 / 4' : (gpuDone1 + ' / 4 (' + (gpuDone1 === 4 ? '60' : Math.round(elapsed1)) + ' ms)')) + '</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">CPU Bottleneck Visible?</div><div class="kpi-val num warn">' + (pct1 === 0 ? 'Ready' : 'Not Yet (192 ms)') + '</div></div>' +
+            '</div>' +
+            '<div class="stage-canvas">' +
+              '<svg viewBox="0 0 740 264" role="img" aria-label="4 dish photos completing in 1 CPU pass vs 1 GPU wave">' +
+                '<text x="44" y="44" fill="#1D4ED8" font-size="11.5" font-weight="700" font-family="var(--font-mono)">CPU (4 CORES): FINISHES ALL 4 PHOTOS IN 1 PASS (192 ms)</text>' +
+                cpuSvg1 +
+                '<line x1="44" y1="134" x2="696" y2="134" stroke="#CBD5E1" stroke-dasharray="5 5"/>' +
+                '<text x="44" y="168" fill="#0F766E" font-size="11.5" font-weight="700" font-family="var(--font-mono)">GPU (USES 4 OF 32 LANES): FINISHES IN 1 WAVE (60 ms)</text>' +
+                gpuSvg1 +
+              '</svg>' +
+            '</div>';
+          return;
+        }
+
+        if (s === 2) {
+          stTitle.innerHTML = ICONS.cpuGpu + ' Task 2: Lunch Rush (64 Dish Photos)';
+          stTag.textContent = state.t2Done ? 'COMPLETE · GPU 32x FASTER' : (animRunning ? 'SCORING 64 PHOTOS...' : 'READY TO RUN');
+          var pct2 = currentPctForStep(2);
+          var elapsed2 = (pct2 / 100) * 3072;
+          var cpuPasses = Math.min(16, Math.floor((elapsed2 / 3072) * 16 + 0.0001));
+          var cpuDone2 = pct2 === 0 ? 0 : Math.min(64, cpuPasses * 4);
+          var gpuWaves = pct2 === 0 ? 0 : (elapsed2 >= 96 ? 2 : (elapsed2 >= 48 ? 1 : 0));
+          var gpuDone2 = pct2 === 0 ? 0 : Math.min(64, Math.max(elapsed2 > 0 ? 32 : 0, gpuWaves * 32));
+          if (pct2 === 100) { cpuDone2 = 64; gpuDone2 = 64; cpuPasses = 16; gpuWaves = 2; }
+
+          var cpuSvg2 = '';
+          var gpuSvg2 = '';
+          for (var j = 0; j < 64; j++) {
+            var r2 = Math.floor(j / 16);
+            var c2 = j % 16;
+            var tx = 36 + c2 * 42;
+            var tyC = 46 + r2 * 22;
+            var tyG = 176 + r2 * 22;
+            cpuSvg2 += '<rect x="' + tx + '" y="' + tyC + '" width="36" height="17" rx="3" fill="' + (j < cpuDone2 ? '#E11D48' : '#E2E8F0') + '" stroke="#94A3B8" stroke-width="0.8"/>';
+            gpuSvg2 += '<rect x="' + tx + '" y="' + tyG + '" width="36" height="17" rx="3" fill="' + (j < gpuDone2 ? '#0D9488' : '#E2E8F0') + '" stroke="#94A3B8" stroke-width="0.8"/>';
+          }
+
+          wrap.innerHTML =
+            '<div class="kpi-strip">' +
+              '<div class="kpi-box"><div class="kpi-label">CPU (16 Slow Passes)</div><div class="kpi-val num alert">' + (pct2 === 0 ? '0 / 64' : (cpuDone2 + ' / 64 (' + Math.round(elapsed2) + ' ms)')) + '</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">GPU (2 Fast Waves)</div><div class="kpi-val num ok">' + (pct2 === 0 ? '0 / 64' : (gpuDone2 + ' / 64 (' + (gpuDone2 === 64 ? '96' : Math.round(elapsed2)) + ' ms)')) + '</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">GPU Lanes Active</div><div class="kpi-val num ok">' + (pct2 === 0 ? 'Ready' : '32 / 32 (100% · 32x Faster)') + '</div></div>' +
+            '</div>' +
+            '<div class="stage-canvas">' +
+              '<svg viewBox="0 0 740 280" role="img" aria-label="64 dish photos marching across 16 CPU passes vs sweeping 2 GPU parallel waves">' +
+                '<text x="36" y="32" fill="#BE123C" font-size="11.5" font-weight="700" font-family="var(--font-mono)">CPU (4 CORES): CRAWLS THROUGH 16 SEQUENTIAL PASSES (3,072 ms — BACKLOG!)</text>' +
+                cpuSvg2 +
+                '<line x1="36" y1="142" x2="704" y2="142" stroke="#CBD5E1" stroke-dasharray="5 5"/>' +
+                '<text x="36" y="164" fill="#0F766E" font-size="11.5" font-weight="700" font-family="var(--font-mono)">GPU (32 LANES): SWEEPS ALL 64 PHOTOS IN 2 PARALLEL WAVES (96 ms — 32x FASTER)</text>' +
+                gpuSvg2 +
+              '</svg>' +
+            '</div>';
+          return;
+        }
+
+        stTitle.innerHTML = ICONS.check + ' Side-by-Side Recap: Quiet Morning vs. Lunch Rush';
+        stTag.textContent = 'OBSERVATION RECAP';
+        wrap.innerHTML =
+          '<div class="kpi-strip">' +
+            '<div class="kpi-box"><div class="kpi-label">Task 1 (4 Photos)</div><div class="kpi-val num primary">CPU 192 ms · GPU 60 ms</div></div>' +
+            '<div class="kpi-box"><div class="kpi-label">Task 2 (64 Photos)</div><div class="kpi-val num ok">CPU 3,072 ms · GPU 96 ms</div></div>' +
+            '<div class="kpi-box"><div class="kpi-label">Quiz Progress</div><div class="kpi-val num ' + (quizAllCorrect() ? 'ok' : 'warn') + '">' +
+              (QUIZ.filter(function (q) { var o = q.opts.find(function (x) { return x.id === state[q.id]; }); return o && o.ok; }).length) + ' / 3 Correct</div></div>' +
+          '</div>' +
+          '<div class="stage-canvas">' +
+            '<svg viewBox="0 0 740 272" role="img" aria-label="Recap comparing 4-photo CPU pass against 64-photo CPU slowdown and GPU 2-wave speed">' +
+              '<rect x="24" y="26" width="336" height="220" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>' +
+              '<text x="192" y="54" text-anchor="middle" fill="#1D4ED8" font-size="12.5" font-weight="700" font-family="var(--font-mono)">TASK 1: 4 PHOTOS (QUIET)</text>' +
+              '<rect x="48" y="76" width="288" height="44" rx="6" fill="#DBEAFE" stroke="#1D4ED8"/><text x="192" y="103" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="600">CPU (1 pass): 192 ms</text>' +
+              '<rect x="48" y="134" width="288" height="44" rx="6" fill="#CCFBF1" stroke="#0D9488"/><text x="192" y="161" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="700">GPU (1 wave): 60 ms</text>' +
+              '<text x="192" y="218" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">CPU feels okay at small scale</text>' +
+
+              '<rect x="380" y="26" width="336" height="220" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>' +
+              '<text x="548" y="54" text-anchor="middle" fill="#0F766E" font-size="12.5" font-weight="700" font-family="var(--font-mono)">TASK 2: 64 PHOTOS (RUSH)</text>' +
+              '<rect x="404" y="76" width="288" height="44" rx="6" fill="#FFE4E6" stroke="#E11D48"/><text x="548" y="103" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="700">CPU (16 passes): 3,072 ms</text>' +
+              '<rect x="404" y="134" width="288" height="44" rx="6" fill="#CCFBF1" stroke="#0D9488"/><text x="548" y="161" text-anchor="middle" fill="#0F766E" font-size="12.5" font-weight="700">GPU (2 waves): 96 ms</text>' +
+              '<text x="548" y="218" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="700">32/32 Lanes · 32x Faster!</text>' +
+            '</svg>' +
+          '</div>';
+      }
+
+      function renderStepPane() {
+        var s = state.step;
+        var el = document.getElementById('stepBody');
+
+        if (s === 1) {
+          el.innerHTML =
+            '<span class="beat-badge">Guided Visual Task 1 of 2</span>' +
+            '<h2 class="step-h2">Quiet Morning: 4 Dish Photos</h2>' +
+            '<p class="step-copy">Start on a quiet morning when one restaurant uploads <strong>4 dish photos</strong>. Click below to watch 4 CPU cores vs. 32 GPU lanes score them.</p>' +
+            '<div class="action-panel">' +
+              '<button type="button" class="btn btn-primary btn-lg" id="runTask1Btn"' + (animRunning ? ' disabled' : '') + '>' +
+                (animRunning ? 'Scoring 4 Photos...' : (state.t1Done ? '&#8635; Replay Quiet Morning (4 Photos)' : '&#9654; Score 4 Dish Photos (Quiet Morning)')) +
+              '</button>' +
+            '</div>' +
+            (state.t1Done
+              ? '<div class="obs-card"><h3>What You Just Observed</h3><p>With just 4 photos, the 4 CPU cores finished in <strong>1 pass</strong> (<code>192 ms</code>)—so it is easy to think you do not need a GPU yet. Click <strong>Next: Lunch Rush (64 Photos)</strong> to see what happens when real vendor volume arrives.</p></div>'
+              : '<div class="feedback-box info">Click <strong>Score 4 Dish Photos</strong> above to watch Task 1 and unlock the Lunch Rush test.</div>');
+          return;
+        }
+
+        if (s === 2) {
+          el.innerHTML =
+            '<span class="beat-badge">Guided Visual Task 2 of 2</span>' +
+            '<h2 class="step-h2">Lunch Rush: 64 Dish Photos</h2>' +
+            '<p class="step-copy">Now restaurants upload <strong>64 dish photos</strong> at once during lunch rush. Click below and watch what happens to CPU passes vs. GPU parallel waves.</p>' +
+            '<div class="action-panel">' +
+              '<button type="button" class="btn btn-primary btn-lg" id="runTask2Btn"' + (animRunning ? ' disabled' : '') + '>' +
+                (animRunning ? 'Scoring 64 Photos...' : (state.t2Done ? '&#8635; Replay Lunch Rush (64 Photos)' : '&#9654; Score 64 Dish Photos (Lunch Rush)')) +
+              '</button>' +
+            '</div>' +
+            (state.t2Done
+              ? '<div class="obs-card"><h3>Compare Task 1 vs. Task 2</h3><p>When volume jumped from 4 to 64 photos, CPU time exploded <strong>16x</strong> (<code>192 ms &rarr; 3,072 ms</code>) across 16 passes—while the GPU lit up all 32 lanes and swept all 64 photos in just <strong>2 parallel waves</strong> (<code>96 ms</code>, <strong>32x faster</strong>). Click <strong>Next: Observation Quiz</strong>.</p></div>'
+              : '<div class="feedback-box info">Click <strong>Score 64 Dish Photos</strong> above to watch the lunch-rush difference and unlock the quiz.</div>');
+          return;
+        }
+
+        var quizHtml = QUIZ.map(function (q) {
+          var pick = state[q.id];
+          var chosenOpt = q.opts.find(function (o) { return o.id === pick; });
+          var optsHtml = q.opts.map(function (o) {
+            var cls = 'option-btn';
+            if (pick === o.id) cls += o.ok ? ' correct' : ' wrong';
+            return '<button type="button" class="' + cls + '" data-q="' + q.id + '" data-opt="' + o.id + '"><strong>' + o.id + '.</strong> ' + o.text + '</button>';
+          }).join('');
+          return '<div class="quiz-block">' +
+            '<p class="quiz-q">' + q.question + '</p>' +
+            '<div class="options-list">' + optsHtml + '</div>' +
+            (chosenOpt ? '<div class="q-feedback ' + (chosenOpt.ok ? 'ok' : 'err') + '">' + chosenOpt.msg + '</div>' : '') +
+          '</div>';
+        }).join('');
+
+        el.innerHTML =
+          '<span class="beat-badge quiz">Observation Quiz</span>' +
+          '<h2 class="step-h2">Check What You Observed</h2>' +
+          '<p class="step-copy">Use the side-by-side visual recap on the left to answer these three short questions from Task 1 and Task 2.</p>' +
+          quizHtml +
+          (quizAllCorrect()
+            ? '<div class="feedback-box ok">All 3 answers correct! Click <strong>Finish &amp; View Takeaways</strong> below.</div>'
+            : '<div class="feedback-box info">Answer all 3 observation questions correctly to complete this lab.</div>');
+      }
+
+      function renderTopbar() {
+        var pills = document.getElementById('stepPills');
+        var maxU = maxUnlockedStep();
+        var labels = ['1 · Quiet Morning (4)', '2 · Lunch Rush (64)', '3 · Observation Quiz'];
+        var html = '';
+        for (var i = 1; i <= 3; i++) {
+          var cls = 'step-pill';
+          if (state.visited[String(i)]) cls += ' visited';
+          if (state.completed[String(i)]) cls += ' done';
+          var cur = (state.step === i) ? ' aria-current="step"' : '';
+          var dis = (i > maxU) ? ' disabled' : '';
+          html += '<button type="button" class="' + cls + '" data-step="' + i + '"' + cur + dis + '>' + labels[i - 1] + '</button>';
+        }
+        pills.innerHTML = html;
+      }
+
+      function renderFooter() {
+        document.getElementById('prevBtn').disabled = state.step <= 1 || animRunning;
+        document.getElementById('stepCounter').textContent = 'Step ' + state.step + ' of 3';
+        var slot = document.getElementById('nextSlot');
+        if (state.step === 1) {
+          slot.innerHTML = '<button type="button" class="btn btn-primary" id="nextBtn"' + (!state.completed['1'] || animRunning ? ' disabled' : '') + '>Next: Lunch Rush (64 Photos) &rarr;</button>';
+        } else if (state.step === 2) {
+          slot.innerHTML = '<button type="button" class="btn btn-primary" id="nextBtn"' + (!state.completed['2'] || animRunning ? ' disabled' : '') + '>Next: Observation Quiz &rarr;</button>';
+        } else {
+          slot.innerHTML = '<button type="button" class="btn btn-primary" id="finishBtn"' + (!state.completed['3'] ? ' disabled' : '') + '>Finish &amp; View Takeaways</button>';
+        }
+      }
+
+      function renderAll() {
+        document.getElementById('mainWorkspace').hidden = showTakeaways;
+        document.getElementById('takeawaysPage').hidden = !showTakeaways;
+        renderTopbar();
+        if (!showTakeaways) {
+          renderStage();
+          renderStepPane();
+          renderFooter();
+        }
+      }
+
+      function goToStep(n) {
+        if (n < 1 || n > 3 || n > maxUnlockedStep() || animRunning) return;
+        showTakeaways = false;
+        state.step = n;
+        state.visited[String(n)] = true;
+        saveState();
+        renderAll();
+      }
+
+      document.getElementById('brandIcon').innerHTML = ICONS.cpuGpu;
+
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        var btn = document.getElementById('resetBtn');
+        if (!resetConfirmPending) {
+          resetConfirmPending = true; btn.textContent = 'Confirm Reset'; btn.classList.add('btn-danger');
+          resetTimer = setTimeout(function () { resetConfirmPending = false; btn.textContent = 'Reset'; btn.classList.remove('btn-danger'); }, 3000);
+        } else {
+          clearTimeout(resetTimer); resetConfirmPending = false; btn.textContent = 'Reset'; btn.classList.remove('btn-danger');
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          animRunning = false; animPct = 0;
+          safeDel(STORAGE_KEY);
+          state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); goToStep(1);
+        }
+      });
+
+      document.getElementById('stepPills').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-step]');
+        if (b && !b.disabled) goToStep(parseInt(b.getAttribute('data-step'), 10));
+      });
+      document.getElementById('prevBtn').addEventListener('click', function () { goToStep(state.step - 1); });
+      document.getElementById('nextSlot').addEventListener('click', function (e) {
+        var nb = e.target.closest('#nextBtn');
+        if (nb && !nb.disabled) goToStep(state.step + 1);
+        var fb = e.target.closest('#finishBtn');
+        if (fb && !fb.disabled && state.completed['3']) { showTakeaways = true; renderAll(); }
+      });
+
+      document.getElementById('tkBackBtn').addEventListener('click', function () { showTakeaways = false; renderAll(); });
+      document.getElementById('tkRestartBtn').addEventListener('click', function () {
+        safeDel(STORAGE_KEY);
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); goToStep(1);
+      });
+
+      document.getElementById('stepBody').addEventListener('click', function (e) {
+        if (e.target.closest('#runTask1Btn')) { runAnimation(1); return; }
+        if (e.target.closest('#runTask2Btn')) { runAnimation(2); return; }
+        var qBtn = e.target.closest('[data-q]');
+        if (qBtn) {
+          var qid = qBtn.getAttribute('data-q');
+          var optId = qBtn.getAttribute('data-opt');
+          state[qid] = optId;
+          if (quizAllCorrect()) state.completed['3'] = true;
+          else delete state.completed['3'];
+          saveState();
+          renderAll();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        var tg = e.target.tagName;
+        if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || e.target.isContentEditable) return;
+        if (showTakeaways && e.key === 'ArrowLeft') { showTakeaways = false; renderAll(); return; }
+        if (showTakeaways) return;
+        if (e.key === 'ArrowRight' && state.step < maxUnlockedStep()) goToStep(state.step + 1);
+        if (e.key === 'ArrowLeft' && state.step > 1) goToStep(state.step - 1);
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -67,9 +67,9 @@
   <main class="wrap">
     <header class="hero">
       <div>
-        <span class="tag">SECTION 02 · VISUAL-BASED LABS</span>
+        <span class="tag">SECTION 02 · GUIDED VISUAL LABS</span>
         <h1>KodeFood GPU Fundamentals — Visual Learning Labs</h1>
-        <p class="sub">Self-contained, offline interactive labs built for Section 02: first exploring why KodeFood steps off hosted OpenAI/Claude APIs to build in-house, then visualizing sequential CPU vs. parallel GPU execution and VRAM hardware.</p>
+        <p class="sub">Two focused, guided visual experiments for Section 02: watch each animation first, compare the two runs, then answer 3 short observation questions at the end.</p>
       </div>
       <button type="button" class="btn" id="clearProgressBtn">Reset All Progress</button>
     </header>
@@ -79,14 +79,14 @@
         <div>
           <div class="lab-head">
             <span class="lab-num">VISUAL LAB 01</span>
-            <span class="status-pill" id="statusLab1">0 / 6 STEPS</span>
+            <span class="status-pill" id="statusLab1">0 / 3 STEPS</span>
           </div>
-          <h2>Hosted AI API vs. In-House ML Model</h2>
-          <p class="lab-desc">Watch burst traffic hit external rate gates, observe silent upstream model drift across an 8.0 approval threshold, inspect VPC privacy boundaries, and route 5 KodeFood workloads in an engineering design review.</p>
+          <h2>Sequential CPU vs. Parallel GPU</h2>
+          <p class="lab-desc">Watch 4 CPU cores handle a quiet 4-photo batch, then see CPU wait time explode on a 64-photo lunch rush while 32 GPU lanes sweep it in 2 waves—followed by a 3-question observation quiz.</p>
         </div>
         <div>
-          <p class="lab-meta">Pairs with Videos 001 &amp; 002 · 6 interactive steps</p>
-          <a href="lab-01-api-vs-inhouse-gpu-decision.html" class="btn btn-primary">Launch Visual Lab 01 &rarr;</a>
+          <p class="lab-meta">Pairs with Videos 003–006 · 2 guided tasks + quiz</p>
+          <a href="lab-01-sequential-cpu-vs-parallel-gpu.html" class="btn btn-primary">Launch Visual Lab 01 &rarr;</a>
         </div>
       </article>
 
@@ -94,14 +94,14 @@
         <div>
           <div class="lab-head">
             <span class="lab-num">VISUAL LAB 02</span>
-            <span class="status-pill" id="statusLab2">0 / 6 STEPS</span>
+            <span class="status-pill" id="statusLab2">0 / 3 STEPS</span>
           </div>
-          <h2>Sequential CPU vs. Parallel GPU</h2>
-          <p class="lab-desc">Run an animated tile-wave race across 4 CPU cores and 32 GPU lanes, explore an interactive GPU cross-section with a 16 GB VRAM reservoir, and diagnose choked data-fetch pipelines.</p>
+          <h2>GPUs in the Cloud: Always-On vs. Scale-to-Zero</h2>
+          <p class="lab-desc">Watch a 24-hour KodeFood day run on an always-on GPU server (21 idle hours) vs. scale-to-zero cloud jobs (~90s warm-up, 0 idle hours)—followed by a 3-question observation quiz.</p>
         </div>
         <div>
-          <p class="lab-meta">Pairs with Videos 003–007 · 6 interactive steps</p>
-          <a href="lab-02-sequential-cpu-vs-parallel-gpu.html" class="btn btn-primary">Launch Visual Lab 02 &rarr;</a>
+          <p class="lab-meta">Pairs with Video 008 · 2 guided tasks + quiz</p>
+          <a href="lab-02-gpus-in-the-cloud-always-on-vs-batch.html" class="btn btn-primary">Launch Visual Lab 02 &rarr;</a>
         </div>
       </article>
     </section>
@@ -124,20 +124,20 @@
       }
 
       function renderStatus() {
-        var c1 = readDoneCount('kodefood_gpu_lab01_v2');
-        var c2 = readDoneCount('kodefood_gpu_lab02_v2');
+        var c1 = readDoneCount('kodefood_visual_lab01_v4');
+        var c2 = readDoneCount('kodefood_visual_lab02_v3');
         var el1 = document.getElementById('statusLab1');
         var el2 = document.getElementById('statusLab2');
-        el1.textContent = c1 >= 6 ? 'COMPLETE (6 / 6)' : (c1 + ' / 6 STEPS');
-        el2.textContent = c2 >= 6 ? 'COMPLETE (6 / 6)' : (c2 + ' / 6 STEPS');
-        el1.className = 'status-pill' + (c1 >= 6 ? ' done' : '');
-        el2.className = 'status-pill' + (c2 >= 6 ? ' done' : '');
+        el1.textContent = c1 >= 3 ? 'COMPLETE (3 / 3)' : (c1 + ' / 3 STEPS');
+        el2.textContent = c2 >= 3 ? 'COMPLETE (3 / 3)' : (c2 + ' / 3 STEPS');
+        el1.className = 'status-pill' + (c1 >= 3 ? ' done' : '');
+        el2.className = 'status-pill' + (c2 >= 3 ? ' done' : '');
       }
 
       document.getElementById('clearProgressBtn').addEventListener('click', function () {
         try {
-          localStorage.removeItem('kodefood_gpu_lab01_v2');
-          localStorage.removeItem('kodefood_gpu_lab02_v2');
+          localStorage.removeItem('kodefood_visual_lab01_v4');
+          localStorage.removeItem('kodefood_visual_lab02_v3');
         } catch (e) {}
         renderStatus();
       });
