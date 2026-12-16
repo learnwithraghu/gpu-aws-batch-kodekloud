@@ -27,6 +27,6 @@ This is also why the same GPU can perform differently across applications. A wel
 
 We will return to that distinction when we compare CPUs and GPUs directly. For now, notice that a GPU's identity is not defined only by the images it produces. Its defining idea is the way it applies many similar operations across many pieces of data.
 
-In the KodeFood course, this becomes important when we move from simple image checks to a real vision model. The model's calculations create work that can be handled in parallel, which is why the GPU becomes relevant. Before we get to that use, though, let's ask how a processor associated with pixels became a tool for much more.
+In the KodeFood course, this becomes important when we move from simple image checks to a real vision model. The model's calculations create work that can be handled in parallel, which is why the GPU becomes relevant. Next, let's connect this directly to KodeFood and answer the fundamental question: why does our image-scoring model actually need a GPU?
 
 ---
