@@ -9,7 +9,7 @@
 
 ---
 
-Welcome back. We just saw where a hosted vision API starts to pinch once dish photos arrive at scale. Does that mean every engineering team should reject external APIs and build its own model from scratch? Not automatically.
+Let's pick up right where we left off. We just saw where a hosted vision API starts to pinch once dish photos arrive at scale. Does that mean every engineering team should reject external APIs and build its own model from scratch? Not automatically.
 
 In real engineering reviews, build versus buy is not about pride; it is about the shape of the problem. A hosted API still wins when photo volume is low, when requirements change every week, or when a team has no machine-learning staff to own a model. In those cases, paying per call saves months of engineering time, and you happily accept a variable bill in exchange for zero model maintenance.
 

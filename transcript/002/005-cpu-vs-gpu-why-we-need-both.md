@@ -9,7 +9,7 @@
 
 ---
 
-Welcome back. If a GPU can do so much parallel work, why does a computer still need a CPU? The short answer is that these processors are designed around different strengths. A useful system gives each one work that fits.
+Let's dig into the next piece. If a GPU can do so much parallel work, why does a computer still need a CPU? The short answer is that these processors are designed around different strengths. A useful system gives each one work that fits.
 
 A CPU is a general-purpose processor. It is well suited to controlling a program, making decisions, coordinating steps, and handling work where one result leads to the next. Applications depend on that kind of activity constantly: reading inputs, choosing what to do, managing requests, and organizing the overall task.
 

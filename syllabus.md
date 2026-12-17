@@ -10,12 +10,12 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 |---------|-------|--------|--------|-------|------|-------|
 | **01** | The Real-World GPU Problem | [`01-restaurant-portal/`](01-restaurant-portal/) | 3 | 1 | 1 | 5 |
 | **02** | GPU Fundamentals: From Silicon to Cloud | [`transcript/002/`](transcript/002/) | 7 | 0 | 0 | 7 |
-| **03** | AWS Batch Fundamentals: CPU & GPU Spot in the Console | [`02-aws-batch/`](02-aws-batch/) | 1 | 5 | 1 | 7 |
+| **03** | AWS Batch Foundations & CPU Pipeline | [`02-aws-batch/`](02-aws-batch/) | 7 | 5 | 0 | 12 |
 | **04** | Uploading Restaurant Portal Photos to Amazon S3 | [`03-s3-upload/`](03-s3-upload/) | 1 | 2 | 1 | 4 |
 | **05** | Building & Integrating the ML Menu Satisfaction Scorer | [`04-menu-scorer/`](04-menu-scorer/) | 4 | 2 | 1 | 7 |
 | **06** | Why CPU Isn't Enough: Real Vision ML (CLIP) and the Case for GPUs | [`05-why-gpu-clip-scorer/`](05-why-gpu-clip-scorer/) | 3 | 2 | 1 | 6 |
 | **07** | Moving CLIP Scoring Out of the Portal into AWS Batch GPU | [`06-clip-scorer-aws-batch/`](06-clip-scorer-aws-batch/) | 1 | 4 | 1 | 6 |
-| **Total** | | | **20** | **16** | **6** | **42** |
+| **Total** | | | **26** | **16** | **5** | **47** |
 
 ---
 
@@ -51,20 +51,26 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 
 ---
 
-## Section 03 — AWS Batch Fundamentals: CPU & GPU Spot in the Console
+## Section 03 — AWS Batch Foundations & CPU Pipeline
 
+- **Transcripts:** [`transcript/003/`](transcript/003/)
 - **Folder:** [`02-aws-batch/`](02-aws-batch/)
 - **Guides:** [`02-aws-batch/README.md`](02-aws-batch/README.md) · [`01`](02-aws-batch/01-region-roles-and-network/GUIDE.md) · [`02`](02-aws-batch/02-create-the-compute-environment/GUIDE.md) · [`03`](02-aws-batch/03-create-the-job-queue/GUIDE.md) · [`04`](02-aws-batch/04-create-the-job-definition/GUIDE.md) · [`05`](02-aws-batch/05-submit-the-first-job/GUIDE.md) · [`06`](02-aws-batch/06-create-a-gpu-spot-environment/GUIDE.md) · [`07`](02-aws-batch/07-create-the-gpu-queue-and-job/GUIDE.md) · [`08`](02-aws-batch/08-submit-the-gpu-job/GUIDE.md) · [`09`](02-aws-batch/09-clean-up/GUIDE.md)
 
 | # | Type | Topic Title | Focus |
 |---|------|-------------|-------|
-| 001 | Video (Theory) | AWS Batch Mental Model: Compute Environments, Queues, Job Definitions, and Jobs | How Batch separates infrastructure, scheduling queues, job recipes, and executions (and scales to zero with `minvCpus=0`). |
-| 002 | Demo | `[Demo]` Verifying Region, IAM Roles, VPC Network, and Log Group (`01`) | Confirm Tokyo (`ap-northeast-1`), `ecsInstanceRole`, `AWSServiceRoleForBatch`, VPC/subnet/SG, and `/aws/batch/job` (`02-aws-batch/01-region-roles-and-network/GUIDE.md`). |
-| 003 | Demo | `[Demo]` Creating the CPU Compute Environment, Queue, and Job Definition (`02`–`04`) | Build `kodefood-ce`, `kodefood-queue`, and `kodefood-job` in the AWS Console (`02`, `03`, `04`). |
-| 004 | Demo | `[Demo]` Submitting the First CPU Job and Inspecting CloudWatch Logs (`05`) | Submit a job to `kodefood-queue`, trace `SUBMITTED → RUNNABLE → RUNNING → SUCCEEDED`, and read `/aws/batch/job` (`05`). |
-| 005 | Demo | `[Demo]` Creating the GPU Spot Environment, Queue, and GPU Job Definition (`06`–`07`) | Build `kodefood-gpu-ce-spot` (`g4dn.xlarge`, `ECS_AL2023_NVIDIA`, `minvCpus=0`), `kodefood-gpu-queue`, and `kodefood-gpu-job` requesting 1 GPU (`06`, `07`). |
-| 006 | Demo | `[Demo]` Running the GPU Smoke Test (`nvidia-smi`) on Tesla T4 (`08`) | Submit `kodefood-gpu-smoke-1`, understand Spot `RUNNABLE` placement, and verify `Tesla T4` in CloudWatch (`08`). |
-| 007 | Lab | `[Lab]` End-to-End AWS Batch Console Walkthrough and Safe Cleanup (`09`) | Reproduce the `kodefood-*` Batch stack, verify GPU output, and tear down only `kodefood-*` resources cleanly (`09`). |
+| 001 | Video (Theory) | [Why Not Just Run Jobs on EC2, Lambda, or ECS?](transcript/003/001-why-not-run-jobs-on-ec2-lambda-or-ecs.md) | Compare self-managed EC2, short event-driven Lambda functions, and always-on ECS services to surface the gap for queued finite jobs. |
+| 002 | Video (Theory) | [What Is AWS Batch, Really?](transcript/003/002-what-is-aws-batch-really.md) | Introduce AWS Batch for finite, bursty workloads with scale-to-zero, and explain why we validate a clean CPU pipeline foundation first. |
+| 003 | Video (Theory) | [Inside AWS Batch: How a Job Gets From Submission to Execution](transcript/003/003-inside-aws-batch-submission-to-execution.md) | Unpack Job Definitions, Jobs, Job Queues, and Compute Environments using the KodeFood kitchen model. |
+| 004 | Video (Theory) | [Where Your Jobs Actually Run: Choosing a Compute Environment](transcript/003/004-choosing-a-compute-environment.md) | Weigh infrastructure control against operational overhead across Fargate, EC2, ECS Managed Instances, and EKS behind one Batch queue interface. |
+| 005 | Demo | `[Demo]` Verify Region, IAM Roles, Network, and Log Group | Confirm Tokyo (`ap-northeast-1`), `ecsInstanceRole`, `AWSServiceRoleForBatch`, VPC/subnet/SG, and `/aws/batch/job` (`02-aws-batch/01-region-roles-and-network/GUIDE.md`). |
+| 006 | Demo | `[Demo]` Create a CPU Compute Environment | Build the managed CPU compute environment (`kodefood-ce`, `minvCpus=0`) in the AWS Console (`02-aws-batch/02-create-the-compute-environment/GUIDE.md`). |
+| 007 | Demo | `[Demo]` Create a Job Queue | Create `kodefood-queue` and wire it to the CPU compute environment (`02-aws-batch/03-create-the-job-queue/GUIDE.md`). |
+| 008 | Video (Theory) | [Anatomy of a Job Definition](transcript/003/008-anatomy-of-a-job-definition.md) | Unpack container image, CPU/memory scheduling contract, split IAM permissions, logging, timeouts/retries, and immutable revisions. |
+| 009 | Demo | `[Demo]` Create a CPU Job Definition | Register `kodefood-job` in the AWS Console with container image, resource limits, and logging (`02-aws-batch/04-create-the-job-definition/GUIDE.md`). |
+| 010 | Video (Theory) | [How Batch Schedules Your Jobs](transcript/003/010-how-batch-schedules-your-jobs.md) | Trace lifecycle states (`SUBMITTED`, `PENDING`, `RUNNABLE`, `STARTING`, `RUNNING`, `SUCCEEDED`/`FAILED`) and placement vs. application debugging. |
+| 011 | Demo | `[Demo]` Submit Your First CPU Job and Read Logs | Submit a job to `kodefood-queue`, observe state transitions, and inspect output in `/aws/batch/job` (`02-aws-batch/05-submit-the-first-job/GUIDE.md`). |
+| 012 | Video (Theory) | [Array Jobs and Job Dependencies](transcript/003/012-array-jobs-and-job-dependencies.md) | Fan out parallel child jobs with Array Jobs and enforce ordered multi-stage execution with Job Dependencies. |
 
 ---
 

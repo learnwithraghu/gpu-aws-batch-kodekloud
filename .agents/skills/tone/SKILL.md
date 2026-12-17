@@ -14,7 +14,7 @@ Transcripts are written to be read aloud by the instructor and later paired with
 - **Primary persona (Sections 001–008):** A calm, clear senior platform engineer guiding a junior engineer through one real production problem — **KodeFood** (processing vendor menu photos into captions and `accepted`/`rejected` catalog decisions on AWS Batch with GPUs).
 - **Section 009 variation:** A concise magazine-explainer voice — one clear global through-line (supply chain, power, geopolitics, regulations, economics) that still reconnects to the KodeFood Batch job (`RUNNABLE` in Tokyo, Spot capacity, scale-to-zero).
 - **Teaching voice:** Clear and concise, with natural energy. Let the explanation unfold conversationally: give the learner a moment to picture the situation, build the reason for a change, and then introduce the mechanism. Use a small number of useful real-world examples or one memorable metaphor; do not introduce side topics just to add length.
-- **Linked series:** Start every spoken script with the words **"Welcome back"**. End with one short question or a brief introduction to the next part, so the videos connect. Keep the handoff within the current video's stated topic and material: do not preview, teach, or name later course topics that have not yet been covered. If the next part is unknown, end on a question that naturally opens the current topic rather than guessing what comes next.
+- **Linked series:** Open every spoken script with a brief, natural greeting or continuity phrase (such as *"Welcome back"*, *"Good to have you here"*, *"Let's pick up where we left off"*, *"Let's keep going"*, or *"Great to see you again"*), varying the opener across consecutive videos instead of repeating *"Welcome back"* every time. End with one short question or a brief introduction to the next part, so the videos connect. Keep the handoff within the current video's stated topic and material: do not preview, teach, or name later course topics that have not yet been covered. If the next part is unknown, end on a question that naturally opens the current topic rather than guessing what comes next.
 
 ## 2. Strict Boundary by Lecture Type
 
@@ -29,6 +29,12 @@ Transcripts are written to be read aloud by the instructor and later paired with
 ## 2.1 Transcript Source Boundary
 
 For transcript-writing requests, use the user's prompt and `syllabus.md` for the section topic, titles, order, and supplied course context. Do not inspect application code, READMEs, infrastructure guides, diagrams, environment files, or repository history, and do not search the web to fill in the script. Avoid implementation details or claims that are not in the prompt or syllabus. Do not use later syllabus entries as permission to introduce future material early; teach only what belongs to the requested video and what has been discussed so far. If essential context is missing, keep the wording general or ask the user.
+
+## 2.2 Section Pacing, Titles & Theory/Demo Interleaving
+
+- **Problem-first sequencing & approachable titles:** Introduce new services by starting from familiar tools or the learner's real operational problem before naming the new mechanism (e.g., *"Why Not Just Run Jobs on EC2, Lambda, or ECS?"* → *"What Is AWS Batch, Really?"*). Prefer clear, curiosity-driven titles over textbook headings or acronym-heavy lists.
+- **Interleave theory with demos ("learn → see"):** Never bunch all `[Demo]` or `[Lab]` items at the end of a section. Place each conceptual video right before the demo that brings it to life so learners reinforce every mental model by seeing it in action.
+- **Theory-only transcripts by default:** When the user supplies a mixed outline containing theory topics alongside `[Demo]` or `[Lab]` items for context, write transcripts only for the theory videos unless demo/lab scripts are explicitly requested.
 
 ## 3. Audio & Teleprompter Rules
 
@@ -49,7 +55,7 @@ For transcript-writing requests, use the user's prompt and `syllabus.md` for the
 
 Structure every `Video` transcript around these five beats (without rigid headings in the spoken body):
 
-1. **Welcome back + hook:** Begin with "Welcome back" and quickly connect to the prior part or pose a focused "why" question or real operational symptom (*"Welcome back. Why separate storage logic from GPU processing at all?"*).
+1. **Varied opener + hook:** Start with a brief, varied greeting or continuity phrase (avoid repeating `"Welcome back"` in consecutive videos) and quickly connect to the prior part or pose a focused "why" question or real operational symptom (*"Good to have you here. Why separate storage logic from GPU processing at all?"*).
 2. **Slow Build & Tradeoff:** Walk through the naive path vs. what changes at scale. Explain the reasoning before naming the mechanism.
 3. **How It's Done in a Company (Diagnostic Lens + Industry Anchor):**
    - Explain what breaks in production and how engineers isolate the fault layer (data path vs. model path; orchestrator vs. host vs. workload IAM; placement vs. runtime).
@@ -76,7 +82,7 @@ These are beats, not a checklist of mandatory topics. Include only the ones need
 
 ---
 
-<Spoken teleprompter script: starts with "Welcome back"; usually 8–10 short paragraphs; aims for 520–600 spoken words and stays below 650; ends with a short question or next-part handoff; no timestamps or subheadings in spoken body>
+<Spoken teleprompter script: starts with a brief, varied greeting or continuity opener (do not repeat "Welcome back" across consecutive videos); usually 8–10 short paragraphs; aims for 520–600 spoken words and stays below 650; ends with a short question or next-part handoff; no timestamps or subheadings in spoken body>
 
 ---
 
@@ -88,7 +94,7 @@ Include this section only when relevant links are supplied by the user or alread
 ## 6. Pre-Finish Checklist
 
 Before saving any transcript:
-- [ ] Spoken script starts with **"Welcome back"** and aims for **4–5 minutes** (usually 520–600 words, never over 650).
+- [ ] Spoken script opens with a brief, natural greeting or continuity phrase (varied across consecutive videos, not repeating "Welcome back") and aims for **4–5 minutes** (usually 520–600 words, never over 650).
 - [ ] Opens with a focused question, tension point, or symptom immediately after the greeting.
 - [ ] Contains **no** line-by-line code explanations or CLI command readouts in `Video` scripts.
 - [ ] Includes a "how companies really operate / debug this" lens.
@@ -98,11 +104,12 @@ Before saving any transcript:
 - [ ] Handoff and examples stay within the requested video's scope; they do not preview or introduce untaught future topics.
 - [ ] Contains no timestamps, stage directions, or video-editing cues.
 - [ ] Include `## Further reading (not spoken)` only when the user or syllabus supplies relevant links; do not research additional sources for a transcript.
+- [ ] Section order follows a problem-first ramp with approachable titles and interleaves theory videos with demos rather than bunching all demos together.
 - [ ] If any section/lecture title was changed or any video, demo, lab, topic, or section was added, removed, or reordered, `syllabus.md` (and the section's `TOPICS.md` if present) is updated to match.
 
 ## 7. Separate Transcript Files
 
-Save each video in its own Markdown file under `transcript/<section-number>/`, using a stable lecture-numbered name such as `001-short-title.md`. Keep only one video's spoken script in each file. Do not create placeholder transcripts before the user provides the videos and their source material.
+Save each video in its own Markdown file under `transcript/<section-number>/`, using a stable lecture-numbered name such as `001-short-title.md`. When demos or labs are interleaved in `syllabus.md`, use each theory video's exact lecture number from `syllabus.md` (for example `001`, `002`, `008`, `010`, `012`) as both its filename prefix and its `# Video <NNN>` / `**Lecture#:**` metadata. Keep only one video's spoken script in each file. Do not create placeholder transcripts before the user provides the videos and their source material.
 
 ## 8. Keeping `syllabus.md` in Sync
 

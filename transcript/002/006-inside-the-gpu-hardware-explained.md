@@ -9,7 +9,7 @@
 
 ---
 
-Welcome back. We know a GPU excels at parallel math and works alongside a CPU. Now let's peek inside the hardware—not with a complex chip diagram, just the simple mental model an engineer actually needs.
+Let's take the next step. We know a GPU excels at parallel math and works alongside a CPU. Now let's peek inside the hardware—not with a complex chip diagram, just the simple mental model an engineer actually needs.
 
 Inside a GPU, two things matter most: compute and memory. First, instead of a few large processing paths like a CPU, a GPU packs many smaller compute units built to run similar calculations side by side. When our image-scoring model hands over a grid of pixels, the GPU spreads that repetitive math across those units at once.
 

@@ -9,7 +9,7 @@
 
 ---
 
-Welcome back. A GPU can be inside your own computer, or it can be part of infrastructure you access through a cloud provider. The processor's purpose does not change, but the way you obtain, prepare, and operate it does.
+Great to see you again. A GPU can be inside your own computer, or it can be part of infrastructure you access through a cloud provider. The processor's purpose does not change, but the way you obtain, prepare, and operate it does.
 
 With a cloud GPU, you request computing capacity from a provider rather than purchasing and maintaining the physical machine yourself. The GPU still exists in a real server, in a real data center. Providers make that capacity available in different forms: a GPU-backed virtual machine, a managed machine-learning environment, or a service that runs queued compute jobs.
 

@@ -9,7 +9,7 @@
 
 ---
 
-Welcome back. Our Data Science team just asked whether we have GPUs. Before we talk about hardware specs or cloud servers, let's build a simple picture of what a GPU actually is.
+Good to have you here. Our Data Science team just asked whether we have GPUs. Before we talk about hardware specs or cloud servers, let's build a simple picture of what a GPU actually is.
 
 Imagine you need to paint a massive stadium wall one single color before tonight's game. You could hire one brilliant master artist—someone who can design a blueprint, mix custom shades, and manage the entire venue—and ask them to paint the wall one square foot at a time. They are incredibly skilled, but the job still takes forever because only one brush is moving.
 

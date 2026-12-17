@@ -9,7 +9,7 @@
 
 ---
 
-Welcome back. Now that we know a GPU is built to run many similar operations in parallel, let's answer the fundamental question behind our Data Science team's request: why does KodeFood's image-scoring model actually need one?
+Let's keep going. Now that we know a GPU is built to run many similar operations in parallel, let's answer the fundamental question behind our Data Science team's request: why does KodeFood's image-scoring model actually need one?
 
 Start with what does not need a GPU. If we only checked basic rules on a vendor's photo—like file size, image dimensions, or a quick brightness average—a regular server processor would finish in a blink. There is very little math involved, so adding special hardware would bring extra cost without solving a real problem.
 
