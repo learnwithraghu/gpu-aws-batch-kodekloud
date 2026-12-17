@@ -185,16 +185,6 @@
     .tk-eyebrow { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
     .tk-spotlight h2 { margin: 0 0 8px; font-size: 16px; }
     .tk-spotlight p { margin: 0; font-size: 14px; color: var(--text-muted); }
-    .tk-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-    .tk-link-card {
-      display: grid; gap: 4px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);
-      background-color: var(--surface-elevated); color: var(--text); text-decoration: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .tk-link-card:hover { border-color: var(--primary); background-color: var(--surface); }
-    .tk-link-src { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--primary); }
-    .tk-link-title { font-size: 13.5px; font-weight: 650; color: var(--text); }
-    .tk-link-desc { font-size: 12.5px; color: var(--text-muted); }
 
     @media (prefers-reduced-motion: reduce) {
       * { transition-duration: 0.01ms !important; }
@@ -213,7 +203,6 @@
       </div>
       <nav class="step-pills" id="stepPills" aria-label="Lab Steps"></nav>
       <div class="topbar-right">
-        <a href="index.html" class="btn">All Labs</a>
         <button type="button" class="btn" id="resetBtn">Reset</button>
       </div>
     </div>
@@ -264,22 +253,6 @@
       <div class="tk-eyebrow">KodeFood Connection · Section 02</div>
       <h2>Why Data Science Asked: "Do We Have GPUs?"</h2>
       <p>Now you can picture why KodeFood&rsquo;s Data Science team asked about GPUs on Day 1: vision scoring across restaurant batches creates massive parallel image math—now let&rsquo;s see how teams provision those GPUs in the cloud.</p>
-    </div>
-
-    <div class="tk-card">
-      <h2>Next Visual Lab</h2>
-      <div class="tk-links">
-        <a class="tk-link-card" href="lab-02-gpus-in-the-cloud-always-on-vs-batch.html">
-          <span class="tk-link-src">NEXT · VISUAL LAB 02</span>
-          <span class="tk-link-title">GPUs in the Cloud: Always-On vs. Scale-to-Zero</span>
-          <span class="tk-link-desc">Watch a 24-hour KodeFood day compare an always-on GPU server against job-based scale-to-zero GPUs.</span>
-        </a>
-        <a class="tk-link-card" href="index.html">
-          <span class="tk-link-src">LAB HUB</span>
-          <span class="tk-link-title">Section 02 Visual-Based Labs Index</span>
-          <span class="tk-link-desc">View completion status across both guided visual labs.</span>
-        </a>
-      </div>
     </div>
   </section>
 

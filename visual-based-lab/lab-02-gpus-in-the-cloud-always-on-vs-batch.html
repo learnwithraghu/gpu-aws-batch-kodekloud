@@ -185,16 +185,6 @@
     .tk-eyebrow { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
     .tk-spotlight h2 { margin: 0 0 8px; font-size: 16px; }
     .tk-spotlight p { margin: 0; font-size: 14px; color: var(--text-muted); }
-    .tk-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-    .tk-link-card {
-      display: grid; gap: 4px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);
-      background-color: var(--surface-elevated); color: var(--text); text-decoration: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .tk-link-card:hover { border-color: var(--primary); background-color: var(--surface); }
-    .tk-link-src { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--primary); }
-    .tk-link-title { font-size: 13.5px; font-weight: 650; color: var(--text); }
-    .tk-link-desc { font-size: 12.5px; color: var(--text-muted); }
 
     @media (prefers-reduced-motion: reduce) {
       * { transition-duration: 0.01ms !important; }
@@ -213,7 +203,6 @@
       </div>
       <nav class="step-pills" id="stepPills" aria-label="Lab Steps"></nav>
       <div class="topbar-right">
-        <a href="index.html" class="btn">All Labs</a>
         <button type="button" class="btn" id="resetBtn">Reset</button>
       </div>
     </div>
@@ -264,22 +253,6 @@
       <div class="tk-eyebrow">KodeFood Connection · Next Up</div>
       <h2>Why KodeFood Uses Job-Based Cloud GPUs</h2>
       <p>Because restaurant photo batches arrive in waves and do not require sub-second live responses, running finite GPU jobs that scale back to zero fits KodeFood&rsquo;s workload cleanly—setting up the exact batch concepts coming next in the course.</p>
-    </div>
-
-    <div class="tk-card">
-      <h2>Navigate Section 02 Visual Labs</h2>
-      <div class="tk-links">
-        <a class="tk-link-card" href="lab-01-sequential-cpu-vs-parallel-gpu.html">
-          <span class="tk-link-src">PREVIOUS · VISUAL LAB 01</span>
-          <span class="tk-link-title">Sequential CPU vs. Parallel GPU</span>
-          <span class="tk-link-desc">Review the 32-photo parallel GPU race vs. the 16-step sequential dependency chain.</span>
-        </a>
-        <a class="tk-link-card" href="index.html">
-          <span class="tk-link-src">LAB HUB</span>
-          <span class="tk-link-title">Section 02 Visual-Based Labs Index</span>
-          <span class="tk-link-desc">View completion status across both guided visual labs.</span>
-        </a>
-      </div>
     </div>
   </section>
 
