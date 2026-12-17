@@ -46,7 +46,6 @@ ALLOWED_RES_ICONS = {
     "iam",
     "vpc",
     "instance2",
-    "codebuild",
 }
 
 ALLOWED_GR_ICONS = {

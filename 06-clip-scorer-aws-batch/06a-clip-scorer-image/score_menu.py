@@ -21,6 +21,7 @@ from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
 
 MODEL_ID = "openai/clip-vit-base-patch16"
+MODEL_PATH = os.environ.get("MODEL_PATH") or ("/app/model" if os.path.isdir("/app/model") else MODEL_ID)
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 THRESHOLD = 8.0
 ALLOWED_EXT = (".jpg", ".jpeg", ".png", ".webp", ".gif")
@@ -56,8 +57,9 @@ def main() -> None:
         print(f"[GPU CHECK] Device: CPU (no CUDA GPU detected) | PyTorch {torch.__version__}", flush=True)
 
     t_load = time.perf_counter()
-    processor = CLIPProcessor.from_pretrained(MODEL_ID)
-    model = CLIPModel.from_pretrained(MODEL_ID).to(DEVICE).eval()
+    local_only = os.path.isdir(MODEL_PATH)
+    processor = CLIPProcessor.from_pretrained(MODEL_PATH, local_files_only=local_only)
+    model = CLIPModel.from_pretrained(MODEL_PATH, local_files_only=local_only).to(DEVICE).eval()
     print(f"[MODEL]     {MODEL_ID} loaded on {DEVICE.upper()} in {time.perf_counter() - t_load:.2f}s", flush=True)
 
     s3 = boto3.client("s3", region_name=region)
