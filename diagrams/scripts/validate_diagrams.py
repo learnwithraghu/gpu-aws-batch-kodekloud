@@ -4,7 +4,7 @@
 Checks performed:
 1. Expected file set (kodefood-architecture-evolution.drawio + README.md).
 2. Well-formed XML with <mxfile> -> <diagram> -> <mxGraphModel> -> <root> and cells 0 & 1.
-3. Expected 6 tabs in exact order.
+3. Expected 6 evolution tabs + 2 AWS Batch reference tabs in exact order.
 4. Unique mxCell IDs and valid parent / source / target references per tab.
 5. Positive width and height on every vertex <mxGeometry>.
 6. Child-within-parent bounds check for vertices inside containers.
@@ -33,6 +33,8 @@ EXPECTED_TABS = (
     "04 - Add CPU Scorer",
     "05 - CLIP on CPU",
     "06 - Batch GPU (Final)",
+    "Ref 01 - AWS Batch Anatomy",
+    "Ref 02 - Lifecycle & Patterns",
 )
 
 ALLOWED_RES_ICONS = {
@@ -42,6 +44,8 @@ ALLOWED_RES_ICONS = {
     "ecr",
     "ec2",
     "ecs",
+    "fargate",
+    "eks",
     "cloudwatch",
     "iam",
     "vpc",
