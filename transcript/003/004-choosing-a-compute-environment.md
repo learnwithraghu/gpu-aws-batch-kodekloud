@@ -4,29 +4,27 @@
 **Lecture#:** 004
 **Sheet title:** Where Your Jobs Actually Run: Choosing a Compute Environment
 **Type:** Video
-**Runtime target:** 4–5 minutes maximum
+**Runtime target:** ~3–3.5 minutes
 **Topic code:** Not provided in source material
 
 ---
 
-Let's dig into that fourth piece. Every AWS Batch job eventually needs real compute underneath it, so why does Batch give you four different compute environment options: Fargate, EC2, ECS Managed Instances, and EKS?
+Every Batch job eventually lands on real compute underneath, which is why AWS gives you four compute environment backends: Fargate, ECS Managed Instances, EC2, and EKS.
 
-Because teams differ in how much infrastructure control they need versus how much operational maintenance they want to own. The job queue and submission workflow stay the same across all four, while the compute environment determines what runs underneath and who manages the hosts.
+The job queue and submission workflow stay identical across all four. What changes is the tradeoff between infrastructure control and how much host maintenance your team wants to own.
 
-Start with AWS Fargate, the serverless container option. With Fargate, you never pick instance types, patch host operating systems, or worry about packing jobs onto virtual machines. You specify the CPU and memory each job needs, and AWS provisions isolated container capacity on demand. The tradeoff is that Fargate is CPU-only with fixed resource combinations and no GPU or deep host customization.
+AWS Fargate is the hands-off serverless option. You don't pick instance types, patch operating systems, or pack jobs onto virtual machines. You just specify CPU and memory, and AWS provisions isolated container capacity on demand. For a lightweight nightly CPU report run by a team that doesn't want to manage servers, Fargate removes host overhead completely. Its limit is flexibility: it's CPU-only, with fixed resource shapes and no GPU or deep host customization.
 
-At the other end is an EC2-backed compute environment. Here AWS Batch manages virtual machines inside your account, scaling them up when the queue grows and shutting them down when idle. You gain control over instance families, On-Demand or Spot purchasing, host configuration, and specialized hardware including GPUs. The tradeoff is that you must think about instance sizing, capacity availability, and how jobs fit onto machines.
+Next along the spectrum sits ECS Managed Instances. Your jobs run on EC2 infrastructure orchestrated through ECS, giving you broader instance and hardware flexibility than pure Fargate, while AWS takes over much of the provisioning, lifecycle, and host maintenance teams normally handle themselves.
 
-Between those two sits ECS Managed Instances. This option bridges serverless Fargate and traditional EC2 compute environments. Your jobs still run on EC2 infrastructure orchestrated through ECS, giving you broader hardware and instance flexibility than pure Fargate, while AWS takes over much of the underlying instance provisioning, lifecycle, and host maintenance that teams normally manage themselves.
+At the full-control end sits an EC2-backed compute environment. Here Batch manages virtual machines inside your account, scaling them up when work queues and shutting them down when idle. You control instance families, On-Demand or Spot purchasing, host configuration, and specialized hardware like GPUs. The tradeoff is owning instance sizing, capacity availability, and how jobs fit onto machines.
 
-The fourth option is Amazon EKS. Instead of asking Batch to provision separate EC2 instances or Fargate tasks, Batch schedules jobs as pods onto an existing Kubernetes cluster you operate. Organizations already standardized on Kubernetes for networking, security policies, and monitoring love this because they gain Batch queuing without inventing a parallel compute stack. The downside is Kubernetes complexity, so teams rarely adopt EKS solely for Batch.
+Amazon EKS is the fourth path. Instead of launching separate EC2 instances or Fargate tasks, Batch schedules jobs as pods onto a Kubernetes cluster you already operate. Teams standardized on Kubernetes for networking, security policy, and monitoring gain Batch queuing without inventing a second compute stack. Because Kubernetes carries real operational weight, though, teams rarely adopt EKS just to run Batch.
 
-In real companies, choosing among these four comes down to two practical questions. First, what hardware and customization does the workload actually demand? Second, what platform and operational skills does the team already maintain?
+Picking between the four usually comes down to two practical questions: what hardware and host customization does the workload actually need, and what platform does your team already maintain? That's why KodeFood starts on an EC2-backed compute environment even while running CPU jobs today—it keeps the door open for specialized instance types and accelerators later without changing a single line in how jobs are submitted or queued.
 
-Let's apply those questions in one quick diagnostic check. Consider two workloads: a lightweight nightly CPU report for a team that refuses to manage servers, and KodeFood's pipeline starting on CPU today with specialized compute and accelerators planned ahead. Which compute environment fits each team best? For the hands-off nightly CPU job, Fargate removes host management completely, while for KodeFood, starting with an EC2-backed compute environment keeps the architecture ready for specialized instance types later without changing how jobs are submitted or queued.
+All four engines sit behind the exact same Batch interface: Fargate for serverless CPU, ECS Managed Instances for AWS-managed EC2 flexibility, EC2 for full hardware control, and EKS when Kubernetes is already home.
 
-Keep the unifying mental model clear. All four compute environments sit behind the exact same Batch queue and job interface; only the execution engine underneath changes: Fargate for hands-off serverless CPU, EC2 for full hardware control, ECS Managed Instances for AWS-managed EC2 flexibility, and EKS when Kubernetes is already home.
-
-Now that the architecture is clear, let's put the foundation in place—starting with verifying the account setup, building our CPU compute environment, and wiring up a job queue.
+With the architecture settled, let's build the foundation in the console—starting by checking the account setup, creating our CPU compute environment, and wiring up the job queue so we're ready to submit real jobs.
 
 ---

@@ -4,29 +4,25 @@
 **Lecture#:** 012
 **Sheet title:** Array Jobs and Job Dependencies
 **Type:** Video
-**Runtime target:** 4–5 minutes maximum
+**Runtime target:** ~2.5–3 minutes
 **Topic code:** Not provided in source material
 
 ---
 
-You just watched a single job travel from submission to logs. Real production pipelines rarely stop at one standalone job, so how does AWS Batch handle hundreds of parallel inputs or multi-step workflows without forcing you to write custom orchestration scripts?
+You've seen one job travel from submission all the way to its logs. Production pipelines rarely stop at a single standalone run, so how do you handle hundreds of parallel inputs or multi-step workflows without writing custom orchestration scripts?
 
-It gives you two native building blocks right inside job submission: array jobs and job dependencies. Together they let you express both fan-out parallelism and strict ordering while keeping every individual container small and focused.
+AWS Batch builds two primitives right into job submission: array jobs and job dependencies. Together they cover both fan-out parallelism and strict ordering while keeping every container small and focused.
 
-Start with array jobs. Imagine one hundred restaurants upload new dish folders over a busy weekend. Instead of writing a loop in your portal that makes one hundred separate submission calls, or stuffing all one hundred folders into one giant slow job, you submit a single array job with a count of one hundred.
+Start with array jobs. Suppose a hundred restaurants upload new dish folders over a busy weekend. Instead of looping in your portal to submit a hundred separate requests—or cramming every folder into one slow mega-job—you submit one array job with a size of a hundred.
 
-AWS Batch fans that single submission out into one hundred child jobs automatically. Each child job runs the same job definition, receives its own unique index number from Batch, and uses that index to pick up its own slice of input data. The compute environment scales up to run as many child jobs in parallel as capacity limits allow, while keeping each failure isolated so one bad folder never ruins the other ninety-nine.
+Batch fans that single request out into a hundred child jobs automatically. Each child runs the same job definition, receives its own index—zero, one, two, all the way up to ninety-nine—and processes its own slice of input data. Your compute environment runs as many in parallel as its limits allow, and retries stay isolated so one bad folder never takes down the other ninety-nine.
 
-Now look at the second pattern: job dependencies. Sometimes work cannot happen all at once because step two genuinely needs step one's output first. You might need to validate and normalize incoming images before scoring them, or build a combined catalog summary only after every dish folder finishes processing.
+Job dependencies solve the opposite problem: work that has to happen in order. Maybe step two needs validated images from step one, or a daily catalog summary can't run until every restaurant folder is scored.
 
-Instead of polling in a loop from your web server to ask when step one is done, you submit step two right away and declare a dependency on step one's job identifier. Batch holds step two in the pending state automatically—using zero compute—until the upstream job succeeds. If step one fails, downstream steps stay safely blocked rather than wasting compute on incomplete inputs.
+Rather than polling from your web server to wait for step one, you submit step two immediately and declare a dependency on step one's job ID. Batch parks step two in `PENDING`—burning zero compute—until the upstream job succeeds. If step one fails, downstream steps stay safely blocked instead of wasting compute on incomplete data.
 
-Real engineering teams often combine both patterns into a clean fan-out, fan-in pipeline. An array job processes dozens of independent folders concurrently, and a single summary job depends on the entire array. That summary job stays parked safely in pending until the very last child job finishes, and then wakes up automatically to gather the results into one final output.
+Combine both and you get a clean fan-out, fan-in pipeline: an array job scores two hundred independent restaurant folders in parallel, and a single daily report job depends on the entire array. It stays safely parked in `PENDING` and wakes up automatically only after every last child job finishes.
 
-Let's test this with one diagnostic check. Suppose KodeFood needs to score two hundred independent restaurant folders and then publish one daily catalog report once every folder is scored. Which pattern handles the two hundred folders efficiently, and which protects the daily report from running too early? An array job fans out all two hundred folders in parallel with isolated retries, while a job dependency holds the daily report in pending until the array succeeds.
-
-Keep this clean mental model in mind whenever you design batch pipelines. Array jobs scale outward across independent parallel slices of data, while job dependencies chain forward across ordered stages—keeping every container simple, focused, and easy to restart on its own.
-
-Looking at your own workloads, which tasks could fan out safely as parallel array children, and which stages truly need an upstream dependency before they start?
+Looking at your own workloads, which steps can fan out safely as parallel array children, and which truly need an upstream dependency before they start?
 
 ---

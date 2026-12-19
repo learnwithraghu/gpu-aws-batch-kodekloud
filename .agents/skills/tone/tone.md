@@ -4,14 +4,46 @@ This reference accompanies [`SKILL.md`](SKILL.md) with concrete patterns and bef
 
 ---
 
-## 1. Spoken Phrasing Shifts (Documentation vs. Audio-First Teleprompter)
+## 1. Spoken Phrasing Shifts (Formulaic / Textbook vs. Anthropic–Databricks Voice)
 
-| Avoid (Documentation / Monotone / Code-Heavy) | Prefer (Teleprompter / Question-Led / Senior Engineer Voice) |
+| Avoid (Documentation / Formulaic / Meta-Labeled) | Prefer (Peer-Level / Contractions / Natural Flow) |
 |---|---|
-| *"Submit to `gpu-teaching-gpu-smoke-queue-spot` using `gpu-teaching-caption-job` with overrides `IMAGE_PREFIX` and `python /app/describe_items.py`."* | *"Welcome back. Now we tell Batch which vendor folder to process, and Batch figures out where that job should run."* |
-| *"According to DoorDash's blog post at URL X, they solved this exact problem with GPU batch jobs."* | *"Good to have you here. DoorDash has written publicly about treating menu imagery as part of product quality. Why does that matter when we build a catalog?"* |
-| *"In `describe_items.py`, line 42 calls `processor(images=batch)` and moves tensors to `cuda:0`."* | *"Let's keep going. Inside the caption step, each image becomes numbers the model can process in parallel on the GPU. What makes that work practical at scale?"* |
-| *"That's it here for IAM roles. In the next video we will cover networking."* | *"Let's pick up where we left off. The key is separating orchestrator, host, and application permissions. Which permission boundary would you check first for this job?"* |
+| *"Submit to `gpu-teaching-gpu-smoke-queue-spot` using `gpu-teaching-caption-job` with overrides `IMAGE_PREFIX` and `python /app/describe_items.py`."* | *"Now we tell Batch which vendor folder to process, and Batch figures out where that job should run."* |
+| *"Let's run a quick diagnostic check. Suppose a job stays stuck in runnable for ten minutes while another fails in two seconds. Which one..."* | *"Notice how differently those two failures read. A job stuck in `RUNNABLE` for ten minutes hasn't started a container yet, so you check capacity. A job that hits `RUNNING` and fails two seconds later actually ran your code—so you go straight to its logs."* |
+| *"Here is the core mental model to hold onto. AWS Batch is a managed scheduler..."* | *"Work shows up, capacity spins up. The queue clears, capacity goes away."* |
+| *"It does not give you native queues, and it is not built for long runs."* | *"It doesn't give you native queues, and it's not built for twenty-minute jobs."* |
+| *"Think about what changes operationally when a team adopts that model."* | *"Once you adopt that split, the web portal only submits work—it never worries about where that work runs."* |
+| *"That's it here for IAM roles. In the next video we will cover networking."* | *"Keep host permissions and job permissions separate, and IAM failures get much faster to isolate. Next, we'll look at how networking connects these pieces."* |
+
+---
+
+## 1.1 Section-Level Structural Variety
+
+Consecutive videos shouldn't read like clones stamped from one outline. Vary length (2–5 minutes by topic complexity), structure, and closing move across a section:
+
+| Pattern | Good For | Example Closing Move |
+|---|---|---|
+| **Service-fit contrast** | "Why not X, Y, or Z?" | Surface the gap and point to the service built for it |
+| **Problem → Mechanism → Strategy** | Introducing a new service or approach | Crisp principle + bridge to how it works inside |
+| **Layered walkthrough + analogy** | Multi-part architecture | Natural synthesis analogy + decision teaser |
+| **Decision-matrix comparison** | Choosing among 3–4 backends/options | Direct bridge into hands-on setup demos |
+| **Component anatomy** | Deep dive on a config/contract object | Direct bridge to creating it in the console |
+| **State-by-state lifecycle trace** | Scheduling, queues, runtime debugging | Direct bridge to watching states live |
+| **Two-pattern pairing** | Fan-out/fan-in, complementary primitives | Grounded design question wrapping up the section |
+
+---
+
+## 1.2 Remotion Visual Hook Mapping
+
+Pure spoken prose still gives Remotion rich scene ideas when you choose concrete, drawable anchors and keep one beat per paragraph:
+
+| Spoken Anchor Pattern | Natural Remotion Scene |
+|---|---|
+| *"scales up from zero to clear the burst, then drops right back down to zero"* | Animated scale-to-zero area chart |
+| *"creates revision two instead of overwriting revision one"* | Immutable version card stack with rollback arrow |
+| *"index zero, one, two, all the way up to ninety-nine"* | Fan-out index grid with isolated retry badge |
+| *"Fargate → ECS Managed Instances → EC2, then EKS"* | Left-to-right control vs. ops-overhead spectrum |
+| *"stuck in `RUNNABLE` for ten minutes vs. fails in `RUNNING` after two seconds"* | Split-screen placement vs. container-log diagnostic |
 
 ---
 
@@ -29,44 +61,42 @@ Only name a company when the concept matches the linked `Further reading` source
 
 ## 3. Canonical Examples from This Repo
 
-### Example A — Greeting, "Why," and Company Debugging (`004/001`)
+### Example A — Crisp ~2.5–3 Min Flow, No Quiz Boilerplate (`003/002` style)
 
 ```markdown
-Welcome back. Why separate storage logic from GPU processing at all?
+When EC2 leaves you building your own scheduler, Lambda hits strict time caps, and ECS centers on always-on services, what is AWS Batch, really?
 
-Because they are different kinds of work, and companies debug them differently.
+Start with the shape of the work. KodeFood's restaurant portal waits for vendor requests all day, so it has to stay awake and responsive. Scoring a batch of menu photos is different—it's finite work with a clear start, a bounded input folder, a scored result, and a clean finish.
 
-One side of the application is about data movement. Which images are we reading? Can we access them? Can we produce and store the output correctly? The other side is about model execution. Can the GPU workload start? Can the model process the images? Can it generate useful results within the available memory and time?
+Without a batch scheduler, teams usually end up in one of two traps. Either they leave worker servers running twenty-four hours a day and pay for idle capacity every quiet afternoon, or they maintain brittle scripts that spin machines up, track retries, and tear everything down after every run.
 
-Those two concerns often fail for very different reasons. A missing object, wrong prefix, or write problem is not the same kind of issue as a GPU memory problem or an inference failure. If you mix them together mentally, every failure starts to look the same.
+AWS Batch removes that glue. It's a managed service that schedules and runs containerized jobs across AWS compute capacity. You package your code once and submit jobs as menus arrive. Batch provisions machines, matches each job to the CPU and memory it needs, retries transient failures, and shrinks capacity back down when the queue empties.
 
-That is why this separation is so helpful. It gives the team a clean first question when something breaks: is this a data-path problem, or is this a model-path problem?
+Picture twenty restaurants uploading new menus during a lunch rush, followed by six quiet hours. Capacity scales up to clear the backlog, then winds back down toward zero once those jobs finish. Work arrives, capacity appears. Work finishes, capacity goes away.
 
-When the data is ready, what is the first sign that the GPU job itself has not started?
+That's also why we build this first version on fast, inexpensive CPU workers instead of jumping straight to specialized hardware. You want container packaging, queues, permissions, and logs working predictably on cheap compute before scaling up the machinery underneath.
+
+Next, let's look inside AWS Batch to see the four building blocks that carry a job from submission to execution.
 ```
 
-### Example B — Operational State & Symptom Thinking (`007/006`)
+### Example B — Operational State & Fault Boundary (No Meta-Labels)
 
 ```markdown
-Let's dig into a common operational state. `RUNNABLE` sounds encouraging, but it often frustrates beginners.
+`RUNNABLE` sounds encouraging, which is why it trips so many engineers up.
 
-The important meaning is this: the job is ready in theory, but Batch still has nowhere to place it.
+It means your job is ready in theory, but Batch still doesn't have anywhere to place it. No container has started yet—so your application code hasn't run, and application logs don't exist.
 
-That also means the application is not running yet. No container has started. So this is not the moment to begin blaming the code or searching for application logs.
+That distinction saves a lot of wasted debugging. When a job sits in `RUNNABLE`, ask placement questions: is capacity actually available, does the account have quota for that instance type, or did the job request more memory than the host provides?
 
-In real teams, `RUNNABLE` usually points to one of a few operational questions. Is GPU capacity actually available? Is the chosen purchase model currently placeable? Is the account allowed to launch that kind of instance? Or did the job ask for a resource profile that does not fit the target machine?
-
-Notice what all of those have in common: they are placement questions, not application questions.
-
-So before we inspect application logs, what should we check about capacity?
+The moment a job reaches `RUNNING` and fails two seconds later, the picture flips. Your container actually launched, so that's when you go straight to its logs.
 ```
 
 ### Example C — Section 009 Global Context Connected Back to KodeFood (`009/000`)
 
 ```markdown
-Let's zoom out for a moment. Batch, ECS, EKS, and SageMaker all depend on the same thing: an available accelerator. When the KodeFood job remains RUNNABLE in Tokyo, a small application is meeting a global infrastructure constraint.
+Let's zoom out for a moment. Batch, ECS, EKS, and SageMaker all depend on the same thing: an available accelerator. When the KodeFood job stays `RUNNABLE` in Tokyo, a small application is running into a global infrastructure constraint.
 ...
-KodeFood shows the practical response. It uses finite inference jobs, prefers Spot capacity, and scales toward zero. Captioning vendor dishes does not need a supercluster. It needs a small amount of reliable GPU time, followed by no GPU bill at all.
+KodeFood shows the practical response. It uses finite inference jobs, prefers Spot capacity, and scales toward zero. Captioning vendor dishes doesn't need a supercluster—it needs a short burst of reliable GPU time, followed by no GPU bill at all.
 
-Treat accelerator capacity as a dependency, not an assumption. What does that change about how we think about GPU availability?
+Treat accelerator capacity as a dependency, not an assumption.
 ```

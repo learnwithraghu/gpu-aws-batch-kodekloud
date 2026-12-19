@@ -9,12 +9,17 @@ Apply this skill **every time** you create or edit a transcript under `transcrip
 
 ## 1. Audio-First Goal
 
-Transcripts are written to be read aloud by the instructor and later paired with the instructor's audio, brand kit, and Remotion video. The transcript is the spoken script, not a storyboard: do not add timestamps, shot lists, animation notes, or directions for the editor.
+Transcripts are written to be read aloud by the instructor and later paired with the instructor's audio, brand kit, and Remotion video. The transcript stays 100% pure spoken text, not a storyboard: do not add timestamps, shot lists, animation notes, bracketed visual cues, or directions for the editor.
+
+- **Remotion-ready spoken design:** Because the recorded audio and transcript drive Remotion scene generation later, bake visual structure directly into the spoken prose:
+  - **One visual beat per paragraph:** Keep each paragraph focused on one drawable concept, component, or contrast so paragraphs map cleanly 1-to-1 to Remotion scenes (`<Sequence>`). Never pack two separate numbered items or architecture blocks into one paragraph.
+  - **Drawable spoken anchors:** Use concrete, visualizable hooks in speech — explicit state sequences (`SUBMITTED` → `PENDING` → `RUNNABLE`), numeric curves (`from zero up to handle the burst, then back down to zero`), version progressions (`revision one` → `revision two`), index grids (`zero, one, two, up to ninety-nine`), and side-by-side contrasts (`ten minutes in RUNNABLE` vs. `two seconds in RUNNING`).
+  - **Clean spatial/spectrum ordering:** Walk comparisons, pipelines, and tradeoffs in logical left-to-right order (for example, least control to most control: Fargate → ECS Managed Instances → EC2, then EKS) rather than zig-zagging.
 
 - **Primary persona (Sections 001–008):** A calm, clear senior platform engineer guiding a junior engineer through one real production problem — **KodeFood** (processing vendor menu photos into captions and `accepted`/`rejected` catalog decisions on AWS Batch with GPUs).
 - **Section 009 variation:** A concise magazine-explainer voice — one clear global through-line (supply chain, power, geopolitics, regulations, economics) that still reconnects to the KodeFood Batch job (`RUNNABLE` in Tokyo, Spot capacity, scale-to-zero).
-- **Teaching voice:** Clear and concise, with natural energy. Let the explanation unfold conversationally: give the learner a moment to picture the situation, build the reason for a change, and then introduce the mechanism. Use a small number of useful real-world examples or one memorable metaphor; do not introduce side topics just to add length.
-- **Linked series:** Open every spoken script with a brief, natural greeting or continuity phrase (such as *"Welcome back"*, *"Good to have you here"*, *"Let's pick up where we left off"*, *"Let's keep going"*, or *"Great to see you again"*), varying the opener across consecutive videos instead of repeating *"Welcome back"* every time. End with one short question or a brief introduction to the next part, so the videos connect. Keep the handoff within the current video's stated topic and material: do not preview, teach, or name later course topics that have not yet been covered. If the next part is unknown, end on a question that naturally opens the current topic rather than guessing what comes next.
+- **Teaching voice (Anthropic & Databricks training style):** Speak like a calm, sharp senior engineer walking a capable teammate through architecture — zero hype, zero fluff, zero textbook stiffness. Use natural spoken contractions (`you'll`, `don't`, `that's`, `it's`, `doesn't`, `you're`, `won't`) so every line reads smoothly aloud on a teleprompter. Show, don't announce: skip meta-labels like *"Here is the core mental model to hold onto"*, *"Let's run a quick diagnostic check"*, *"Think about what changes operationally"*, or *"To lock in the architecture."* Anchor abstractions in concrete KodeFood situations rather than generic filler.
+- **Linked series:** Open every spoken script with a brief, natural greeting or continuity phrase (varying the opener across consecutive videos instead of repeating *"Welcome back"*). Vary closings too — use either a crisp forward bridge (especially before a `[Demo]` or the next concept) or an occasional genuine thought question, rather than forcing a quiz question onto every video. Keep every handoff within the current video's stated topic and material: do not preview, teach, or name later course topics that have not yet been covered. If the next part is unknown, end on a plain takeaway or question grounded in the current topic.
 
 ## 2. Strict Boundary by Lecture Type
 
@@ -38,10 +43,13 @@ For transcript-writing requests, use the user's prompt and `syllabus.md` for the
 
 ## 3. Audio & Teleprompter Rules
 
-1. **Runtime ceiling:** Aim for **4–5 minutes** per spoken video script: roughly **520–600 spoken words**, with **650 words as an absolute maximum** (about five minutes at 130 words per minute). A simpler idea may need fewer words; do not pad a script. Count only spoken words, not title, metadata, or further-reading links.
+1. **Topic-sized runtime (2–5 minutes):** Pick the length that fits the topic rather than forcing every video into the same box (**~260–620 spoken words** at ~130 words per minute, with **650 words as an absolute maximum**):
+   - Focused single-concept or two-pattern topic: **2–3 minutes (~260–390 spoken words)**, roughly **5–8 short paragraphs**.
+   - Multi-option comparison, architecture walkthrough, or detailed component breakdown: **3–4.5 minutes (~390–580 spoken words)**, roughly **7–10 short paragraphs**.
+   - Never pad a 2.5-minute idea just to stretch runtime, and never compress a dense 4-minute comparison so tightly that it feels rushed. Count only spoken words, not title, metadata, or further-reading links.
 2. **Breathable paragraph layout:**
-   - Use **8–10 short paragraphs**, usually **1–3 sentences** each, with one idea per paragraph.
-   - Write complete, natural sentences that are easy to scan and read in one take. Avoid long comma chains, dense clauses, and unexplained abbreviations.
+   - Use **5–10 short paragraphs** matching the topic's length, usually **1–3 sentences** each, with one idea (and one visual beat) per paragraph.
+   - Write complete, natural sentences with everyday contractions that are easy to scan and read in one take. Avoid long comma chains, dense clauses, and unexplained abbreviations.
    - Do not add timestamps, phonetic notes, stage directions, or visual cues. Use punctuation and paragraph breaks to support natural pauses.
 3. **Dynamic vocal cadence (avoid flat reading):**
    - Let setup and explanation breathe, then use a short contrast line where it adds emphasis:
@@ -51,20 +59,26 @@ For transcript-writing requests, use the user's prompt and `syllabus.md` for the
    - Use warm, attentive energy and varied sentence length. Avoid sounding like a checklist, abrupt topic jumps, shouting, hype, repetitive rhetorical questions, and instructions to change vocal tone.
    - Never stack a queue name, job definition, env var, and CLI command into a single spoken breath.
 
-## 4. The 5-Beat `Video` Script Flow
+## 4. Flexible `Video` Lesson Arc & Anti-Repetition
 
-Structure every `Video` transcript around these five beats (without rigid headings in the spoken body):
+Shape each `Video` transcript around four flexible parts (without rigid headings or meta-labels in the spoken body):
 
-1. **Varied opener + hook:** Start with a brief, varied greeting or continuity phrase (avoid repeating `"Welcome back"` in consecutive videos) and quickly connect to the prior part or pose a focused "why" question or real operational symptom (*"Good to have you here. Why separate storage logic from GPU processing at all?"*).
-2. **Slow Build & Tradeoff:** Walk through the naive path vs. what changes at scale. Explain the reasoning before naming the mechanism.
-3. **How It's Done in a Company (Diagnostic Lens + Industry Anchor):**
-   - Explain what breaks in production and how engineers isolate the fault layer (data path vs. model path; orchestrator vs. host vs. workload IAM; placement vs. runtime).
-   - Include **at most one learner prediction or diagnostic check** per script (*"Let's make one prediction..."*, *"Notice that the application has not started yet."*).
-   - In **~50% of scripts** (where backed by a link in `Further reading`), weave in **1 short industry anchor sentence** using the right company/system name for that topic (e.g., **DoorDash** for catalog/menu imagery quality, **Uber / Michelangelo** for separating storage/compute or small retryable tasks, **Netflix** for offline batch scoring, **Airbnb / Bighead** for storage lineage). State it as a natural pattern or public engineering reference — never as an academic citation dump or unverified claim.
-4. **Core Mental Model:** Distill the lesson into one crisp operating principle or analogy (e.g., *recipe = job definition, one run = job, line = queue, kitchen = compute environment*).
-5. **Short Forward Handoff:** End with one small question or a brief introduction to the next part, without exposing its untaught topic. Prefer a question that reinforces or naturally extends the current video's subject; name a later topic only when the user explicitly asks for a preview or has already introduced it. Keep it natural and specific; avoid formulaic closings such as *"That's it here for..."*.
+1. **Fast Hook (~15s):** Brief varied opener plus an immediate engineering question, symptom, or tradeoff.
+2. **Layered Mechanism:** Walk logically from the problem or tradeoff to how the mechanism works and what it changes operationally.
+3. **Production Reality (Woven In, Not Bolted On):** Embed one concrete failure mode, debugging distinction, or design tradeoff organically in prose. Do **not** append a standalone self-answered quiz block (*"Let's run a quick diagnostic check..."*) to every video; reserve an explicit learner check-in for **at most 0–1 video per section**, and only when a diagnostic fork is genuinely the climax of the lesson. In **~50% of scripts** (where backed by a link in `Further reading`), weave in **1 short industry anchor sentence** using the right company/system name for that topic (e.g., **DoorDash**, **Uber / Michelangelo**, **Netflix**, **Airbnb / Bighead**). State it naturally — never as an academic citation dump or unverified claim.
+4. **Crisp Landing & Handoff:** State the core takeaway plainly (without meta-announcing *"Here is the mental model..."*) and bridge naturally to the next video or demo, or close on a grounded question. Never spoil untaught future topics.
 
-These are beats, not a checklist of mandatory topics. Include only the ones needed to teach the video's stated idea within the runtime limit.
+### Anti-Repetition Guardrails (Section-Level Variety)
+
+- Across consecutive videos in a section, vary the **opening move**, the **teaching structure** (for example: *service comparison*, *problem-to-mechanism*, *architecture walkthrough*, *decision matrix*, *component anatomy*, *lifecycle trace*, *pattern pairing*), and the **closing cadence**.
+- Avoid stamping every script with the same paragraph-6 scenario formula. Even when weaving in concrete examples, vary where and how they appear.
+- Do **not** repeat canned phrases across a section:
+  - *"Let's run a quick diagnostic check"* / *"Let's test this with one diagnostic check"* / *"Let's apply this lifecycle in one quick diagnostic check"*
+  - *"Let's make one quick prediction"*
+  - *"Here is the core mental model to hold onto"* / *"Keep one practical mental model in mind"* / *"Keep this clean mental model in mind"* / *"Hold onto one clear mental model"*
+  - *"Think about what changes operationally"* / *"To lock in the architecture"*
+  - *"In real companies..."*
+  - *"That's it here..."*
 
 ## 5. Required Markdown Template
 
@@ -77,12 +91,12 @@ These are beats, not a checklist of mandatory topics. Include only the ones need
 **Lecture#:** <NNN>
 **Sheet title:** <Exact Lecture Name from CSV>
 **Type:** Video
-**Runtime target:** 4–5 minutes maximum
+**Runtime target:** <2–5 minutes based on topic (e.g., ~2.5–3 minutes or ~3.5–4 minutes)>
 **Topic code:** <30-char topic code from CSV>
 
 ---
 
-<Spoken teleprompter script: starts with a brief, varied greeting or continuity opener (do not repeat "Welcome back" across consecutive videos); usually 8–10 short paragraphs; aims for 520–600 spoken words and stays below 650; ends with a short question or next-part handoff; no timestamps or subheadings in spoken body>
+<Spoken teleprompter script: brief varied opener; natural contractions and practitioner-to-practitioner clarity; 5–10 short paragraphs sized to the topic (~260–620 spoken words, max 650), one visual beat per paragraph; no canned diagnostic-check or mental-model meta-labels; ends with a crisp forward bridge or occasional grounded question; no timestamps or subheadings in spoken body>
 
 ---
 
@@ -94,13 +108,15 @@ Include this section only when relevant links are supplied by the user or alread
 ## 6. Pre-Finish Checklist
 
 Before saving any transcript:
-- [ ] Spoken script opens with a brief, natural greeting or continuity phrase (varied across consecutive videos, not repeating "Welcome back") and aims for **4–5 minutes** (usually 520–600 words, never over 650).
-- [ ] Opens with a focused question, tension point, or symptom immediately after the greeting.
+- [ ] Length matches the topic's complexity within **2–5 minutes** (~260–620 spoken words, never over 650) — no padding and no rushing.
+- [ ] Opens with a brief, varied greeting or continuity phrase plus an immediate problem, symptom, or question.
+- [ ] Reads like Anthropic/Databricks technical training: direct, peer-level, natural spoken contractions, zero hype, zero textbook stiffness.
 - [ ] Contains **no** line-by-line code explanations or CLI command readouts in `Video` scripts.
-- [ ] Includes a "how companies really operate / debug this" lens.
-- [ ] Builds the idea conversationally, using a small number of relevant real-world examples or metaphors without padding or unrelated topics.
-- [ ] Paragraphs are short, easy to scan, and pass a single-take read-aloud check.
-- [ ] Ends with a short question or next-part introduction, without formulaic *"That's it here..."* phrasing.
+- [ ] Weaves concrete production reality (tradeoffs, failure modes, debugging boundaries) organically into the explanation — **no** repeated standalone diagnostic-check quiz blocks or labeled *"mental model"* recaps.
+- [ ] Varies opening move, teaching structure, and closing cadence across consecutive videos in the same section.
+- [ ] Paragraphs are short (5–10 total, 1–3 sentences each), easy to scan, and pass a single-take read-aloud check.
+- [ ] Each paragraph maps cleanly to one Remotion visual beat with concrete, drawable spoken anchors and clean left-to-right ordering — without adding timestamps or visual-direction markup.
+- [ ] Ends with a natural forward bridge or grounded question, without formulaic *"That's it here..."* phrasing.
 - [ ] Handoff and examples stay within the requested video's scope; they do not preview or introduce untaught future topics.
 - [ ] Contains no timestamps, stage directions, or video-editing cues.
 - [ ] Include `## Further reading (not spoken)` only when the user or syllabus supplies relevant links; do not research additional sources for a transcript.
