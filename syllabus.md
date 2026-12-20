@@ -76,15 +76,16 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 
 ## Section 04 — Uploading Restaurant Portal Photos to Amazon S3
 
+- **Transcript:** [`transcript/004/`](transcript/004/)
 - **Folder:** [`03-s3-upload/`](03-s3-upload/)
 - **Guides:** [`03-s3-upload/README.md`](03-s3-upload/README.md) · [`03a-create-s3-bucket/GUIDE.md`](03-s3-upload/03a-create-s3-bucket/GUIDE.md) · [`03b-restaurant-portal-s3/README.md`](03-s3-upload/03b-restaurant-portal-s3/README.md)
 
 | # | Type | Topic Title | Focus |
 |---|------|-------------|-------|
-| 001 | Video (Theory) | Moving Dish Photos from Local Disk to Amazon S3 | Why decoupling photo storage into a private S3 bucket (`uploads/<vendor-id>/`) is required before cloud ML jobs can read them. |
+| 001 | Video (Theory) | [Where Do the Photos Live? Adding S3 as the Intermediate Layer](transcript/004/001-where-do-the-photos-live-s3.md) | Explain why direct portal-to-Batch uploads fail, why private S3 (`uploads/<vendor-id>/`) bridges portal and compute, and how frontend work proceeds in parallel with Data Science. |
 | 002 | Demo | `[Demo]` Creating the Private S3 Bucket in Tokyo (`03a`) | Create `kodefood-menu-uploads-kodekloud` in `ap-northeast-1` with Block All Public Access and verify CLI access (`03a-create-s3-bucket/GUIDE.md`). |
-| 003 | Demo | `[Demo]` Wiring the Restaurant Portal to Upload Batches to S3 (`03b`) | Walk through `03b-restaurant-portal-s3/` (`boto3`, Vendor ID prefixing, rollback on failure) while keeping the restaurant UI unchanged. |
-| 004 | Lab | `[Lab]` Submit Vendor Dish Batches and Verify S3 Keys | Run `03b` locally or in Docker, submit photos with a Vendor ID, and verify objects under `s3://kodefood-menu-uploads-kodekloud/uploads/<vendor-id>/`. |
+| 003 | Demo | `[Demo]` Running the S3-Wired Restaurant Portal on EC2 (`03b`) | Reuse the same EC2 instance via `setup.sh` (with its attached IAM role, `--network host`), add Vendor ID + `boto3` upload to `uploads/<vendor-id>/`, and keep the 24-hour UI unchanged. |
+| 004 | Lab | `[Lab]` Submit Vendor Dish Batches and Verify S3 Keys | Run `03b` on the same EC2 instance (or locally/Docker), submit photos with a Vendor ID, and verify objects under `s3://kodefood-menu-uploads-kodekloud/uploads/<vendor-id>/`. |
 
 ---
 

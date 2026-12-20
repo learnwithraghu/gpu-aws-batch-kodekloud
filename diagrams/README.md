@@ -1,8 +1,8 @@
 # KodeFood Architecture Evolution (`draw.io`)
 
-A single, clean **8-tab** architecture deck (**6 same-canvas evolution tabs + 2 pure AWS Batch reference tabs**): [`kodefood-architecture-evolution.drawio`](kodefood-architecture-evolution.drawio).
+A single, clean **9-tab** architecture deck (**6 same-canvas evolution tabs + 3 reference tabs**): [`kodefood-architecture-evolution.drawio`](kodefood-architecture-evolution.drawio).
 
-Every evolution tab (`01`–`06`) uses the **same fixed AWS Cloud layout** and **minimal text** (icons, short labels, simple arrows—no prose boxes, no legend clutter, no VPC/SG/quota ID walls) so students can click through tabs `01` → `06` like slides and immediately see what was **added**, **changed**, or **removed**. Two standalone reference tabs sit at the end so they never break that slide flow.
+Every evolution tab (`01`–`06`) uses the **same fixed AWS Cloud layout** and **minimal text** (icons, short labels, simple arrows—no prose boxes, no legend clutter, no VPC/SG/quota ID walls) so students can click through tabs `01` → `06` like slides and immediately see what was **added**, **changed**, or **removed**. Three standalone reference tabs sit at the end so they never break that slide flow.
 
 ---
 
@@ -19,14 +19,15 @@ Every evolution tab (`01`–`06`) uses the **same fixed AWS Cloud layout** and *
 
 ---
 
-## Appendix Reference Tabs (Pure AWS Batch — Section 03)
+## Appendix Reference Tabs (Sections 03 & 04)
 
-Standalone concept sheets appended after Tab `06` with zero unrelated Portal/S3/CLIP components:
+Standalone concept sheets appended after Tab `06`:
 
 | Tab | Maps To | What It Shows |
 |---|---|---|
 | **`Ref 01 - AWS Batch Anatomy`** | [`transcript/003/`](../transcript/003/) (`002`–`004`, `008`) | Core 4-block flow (`Job Definition → Job → Job Queue → Compute Env 0→Burst→0 → CloudWatch`), 2×2 anatomy inside the Job Definition (`Image/Command`, `CPU/Memory`, `Split IAM`, `Inputs/Logs/v1→v2`), and the left-to-right compute backend spectrum (`Fargate → ECS Managed Instances → EC2`, plus `EKS`). |
 | **`Ref 02 - Lifecycle & Patterns`** | [`transcript/003/`](../transcript/003/) (`010`, `012`) | 6-state scheduling lifecycle (`SUBMITTED → PENDING → RUNNABLE → STARTING → RUNNING → SUCCEEDED / FAILED`) over placement vs. runtime debugging zones, plus Fan-Out (`Index 0..199`, isolated retries) → `PENDING ($0)` Dependency → Fan-In summary job. |
+| **`Ref 03 - S3 Intermediate Layer`** | [`transcript/004/`](../transcript/004/) (`001`) | Why direct portal-to-Batch uploads fail (`~8 KiB` API limit, no worker in `RUNNABLE`, local disk trapped on EC2), and how private S3 (`uploads/<vendor-id>/`) decouples the Frontend Track (Now) from the Data Science Track (Next). |
 
 ---
 
@@ -51,6 +52,7 @@ Whenever any folder below changes, update the matching tab(s) inside [`kodefood-
 | `05-why-gpu-clip-scorer/` | `05 - CLIP on CPU` |
 | `06-clip-scorer-aws-batch/` | `06 - Batch GPU (Final)` |
 | `transcript/003/` | `Ref 01 - AWS Batch Anatomy`, `Ref 02 - Lifecycle & Patterns` |
+| `transcript/004/` | `Ref 03 - S3 Intermediate Layer` |
 
 ---
 
@@ -62,4 +64,4 @@ Run after every edit:
 python3 diagrams/scripts/validate_diagrams.py
 ```
 
-Checks well-formed XML, exact 8 tabs (6 evolution + 2 reference), unique IDs, valid parent/edge references, positive geometry, child-within-parent bounds, zero sibling overlaps, verified `mxgraph.aws4.*` stencils, safe URL-encoded SVGs (no raw `;base64`), zero leaked AWS account IDs or `AKIA` keys, and prints per-tab visible character counts.
+Checks well-formed XML, exact 9 tabs (6 evolution + 3 reference), unique IDs, valid parent/edge references, positive geometry, child-within-parent bounds, zero sibling overlaps, verified `mxgraph.aws4.*` stencils, safe URL-encoded SVGs (no raw `;base64`), zero leaked AWS account IDs or `AKIA` keys, and prints per-tab visible character counts.

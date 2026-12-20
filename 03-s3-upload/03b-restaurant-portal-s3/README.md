@@ -10,6 +10,31 @@ Complete [03a — Create the S3 bucket](../03a-create-s3-bucket/GUIDE.md) first,
 - `app.py` stages each dish photo locally when you click **Add to this update**, requires a **Vendor ID** when you click **Update our menu**, uploads all photos in the batch to `uploads/<vendor-id>/` in S3 (rolling back partial uploads if an error occurs), shows the same 24-hour Menu Catalog team confirmation message with no S3 details in the browser UI, and leaves S3 objects intact when you click **Start another update**.
 - `templates/index.html` adds the **Vendor ID** field above **Update our menu** and displays the 24-hour Menu Catalog team confirmation message; `static/style.css` is an untouched copy from `01-restaurant-portal`.
 
+## Run on the same EC2 instance (recommended)
+
+Reuse the **`kodefood-restaurant-portal`** EC2 instance from Section 01:
+
+1. Ensure the EC2 instance has an IAM role attached with permission to upload to your S3 bucket (keep the current role if it already has S3 access, or attach one via **EC2 → Instances → Actions → Security → Modify IAM role**). No `aws configure` keys are needed on EC2.
+2. Connect via **EC2 Instance Connect**, update the repo, and run [`setup.sh`](setup.sh):
+
+```bash
+cd ~/gpu-aws-batch-kodekloud && git pull --ff-only && bash 03-s3-upload/03b-restaurant-portal-s3/setup.sh
+```
+
+If you chose a custom bucket name in `03a`:
+
+```bash
+S3_BUCKET=your-bucket-name bash 03-s3-upload/03b-restaurant-portal-s3/setup.sh
+```
+
+`setup.sh` stops the previous `kodefood-restaurant-portal` container to free port `8000`, builds `kodefood-restaurant-portal-s3:latest`, and runs it with `--network host` so `boto3` picks up the EC2 instance's IAM role credentials automatically via IMDSv2.
+
+3. Open `http://<EC2_PUBLIC_IP>:8000` in your browser and follow container logs with:
+
+```bash
+sudo docker logs -f kodefood-restaurant-portal-s3
+```
+
 ## Run locally with Python
 
 ```bash
@@ -61,7 +86,7 @@ docker rmi -f kodefood-restaurant-portal-s3:latest 2>/dev/null || true
 
 ## What to click and verify in S3
 
-1. Open http://127.0.0.1:8000.
+1. Open `http://<EC2_PUBLIC_IP>:8000` (or http://127.0.0.1:8000 when running locally).
 2. Pick a sample photo, or upload your own.
 3. Write the name of that photo and choose **Add to this update**. Repeat for any additional dishes (no S3 message appears in the UI).
 4. Enter a **Vendor ID** (for example `vendor-101`), then choose **Update our menu**. Confirm the page shows the 24-hour **Menu Catalog team** review message (unchanged from the user's point of view), while your terminal logs show `Uploaded to s3://kodefood-menu-uploads-kodekloud/uploads/vendor-101/...`.
