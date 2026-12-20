@@ -1,6 +1,6 @@
-# 06b — Set up AWS Batch GPU Resources for CLIP Scoring
+# 05a — Set up AWS Batch GPU Resources for CLIP Scoring
 
-In `06a`, you pushed the `kodefood-clip-scorer:latest` GPU container image to Amazon ECR. Now create the AWS Batch resources in **Asia Pacific (Tokyo) `ap-northeast-1`** that run it on **Spot NVIDIA T4 (`g4dn.xlarge`)** GPUs.
+In [04 — Package the GPU ML Model for Amazon ECR](../../04-clip-scorer-ecr/README.md), you pushed the `kodefood-clip-scorer:latest` GPU container image to Amazon ECR. Now create the AWS Batch resources in **Asia Pacific (Tokyo) `ap-northeast-1`** that run it on **Spot NVIDIA T4 (`g4dn.xlarge`)** GPUs.
 
 > **Important:** This guide creates a dedicated **`kodefood-clip-*`** stack. Do **not** modify or delete any `gpu-teaching-*` resources.
 
@@ -120,7 +120,7 @@ Inside AWS Batch, there are two separate IAM roles:
 
 ## 5. Run a Manual GPU Test Job & Inspect CloudWatch Logs
 
-Before wiring the portal in `06c`, run one test job against any existing `uploads/<vendor-id>/` prefix in `kodefood-menu-uploads-kodekloud`:
+Before wiring the portal in `05b`, run one test job against any existing `uploads/<vendor-id>/` prefix in `kodefood-menu-uploads-kodekloud`:
 
 ### Option A: AWS Console
 1. **AWS Batch** → **Jobs** → **Submit new job**.
@@ -144,11 +144,11 @@ aws batch submit-job \
 1. Open **AWS Batch → Jobs → `kodefood-clip-gpu-queue`** and watch: `SUBMITTED → PENDING → RUNNABLE → STARTING → RUNNING → SUCCEEDED`.
    *(First cold start takes ~2–3 minutes while Batch provisions a Spot `g4dn.xlarge` and pulls the image.)*
 2. Once **SUCCEEDED**, click the job → open **Log stream name** (in CloudWatch `/aws/batch/job`).
-3. Point out these lines to students and compare with Section 05's CPU logs:
+3. Point out these lines to students:
    - `[GPU CHECK] Device: CUDA | GPU: Tesla T4 (15.0 GB VRAM)`
-   - `[MODEL]     openai/clip-vit-base-patch16 loaded on CUDA in ~1s` (pre-baked weights)
-   - `[1/N] ... | S3: ...s | CUDA CLIP: 0.03s` (milliseconds per photo instead of seconds on CPU)
-   - `[GPU RUN SUMMARY]` (`Total GPU CLIP`, `Peak GPU memory`, and `Results saved : s3://.../scores.json`)
+   - `[MODEL] openai/clip-vit-base-patch16 loaded on CUDA in ~1s` (pre-baked weights)
+   - `[1/N] ... | CUDA CLIP: 0.03s` (milliseconds per photo on GPU)
+   - `[GPU RUN SUMMARY]` (`Total CUDA CLIP` and `Results saved : s3://.../scores.json`)
 
 ---
 
@@ -171,4 +171,4 @@ Delete only the `kodefood-clip-*` resources (in this order):
 
 ---
 
-Next: [06c — Run the decoupled restaurant portal](../06c-restaurant-portal-batch/README.md).
+Next: [05b — Run the decoupled restaurant portal](../05b-restaurant-portal-batch/README.md).

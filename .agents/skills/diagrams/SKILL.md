@@ -1,6 +1,6 @@
 ---
 name: diagrams
-description: Author, update, and validate the minimal draw.io architecture & concept deck in diagrams/kodefood-architecture-evolution.drawio (6 same-canvas evolution tabs + appendix AWS Batch reference tabs) using official AWS4 stencils and free Iconify/drawio-aws MCP tools whenever course architecture, AWS resources, concepts, or stages change.
+description: Author, update, and validate the minimal draw.io architecture & concept deck in diagrams/kodefood-architecture-evolution.drawio (5 same-canvas evolution tabs + appendix AWS Batch & ECR reference tabs) using official AWS4 stencils and free Iconify/drawio-aws MCP tools whenever course architecture, AWS resources, concepts, or stages change.
 ---
 
 # Draw.io Architecture & Visual Concept Deck Guide
@@ -11,10 +11,10 @@ Apply this skill **every time** you add, modify, rename, or remove a course stag
 
 All diagrams live in one file: [`diagrams/kodefood-architecture-evolution.drawio`](../../diagrams/kodefood-architecture-evolution.drawio), indexed in [`diagrams/README.md`](../../diagrams/README.md).
 
-- **Evolution Tabs (`01`–`06`) — locked same-canvas progression:**
-  Keep `Restaurant Staff` (left), `AWS Cloud (ap-northeast-1)` (center: Portal Col 1, S3 / Queue / Job Def Col 2, Compute Env / ECR / CloudWatch Col 3), and `Menu Team` / `KodeFood App` (right) at the **exact same coordinates** on every tab so switching tabs reads like animated slides showing what was added, changed, or removed. Never break their layout or insert concept tabs between `01` and `06`.
+- **Evolution Tabs (`01`–`05`) — locked same-canvas progression:**
+  Keep `Restaurant Staff` (left), `AWS Cloud (ap-northeast-1)` (center: Portal Col 1, S3 / Queue / Job Def Col 2, Compute Env / ECR / CloudWatch Col 3), and `Menu Team` / `KodeFood App` (right) at the **exact same coordinates** on every tab so switching tabs reads like animated slides showing what was added, changed, or removed. Never break their layout or insert concept tabs between `01` and `05`.
 - **Appendix Reference Tabs (`Ref 01`, `Ref 02`, …) — standalone concept sheets:**
-  Append after Tab `06`. Focus solely on the target service, anatomy, lifecycle, or pattern (e.g., pure AWS Batch internals) with **zero unrelated app components** (no Portal, S3, or CLIP clutter).
+  Append after Tab `05`. Focus solely on the target service, anatomy, lifecycle, or pattern (e.g., pure AWS Batch internals) with **zero unrelated app components** (no Portal, S3, or CLIP clutter unless that service/flow is the subject of the sheet).
 
 ## 2. Visual Design System & Hierarchy
 
