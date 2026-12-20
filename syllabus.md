@@ -90,14 +90,15 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 
 ## Section 05 — Packaging the GPU ML Model for Amazon ECR
 
+- **Transcripts:** [`transcript/005/`](transcript/005/)
 - **Folder:** [`04-clip-scorer-ecr/`](04-clip-scorer-ecr/)
 - **Topics & Guide:** [`04-clip-scorer-ecr/TOPICS.md`](04-clip-scorer-ecr/TOPICS.md) · [`04-clip-scorer-ecr/README.md`](04-clip-scorer-ecr/README.md)
 
 | # | Type | Topic Title | Focus |
 |---|------|-------------|-------|
-| 001 | Video (Theory) | From S3 Photos to a GPU Container: The Data Science Handoff | Bridges from Section 04 (photos in `uploads/<vendor-id>/`) to Data Science's ready CLIP model (`openai/clip-vit-base-patch16`, `1.0–10.0` score, `>= 8.0` approved). Explains why AWS Batch runs containers rather than loose `.py` files and introduces the S3-in / env-vars / `scores.json`-out contract. |
+| 001 | Video (Theory) | [From S3 Photos to a GPU Container: The Data Science Handoff](transcript/005/001-from-s3-photos-to-a-gpu-container.md) | Bridges from Section 04 (photos in `uploads/<vendor-id>/`) to Data Science's ready CLIP model (`openai/clip-vit-base-patch16`, `1.0–10.0` score, `>= 8.0` approved). Explains why AWS Batch runs containers rather than loose `.py` files and introduces the S3-in / env-vars / `scores.json`-out contract. |
 | 002 | Demo | `[Demo]` Touring the Minimal GPU ML Scorer (`score_menu.py`) | Quick walkthrough of the 4 small blocks in `04-clip-scorer-ecr/score_menu.py`: GPU check + model load, list/read S3 prefix, zero-shot CLIP scoring (`>= 8.0` gate), and write `scores.json` back to S3. |
-| 003 | Video (Theory) | Building a GPU Image and Pushing It to Amazon ECR | Walks through CUDA + PyTorch base image, pre-baking ~575 MB CLIP weights for ~1s offline Spot loads, the `--platform linux/amd64` requirement on Apple Silicon Macs, why we build/push once to private Amazon ECR in Tokyo, and how `ecsInstanceRole` already grants Batch pull access. |
+| 003 | Video (Theory) | [Building a GPU Image and Pushing It to Amazon ECR](transcript/005/003-building-a-gpu-image-and-pushing-to-ecr.md) | Walks through CUDA + PyTorch base image, pre-baking ~575 MB CLIP weights for ~1s offline Spot loads, the `--platform linux/amd64` requirement on Apple Silicon Macs, why we build/push once to private Amazon ECR in Tokyo, and how `ecsInstanceRole` already grants Batch pull access. |
 | 004 | Demo | `[Demo]` Dockerfile, Local Build Commands & Verifying the ECR Image | Walks through the short 2-stage `Dockerfile` and the 4 ECR commands (`create-repository`, `docker login`, `docker build --platform linux/amd64`, `docker push`), notes the ~7 GB build/push is pre-completed ahead of time, and inspects the live `kodefood-clip-scorer:latest` image in Amazon ECR. |
 
 ---
