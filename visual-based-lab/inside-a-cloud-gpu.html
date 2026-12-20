@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0C0E">
-  <title>From Data Center to Inside a GPU</title>
+  <title>How One Cloud GPU Turns 10 MW of Power Into AI</title>
   <script>
     (function () {
       try {
@@ -285,12 +285,12 @@
       max-width: 100%;
     }
     .hud-group::-webkit-scrollbar { display: none; }
-    .hud-breadcrumb {
+    .hud-cascade {
       display: inline-flex;
       align-items: center;
       gap: 3px;
       padding: 4px;
-      border-radius: 9px;
+      border-radius: 10px;
       background-color: var(--hud-bg);
       border: 1px solid var(--border);
       backdrop-filter: blur(8px);
@@ -298,33 +298,35 @@
     }
     .crumb-btn {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 4px;
-      padding: 4px 9px;
-      border-radius: 6px;
+      gap: 1px;
+      padding: 4px 10px;
+      border-radius: 7px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.2;
       cursor: pointer;
       white-space: nowrap;
     }
-    .crumb-btn:hover { color: var(--ink); background-color: var(--surface-2); }
-    .crumb-btn.seen::after {
-      content: "✓";
-      color: var(--kk-mint);
-      font-size: 10px;
+    .crumb-btn .crumb-watt {
+      font-size: 11px;
       font-weight: 800;
+      color: var(--kk-amber);
+      font-variant-numeric: tabular-nums;
     }
+    .crumb-btn:hover { color: var(--ink); background-color: var(--surface-2); }
     .crumb-btn.active {
       background-color: var(--kk-blue);
       border-color: var(--kk-cyan);
       color: #FFFFFF;
     }
-    .crumb-btn.active::after { color: #FFFFFF; }
-    .crumb-sep { color: var(--border-strong); font-size: 11px; user-select: none; }
+    .crumb-btn.active .crumb-watt { color: #FFFFFF; }
+    .crumb-sep { color: var(--border-strong); font-size: 12px; user-select: none; padding: 0 1px; }
 
     .hud-controls {
       display: inline-flex;
@@ -337,15 +339,6 @@
       backdrop-filter: blur(8px);
       box-shadow: var(--pop-shadow);
       flex-shrink: 0;
-    }
-    .power-chip {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--kk-amber);
-      padding: 0 7px;
-      white-space: nowrap;
     }
     .step-btn {
       width: 26px;
@@ -370,13 +363,13 @@
       position: relative;
       width: 100%;
       height: 100%;
-      padding: 52px 14px 48px;
+      padding: 64px 14px 44px;
       display: grid;
       place-items: center;
     }
     .scene-layer {
       position: absolute;
-      inset: 52px 14px 48px;
+      inset: 64px 14px 44px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -393,68 +386,16 @@
       display: block;
     }
 
-    /* Level 5 Interactive Mode Bar */
-    .l5-bar {
-      position: absolute;
-      bottom: 50px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 28;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px;
-      border-radius: 10px;
-      background-color: var(--hud-bg);
-      border: 1px solid var(--border-strong);
-      backdrop-filter: blur(8px);
-      box-shadow: var(--pop-shadow);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      max-width: calc(100% - 24px);
-      overflow-x: auto;
-    }
-    .l5-bar.visible { opacity: 1; pointer-events: auto; }
-    .mode-pill {
-      padding: 6px 12px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background-color: var(--surface-2);
-      color: var(--ink-muted);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .mode-pill:hover { color: var(--ink); border-color: var(--border-strong); }
-    .mode-pill[data-mode="smooth"].active {
-      background-color: var(--kk-mint-soft);
-      border-color: var(--kk-mint);
-      color: var(--kk-mint);
-    }
-    .mode-pill[data-mode="waiting"].active {
-      background-color: var(--kk-amber-soft);
-      border-color: var(--kk-amber);
-      color: var(--kk-amber);
-    }
-    .mode-pill[data-mode="full"].active {
-      background-color: var(--kk-red-soft);
-      border-color: var(--kk-red);
-      color: var(--kk-red);
-    }
-
     /* Bottom Legend */
     .stage__legend {
       position: absolute;
-      bottom: 11px;
+      bottom: 10px;
       left: 12px;
       right: 12px;
       z-index: 24;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 10px;
       pointer-events: none;
       overflow-x: auto;
@@ -464,8 +405,8 @@
     .legend-items {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
-      padding: 5px 12px;
+      gap: 16px;
+      padding: 5px 14px;
       border-radius: 999px;
       background-color: var(--hud-bg);
       border: 1px solid var(--border);
@@ -478,18 +419,6 @@
     }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
     .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .depth-tag {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background-color: var(--hud-bg);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      pointer-events: auto;
-    }
 
     /* SVG Animations */
     .flow-dash { stroke-dasharray: 8 10; animation: flowMove 1.4s linear infinite; }
@@ -585,6 +514,19 @@
       font-size: 24px;
       line-height: 1.2;
       letter-spacing: -0.02em;
+    }
+    .power-slice {
+      margin: 0 0 12px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--kk-amber);
+      background-color: var(--kk-amber-soft);
+      color: var(--kk-amber);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
     }
     .story-copy {
       margin: 0 0 18px;
@@ -740,16 +682,15 @@
         min-height: 280px;
         max-height: 390px;
       }
-      .layers-viewport { padding: 48px 8px 42px; }
-      .scene-layer { inset: 48px 8px 42px; }
+      .layers-viewport { padding: 54px 8px 38px; }
+      .scene-layer { inset: 54px 8px 38px; }
       .story-col { gap: 16px; padding-bottom: 20px; }
       .story-step { min-height: 48vh; scroll-margin-top: calc(46vh + 62px); }
       .story-card { padding: 16px; }
       .story-card h2 { font-size: 20px; }
-      .l5-bar { bottom: 44px; padding: 3px; }
-      .mode-pill { padding: 5px 8px; font-size: 10.5px; }
-      .crumb-btn { padding: 3px 6px; font-size: 10px; }
-      .power-chip { font-size: 10px; padding: 0 4px; }
+      .crumb-btn { padding: 3px 7px; font-size: 9.5px; }
+      .crumb-btn .crumb-watt { font-size: 10px; }
+      .legend-items { gap: 10px; font-size: 10px; padding: 4px 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -771,12 +712,11 @@
       <div class="topbar-left">
         <a href="index.html" class="back-link">&larr; Back</a>
         <span class="brand-badge">KODEKLOUD</span>
-        <span class="site-title">From Data Center to Inside a GPU</span>
+        <span class="site-title">How One Cloud GPU Turns 10 MW of Power Into AI</span>
       </div>
       <div class="topbar-right">
         <button type="button" class="btn btn-sm" id="jumpQuizBtn">Quiz</button>
         <button type="button" class="btn btn-sm" id="themeBtn">Light Mode</button>
-        <button type="button" class="btn btn-sm" id="resetBtn">Reset</button>
       </div>
     </div>
   </header>
@@ -787,20 +727,19 @@
       <div class="stage-frame" aria-label="Five-level interactive hardware view">
         <div class="stage__hud">
           <div class="hud-group">
-            <nav class="hud-breadcrumb" aria-label="Hardware levels">
-              <button type="button" class="crumb-btn active" data-jump="1">01 Data Center</button>
+            <nav class="hud-cascade" aria-label="Power cascade levels">
+              <button type="button" class="crumb-btn active" data-jump="1"><span>01 Building</span><span class="crumb-watt">10 MW</span></button>
               <span class="crumb-sep">&rsaquo;</span>
-              <button type="button" class="crumb-btn" data-jump="2">02 Rack</button>
+              <button type="button" class="crumb-btn" data-jump="2"><span>02 Rack</span><span class="crumb-watt">30 kW</span></button>
               <span class="crumb-sep">&rsaquo;</span>
-              <button type="button" class="crumb-btn" data-jump="3">03 GPU Slot</button>
+              <button type="button" class="crumb-btn" data-jump="3"><span>03 Server</span><span class="crumb-watt">1.5 kW</span></button>
               <span class="crumb-sep">&rsaquo;</span>
-              <button type="button" class="crumb-btn" data-jump="4">04 GPU Card</button>
+              <button type="button" class="crumb-btn" data-jump="4"><span>04 Card</span><span class="crumb-watt">300 W</span></button>
               <span class="crumb-sep">&rsaquo;</span>
-              <button type="button" class="crumb-btn" data-jump="5">05 Inside GPU</button>
+              <button type="button" class="crumb-btn" data-jump="5"><span>05 Chip</span><span class="crumb-watt" id="chipPowerVal">250 W</span></button>
             </nav>
           </div>
           <div class="hud-controls">
-            <span class="power-chip" id="powerChip">&#9889; ~10 MW &middot; +35% Cooling</span>
             <button type="button" class="step-btn" id="stepBackBtn" aria-label="Step back one level" title="Step Back">&minus;</button>
             <button type="button" class="step-btn" id="stepDeeperBtn" aria-label="Step deeper one level" title="Step Deeper">+</button>
           </div>
@@ -809,9 +748,9 @@
         <div class="pulse-ring" id="pulseRing" aria-hidden="true"></div>
 
         <div class="layers-viewport">
-          <!-- LEVEL 1: DATA CENTER (Building Scale) -->
-          <div class="scene-layer is-active" data-level="1" data-origin="53% 45%">
-            <svg viewBox="0 0 800 520" role="img" aria-label="Data center hall with cooling chiller fans, cold air into racks, hot exhaust rising, Rack 04 highlighted, and a power split bar showing 65 percent compute and 35 percent cooling">
+          <!-- LEVEL 1: DATA CENTER (2D Architectural Cutaway) -->
+          <div class="scene-layer is-active" data-level="1" data-origin="67.5% 44.2%">
+            <svg viewBox="0 0 800 520" role="img" aria-label="2D architectural cutaway of a 10 MW data center showing grid power splitting into 3.4 MW cooling plant and 6.6 MW compute hall with about 220 racks, Rack 04 highlighted at 30 kW, raised floor cold air plenum, and ceiling hot exhaust return">
               <defs>
                 <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
                   <feGaussianBlur stdDeviation="4" result="blur"/>
@@ -819,167 +758,224 @@
                 </filter>
               </defs>
 
-              <!-- Building Floor -->
-              <polygon points="400,44 742,196 400,410 58,196" fill="var(--svg-panel)" stroke="var(--svg-stroke-hi)" stroke-width="2.2"/>
-              <polygon points="58,196 400,410 400,428 58,214" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
-              <polygon points="400,410 742,196 742,214 400,428" fill="var(--svg-panel-2)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+              <!-- Outer Building Cutaway Shell -->
+              <rect x="174" y="42" width="606" height="362" rx="12" fill="var(--svg-chassis)" stroke="var(--svg-stroke-hi)" stroke-width="2.4"/>
 
-              <!-- Subtle Floor Grid -->
-              <g stroke="var(--svg-stroke)" stroke-width="0.7" opacity="0.35">
-                <line x1="126" y1="166" x2="468" y2="368"/>
-                <line x1="194" y1="136" x2="536" y2="326"/>
-                <line x1="262" y1="106" x2="604" y2="282"/>
-                <line x1="330" y1="76" x2="672" y2="240"/>
-                <line x1="468" y1="76" x2="126" y2="240"/>
-                <line x1="536" y1="106" x2="194" y2="282"/>
-                <line x1="604" y1="136" x2="262" y2="326"/>
+              <!-- Top Hot-Air Exhaust Plenum -->
+              <rect x="186" y="50" width="582" height="42" rx="6" fill="var(--kk-red-soft)" stroke="var(--kk-red)" stroke-width="1.3" opacity="0.92"/>
+              <path d="M726,71 L268,71" fill="none" stroke="var(--kk-red)" stroke-width="2.6" class="heat-flow"/>
+              <path d="M259,71 L259,102" fill="none" stroke="var(--kk-red)" stroke-width="2.6" class="heat-flow"/>
+              <polygon points="254,96 264,96 259,104" fill="var(--kk-red)"/>
+              <rect x="394" y="60" width="164" height="22" rx="5" fill="var(--svg-chassis)" stroke="var(--kk-red)" stroke-width="1"/>
+              <text x="476" y="75" text-anchor="middle" fill="var(--kk-red)" font-family="var(--font-mono)" font-size="10.5" font-weight="800">HOT EXHAUST RETURN</text>
+
+              <!-- Hot Air Risers from Racks into Top Plenum -->
+              <g fill="none" stroke="var(--kk-red)" stroke-width="2.2" class="heat-flow" opacity="0.82">
+                <path d="M379,152 L379,88"/>
+                <path d="M431,152 L431,88"/>
+                <path d="M540,148 L540,88"/>
+                <path d="M599,152 L599,88"/>
+                <path d="M651,152 L651,88"/>
               </g>
 
-              <!-- Simple Corner Title -->
-              <rect x="34" y="18" width="214" height="42" rx="9" fill="var(--svg-panel)" stroke="var(--svg-stroke-hi)" stroke-width="1.5"/>
-              <circle cx="54" cy="39" r="5.5" fill="var(--kk-cyan)"/>
-              <text x="69" y="44" fill="var(--svg-text)" font-family="var(--font-mono)" font-size="14" font-weight="800">DATA CENTER</text>
+              <!-- Raised Floor Cold-Air Plenum -->
+              <rect x="186" y="350" width="582" height="42" rx="6" fill="var(--kk-cyan-soft)" stroke="var(--kk-cyan)" stroke-width="1.3" opacity="0.92"/>
+              <path d="M259,320 L259,366 L744,366" fill="none" stroke="var(--kk-cyan)" stroke-width="3" class="flow-dash-fast"/>
+              <text x="536" y="385" text-anchor="middle" fill="var(--kk-cyan)" font-family="var(--font-mono)" font-size="10.5" font-weight="800">COLD AIR UNDER RAISED FLOOR</text>
 
-              <!-- Incoming Data Line -->
-              <rect x="530" y="18" width="234" height="42" rx="9" fill="var(--svg-panel)" stroke="var(--kk-blue)" stroke-width="1.6"/>
-              <text x="647" y="44" text-anchor="middle" fill="var(--kk-cyan)" font-family="var(--font-mono)" font-size="13.5" font-weight="800">INCOMING DATA</text>
-              <path d="M647,60 L647,104 L504,174 L430,208" fill="none" stroke="var(--kk-blue)" stroke-width="5" opacity="0.26"/>
-              <path d="M647,60 L647,104 L504,174 L430,208" fill="none" stroke="var(--kk-cyan)" stroke-width="3" class="flow-dash-fast"/>
-              <circle cx="647" cy="60" r="5" fill="var(--kk-cyan)"/>
+              <!-- Cold Air Upward Feeds into Racks -->
+              <g fill="none" stroke="var(--kk-cyan)" stroke-width="2.2" class="flow-dash-fast" opacity="0.88">
+                <path d="M379,356 L379,312"/>
+                <path d="M431,356 L431,312"/>
+                <path d="M483,356 L483,312"/>
+                <path d="M540,356 L540,312"/>
+                <path d="M599,356 L599,312"/>
+                <path d="M651,356 L651,312"/>
+              </g>
 
-              <!-- 2 Animated Chiller / Cooling Fans on Left -->
-              <g>
-                <rect x="76" y="140" width="96" height="106" rx="10" fill="var(--svg-chassis)" stroke="var(--kk-cyan)" stroke-width="1.8"/>
-                <text x="124" y="130" text-anchor="middle" fill="var(--kk-cyan)" font-family="var(--font-mono)" font-size="11.5" font-weight="800">CHILLERS</text>
-                <!-- Fan 1 centered at (124, 170) -->
-                <g transform="translate(124,170)">
-                  <circle r="19" fill="var(--svg-panel)" stroke="var(--kk-cyan)" stroke-width="1.4"/>
-                  <g class="fan-spin-fast" fill="var(--kk-cyan)" opacity="0.88">
-                    <path d="M0,-3 C6,-12 12,-14 14,-8 C12,-2 6,0 0,0 Z"/>
-                    <path d="M0,-3 C6,-12 12,-14 14,-8 C12,-2 6,0 0,0 Z" transform="rotate(90)"/>
-                    <path d="M0,-3 C6,-12 12,-14 14,-8 C12,-2 6,0 0,0 Z" transform="rotate(180)"/>
-                    <path d="M0,-3 C6,-12 12,-14 14,-8 C12,-2 6,0 0,0 Z" transform="rotate(270)"/>
-                  </g>
-                  <circle r="4.5" fill="var(--svg-text)"/>
+              <!-- Left Bay: Cooling Plant (3.4 MW) -->
+              <rect x="186" y="102" width="146" height="218" rx="9" fill="var(--svg-panel)" stroke="var(--kk-cyan)" stroke-width="1.8"/>
+              <text x="259" y="123" text-anchor="middle" fill="var(--kk-cyan)" font-family="var(--font-mono)" font-size="12" font-weight="800">CHILLERS</text>
+              <text x="259" y="139" text-anchor="middle" fill="var(--kk-amber)" font-family="var(--font-mono)" font-size="11" font-weight="800">3.4 MW (34%)</text>
+
+              <!-- Chiller Fan 1 (259, 178) -->
+              <g transform="translate(259,178)">
+                <circle r="25" fill="var(--svg-chassis)" stroke="var(--kk-cyan)" stroke-width="1.6"/>
+                <g class="fan-spin-fast" fill="var(--kk-cyan)" opacity="0.9">
+                  <path d="M0,-4 C8,-16 16,-18 19,-10 C16,-2 8,0 0,0 Z"/>
+                  <path d="M0,-4 C8,-16 16,-18 19,-10 C16,-2 8,0 0,0 Z" transform="rotate(90)"/>
+                  <path d="M0,-4 C8,-16 16,-18 19,-10 C16,-2 8,0 0,0 Z" transform="rotate(180)"/>
+                  <path d="M0,-4 C8,-16 16,-18 19,-10 C16,-2 8,0 0,0 Z" transform="rotate(270)"/>
                 </g>
-                <!-- Fan 2 centered at (124, 218) -->
-                <g transform="translate(124,218)">
-                  <circle r="19" fill="var(--svg-panel)" stroke="var(--kk-cyan)" stroke-width="1.4"/>
-                  <g class="fan-spin-fast" fill="var(--kk-cyan)" opacity="0.88">
-                    <path d="M0,-3 C6,-12 12,-14 14,-8 C12,-2 6,0 0,0 Z"/>
-                    <path d="M0,-3 C6,-12 12,-14 14,-8 C12,-2 6,0 0,0 Z" transform="rotate(90)"/>
-                    <path d="M0,-3 C6,-12 12,-14 14,-8 C12,-2 6,0 0,0 Z" transform="rotate(180)"/>
-                    <path d="M0,-3 C6,-12 12,-14 14,-8 C12,-2 6,0 0,0 Z" transform="rotate(270)"/>
-                  </g>
-                  <circle r="4.5" fill="var(--svg-text)"/>
+                <circle r="5.5" fill="var(--svg-text)"/>
+              </g>
+
+              <!-- Chiller Fan 2 (259, 256) -->
+              <g transform="translate(259,256)">
+                <circle r="25" fill="var(--svg-chassis)" stroke="var(--kk-cyan)" stroke-width="1.6"/>
+                <g class="fan-spin-fast" fill="var(--kk-cyan)" opacity="0.9">
+                  <path d="M0,-4 C8,-16 16,-18 19,-10 C16,-2 8,0 0,0 Z"/>
+                  <path d="M0,-4 C8,-16 16,-18 19,-10 C16,-2 8,0 0,0 Z" transform="rotate(90)"/>
+                  <path d="M0,-4 C8,-16 16,-18 19,-10 C16,-2 8,0 0,0 Z" transform="rotate(180)"/>
+                  <path d="M0,-4 C8,-16 16,-18 19,-10 C16,-2 8,0 0,0 Z" transform="rotate(270)"/>
+                </g>
+                <circle r="5.5" fill="var(--svg-text)"/>
+              </g>
+
+              <!-- Right Bay: Compute Hall (6.6 MW) -->
+              <rect x="344" y="102" width="424" height="218" rx="9" fill="var(--svg-panel)" stroke="var(--svg-stroke-hi)" stroke-width="1.6"/>
+              <text x="358" y="120" fill="var(--svg-text)" font-family="var(--font-mono)" font-size="11" font-weight="800">COMPUTE HALL</text>
+              <text x="358" y="135" fill="var(--kk-amber)" font-family="var(--font-mono)" font-size="10.5" font-weight="800">6.6 MW (66%)</text>
+
+              <!-- RACK 04 Callout Badge -->
+              <rect x="474" y="108" width="132" height="24" rx="6" fill="var(--svg-chassis)" stroke="var(--kk-cyan)" stroke-width="1.8"/>
+              <text x="540" y="124" text-anchor="middle" fill="var(--kk-cyan)" font-family="var(--font-mono)" font-size="10.5" font-weight="800">RACK 04 &middot; 30 kW</text>
+
+              <!-- Server Racks Row (Racks 01-03, 04 Target, 05-06, Continuation) -->
+              <g font-family="var(--font-mono)" font-size="9.5" font-weight="700">
+                <!-- Rack 01 -->
+                <g transform="translate(358,152)">
+                  <rect width="42" height="158" rx="5" fill="var(--svg-chassis)" stroke="var(--svg-stroke-hi)" stroke-width="1.3"/>
+                  <rect x="6" y="12" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="28" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="44" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="60" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="76" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="92" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="108" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="124" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <circle cx="32" cy="17" r="2" fill="var(--kk-mint)" class="led-blink"/>
+                  <text x="21" y="149" text-anchor="middle" fill="var(--svg-muted)">R01</text>
+                </g>
+
+                <!-- Rack 02 -->
+                <g transform="translate(410,152)">
+                  <rect width="42" height="158" rx="5" fill="var(--svg-chassis)" stroke="var(--svg-stroke-hi)" stroke-width="1.3"/>
+                  <rect x="6" y="12" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="28" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="44" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="60" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="76" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="92" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="108" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="124" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <circle cx="32" cy="33" r="2" fill="var(--kk-blue)" class="led-blink-alt"/>
+                  <text x="21" y="149" text-anchor="middle" fill="var(--svg-muted)">R02</text>
+                </g>
+
+                <!-- Rack 03 -->
+                <g transform="translate(462,152)">
+                  <rect width="42" height="158" rx="5" fill="var(--svg-chassis)" stroke="var(--svg-stroke-hi)" stroke-width="1.3"/>
+                  <rect x="6" y="12" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="28" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="44" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="60" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="76" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="92" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="108" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="124" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <circle cx="32" cy="49" r="2" fill="var(--kk-mint)"/>
+                  <text x="21" y="149" text-anchor="middle" fill="var(--svg-muted)">R03</text>
+                </g>
+
+                <!-- Rack 04 (Zoom Target) -->
+                <g transform="translate(514,148)">
+                  <rect width="52" height="164" rx="6" fill="#132544" stroke="var(--kk-cyan)" stroke-width="2.4" filter="url(#cyanGlow)"/>
+                  <rect x="7" y="12" width="38" height="10" rx="2" fill="#1E3A6A"/>
+                  <rect x="7" y="28" width="38" height="10" rx="2" fill="#1E3A6A"/>
+                  <rect x="7" y="44" width="38" height="10" rx="2" fill="#1E3A6A"/>
+                  <rect x="7" y="60" width="38" height="14" rx="2" fill="var(--kk-blue)" stroke="var(--kk-cyan)" stroke-width="1"/>
+                  <rect x="7" y="80" width="38" height="10" rx="2" fill="#1E3A6A"/>
+                  <rect x="7" y="96" width="38" height="10" rx="2" fill="#1E3A6A"/>
+                  <rect x="7" y="112" width="38" height="10" rx="2" fill="#1E3A6A"/>
+                  <rect x="7" y="128" width="38" height="10" rx="2" fill="#1E3A6A"/>
+                  <circle cx="39" cy="67" r="2.6" fill="var(--kk-mint)" class="led-blink"/>
+                  <text x="26" y="154" text-anchor="middle" fill="#FFFFFF" font-weight="800">R04</text>
+                </g>
+                <rect x="506" y="140" width="68" height="180" rx="10" fill="none" stroke="var(--kk-cyan)" stroke-width="2.4" stroke-dasharray="8 6" class="target-pulse"/>
+
+                <!-- Rack 05 -->
+                <g transform="translate(578,152)">
+                  <rect width="42" height="158" rx="5" fill="var(--svg-chassis)" stroke="var(--svg-stroke-hi)" stroke-width="1.3"/>
+                  <rect x="6" y="12" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="28" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="44" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="60" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="76" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="92" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="108" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="124" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <circle cx="32" cy="17" r="2" fill="var(--kk-blue)" class="led-blink"/>
+                  <text x="21" y="149" text-anchor="middle" fill="var(--svg-muted)">R05</text>
+                </g>
+
+                <!-- Rack 06 -->
+                <g transform="translate(630,152)">
+                  <rect width="42" height="158" rx="5" fill="var(--svg-chassis)" stroke="var(--svg-stroke-hi)" stroke-width="1.3"/>
+                  <rect x="6" y="12" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="28" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="44" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="60" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="76" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="92" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="108" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <rect x="6" y="124" width="30" height="10" rx="2" fill="var(--svg-panel-2)"/>
+                  <circle cx="32" cy="81" r="2" fill="var(--kk-mint)" class="led-blink-alt"/>
+                  <text x="21" y="149" text-anchor="middle" fill="var(--svg-muted)">R06</text>
+                </g>
+
+                <!-- Continuation Block (~220 Racks) -->
+                <g transform="translate(682,152)">
+                  <rect width="74" height="158" rx="6" fill="var(--svg-chassis)" stroke="var(--svg-stroke-hi)" stroke-width="1.4" stroke-dasharray="5 5"/>
+                  <text x="37" y="62" text-anchor="middle" fill="var(--svg-muted)" font-size="13" letter-spacing="2">&bull;&bull;&bull;</text>
+                  <text x="37" y="92" text-anchor="middle" fill="var(--svg-text)" font-size="18" font-weight="800">~220</text>
+                  <text x="37" y="110" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5" font-weight="800">RACKS</text>
+                  <text x="37" y="128" text-anchor="middle" fill="var(--kk-amber)" font-size="10" font-weight="800">30 kW ea</text>
                 </g>
               </g>
 
-              <!-- Cold Air Streams from Chillers into Rack Aisles -->
-              <path d="M172,174 L248,196 L312,216" fill="none" stroke="var(--kk-cyan)" stroke-width="3" class="flow-dash-fast" opacity="0.85"/>
-              <path d="M172,218 L242,240 L292,258" fill="none" stroke="var(--kk-cyan)" stroke-width="2.6" class="flow-dash" opacity="0.72"/>
-              <text x="190" y="266" fill="var(--kk-cyan)" font-family="var(--font-mono)" font-size="11" font-weight="800">COLD AIR</text>
-
-              <!-- Row A (Back) -->
-              <g opacity="0.8">
-                <g transform="translate(362, 102)">
-                  <polygon points="0,12 26,0 48,12 22,24" fill="var(--svg-panel-2)" stroke="var(--svg-stroke-hi)" stroke-width="1.1"/>
-                  <polygon points="0,12 22,24 22,70 0,58" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <polygon points="22,24 48,12 48,58 22,70" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <circle cx="10" cy="32" r="2" fill="var(--kk-mint)" class="led-blink"/>
-                </g>
-                <g transform="translate(398, 122)">
-                  <polygon points="0,12 26,0 48,12 22,24" fill="var(--svg-panel-2)" stroke="var(--svg-stroke-hi)" stroke-width="1.1"/>
-                  <polygon points="0,12 22,24 22,70 0,58" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <polygon points="22,24 48,12 48,58 22,70" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                </g>
-                <g transform="translate(434, 142)">
-                  <polygon points="0,12 26,0 48,12 22,24" fill="var(--svg-panel-2)" stroke="var(--svg-stroke-hi)" stroke-width="1.1"/>
-                  <polygon points="0,12 22,24 22,70 0,58" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <polygon points="22,24 48,12 48,58 22,70" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <circle cx="10" cy="34" r="2" fill="var(--kk-blue)" class="led-blink-alt"/>
-                </g>
-                <g transform="translate(470, 162)">
-                  <polygon points="0,12 26,0 48,12 22,24" fill="var(--svg-panel-2)" stroke="var(--svg-stroke-hi)" stroke-width="1.1"/>
-                  <polygon points="0,12 22,24 22,70 0,58" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <polygon points="22,24 48,12 48,58 22,70" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                </g>
+              <!-- Dedicated Power Conduit Feeding Compute Hall from Below (above raised floor) -->
+              <path d="M136,242 L136,332 L744,332" fill="none" stroke="var(--kk-amber)" stroke-width="4.4" class="flow-dash-fast"/>
+              <!-- Short Amber Power Taps up into each Rack -->
+              <g stroke="var(--kk-amber)" stroke-width="2" opacity="0.88">
+                <line x1="379" y1="332" x2="379" y2="310"/>
+                <line x1="431" y1="332" x2="431" y2="310"/>
+                <line x1="483" y1="332" x2="483" y2="310"/>
+                <line x1="540" y1="332" x2="540" y2="312"/>
+                <line x1="599" y1="332" x2="599" y2="310"/>
+                <line x1="651" y1="332" x2="651" y2="310"/>
               </g>
 
-              <!-- Row B (Target Rack 04) -->
-              <g>
-                <g transform="translate(300, 140)">
-                  <polygon points="0,12 26,0 48,12 22,24" fill="var(--svg-panel-2)" stroke="var(--svg-stroke-hi)" stroke-width="1.1"/>
-                  <polygon points="0,12 22,24 22,74 0,62" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <polygon points="22,24 48,12 48,62 22,74" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <circle cx="10" cy="34" r="2" fill="var(--kk-mint)"/>
-                </g>
-                <g transform="translate(336, 160)">
-                  <polygon points="0,12 26,0 48,12 22,24" fill="var(--svg-panel-2)" stroke="var(--svg-stroke-hi)" stroke-width="1.1"/>
-                  <polygon points="0,12 22,24 22,74 0,62" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <polygon points="22,24 48,12 48,62 22,74" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <circle cx="10" cy="36" r="2" fill="var(--kk-blue)" class="led-blink"/>
-                </g>
-                <g transform="translate(372, 180)">
-                  <polygon points="0,12 26,0 48,12 22,24" fill="var(--svg-panel-2)" stroke="var(--svg-stroke-hi)" stroke-width="1.1"/>
-                  <polygon points="0,12 22,24 22,74 0,62" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <polygon points="22,24 48,12 48,62 22,74" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                </g>
-                <!-- RACK 04 HIGHLIGHT -->
-                <g transform="translate(408, 200)">
-                  <polygon points="0,12 26,0 48,12 22,24" fill="var(--kk-blue)" stroke="var(--kk-cyan)" stroke-width="2" filter="url(#cyanGlow)"/>
-                  <polygon points="0,12 22,24 22,78 0,66" fill="#16294E" stroke="var(--kk-cyan)" stroke-width="2"/>
-                  <polygon points="22,24 48,12 48,66 22,78" fill="#12213F" stroke="var(--kk-cyan)" stroke-width="2"/>
-                  <line x1="4" y1="30" x2="18" y2="38" stroke="var(--kk-cyan)" stroke-width="2"/>
-                  <line x1="4" y1="43" x2="18" y2="51" stroke="var(--kk-purple)" stroke-width="2.4"/>
-                  <line x1="4" y1="56" x2="18" y2="64" stroke="var(--kk-cyan)" stroke-width="2"/>
-                  <circle cx="11" cy="47" r="2.5" fill="var(--kk-mint)" class="led-blink"/>
-                </g>
-              </g>
+              <!-- Branch A: 3.4 MW Power Line Straight into Cooling Plant -->
+              <path d="M136,242 L186,242" fill="none" stroke="var(--kk-amber)" stroke-width="3.2" class="flow-dash"/>
 
-              <!-- Hot Heat Exhaust rising from Rack Aisles -->
-              <path d="M442,194 C446,160 462,148 476,120" fill="none" stroke="var(--kk-red)" stroke-width="2.8" class="heat-flow" opacity="0.88"/>
-              <path d="M500,162 C508,134 522,120 536,96" fill="none" stroke="var(--kk-amber)" stroke-width="2.6" class="heat-flow" opacity="0.82"/>
-              <text x="536" y="88" text-anchor="middle" fill="var(--kk-red)" font-family="var(--font-mono)" font-size="11" font-weight="800">HOT EXHAUST</text>
+              <!-- Fork Labels (Cleanly Positioned Outside Building Wall) -->
+              <rect x="116" y="210" width="52" height="20" rx="5" fill="var(--svg-panel)" stroke="var(--kk-amber)" stroke-width="1.2"/>
+              <text x="142" y="224" text-anchor="middle" fill="var(--kk-amber)" font-family="var(--font-mono)" font-size="9.5" font-weight="800">3.4 MW</text>
 
-              <!-- Row C (Front) -->
-              <g opacity="0.86">
-                <g transform="translate(238, 186)">
-                  <polygon points="0,12 26,0 48,12 22,24" fill="var(--svg-panel-2)" stroke="var(--svg-stroke-hi)" stroke-width="1.1"/>
-                  <polygon points="0,12 22,24 22,72 0,60" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <polygon points="22,24 48,12 48,60 22,72" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <circle cx="10" cy="34" r="2" fill="var(--kk-mint)" class="led-blink"/>
-                </g>
-                <g transform="translate(274, 206)">
-                  <polygon points="0,12 26,0 48,12 22,24" fill="var(--svg-panel-2)" stroke="var(--svg-stroke-hi)" stroke-width="1.1"/>
-                  <polygon points="0,12 22,24 22,72 0,60" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <polygon points="22,24 48,12 48,60 22,72" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                </g>
-                <g transform="translate(310, 226)">
-                  <polygon points="0,12 26,0 48,12 22,24" fill="var(--svg-panel-2)" stroke="var(--svg-stroke-hi)" stroke-width="1.1"/>
-                  <polygon points="0,12 22,24 22,72 0,60" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <polygon points="22,24 48,12 48,60 22,72" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
-                  <circle cx="10" cy="36" r="2" fill="var(--kk-blue)" class="led-blink-alt"/>
-                </g>
-              </g>
+              <rect x="110" y="344" width="56" height="20" rx="5" fill="var(--svg-panel)" stroke="var(--kk-amber)" stroke-width="1.2"/>
+              <text x="138" y="358" text-anchor="middle" fill="var(--kk-amber)" font-family="var(--font-mono)" font-size="9.5" font-weight="800">6.6 MW</text>
 
-              <!-- Target Frame: Rack 04 -->
-              <rect x="394" y="188" width="76" height="102" rx="11" fill="none" stroke="var(--kk-cyan)" stroke-width="2.8" stroke-dasharray="10 6" class="target-pulse" filter="url(#cyanGlow)"/>
-              <line x1="470" y1="240" x2="554" y2="274" stroke="var(--kk-cyan)" stroke-width="2"/>
-              <circle cx="470" cy="240" r="4" fill="var(--kk-cyan)"/>
-              <rect x="554" y="252" width="150" height="44" rx="9" fill="var(--svg-panel)" stroke="var(--kk-cyan)" stroke-width="2"/>
-              <text x="629" y="280" text-anchor="middle" fill="var(--kk-cyan)" font-family="var(--font-mono)" font-size="15" font-weight="800">RACK 04</text>
+              <!-- Grid Power Intake Box (Far Left) -->
+              <rect x="14" y="194" width="96" height="96" rx="10" fill="var(--svg-panel)" stroke="var(--kk-amber)" stroke-width="2.2"/>
+              <text x="62" y="224" text-anchor="middle" fill="var(--kk-amber)" font-family="var(--font-mono)" font-size="22" font-weight="800">&#9889;</text>
+              <text x="62" y="250" text-anchor="middle" fill="var(--svg-text)" font-family="var(--font-mono)" font-size="13.5" font-weight="800">10 MW IN</text>
+              <text x="62" y="270" text-anchor="middle" fill="var(--svg-muted)" font-family="var(--font-mono)" font-size="9.5" font-weight="700">&approx; 8,000 HOMES</text>
 
-              <!-- SMART POWER-TO-COOL SPLIT BAR -->
-              <rect x="58" y="438" width="684" height="68" rx="11" fill="var(--svg-panel)" stroke="var(--border-strong)" stroke-width="1.8"/>
-              <text x="80" y="461" fill="var(--svg-text)" font-family="var(--font-mono)" font-size="12" font-weight="800">ELECTRICITY SPLIT &middot; &#9889; ~10 MW TOTAL (&approx; 8,000 HOMES)</text>
-              <text x="720" y="461" text-anchor="end" fill="var(--kk-amber)" font-family="var(--font-mono)" font-size="12" font-weight="800">1/3 JUST TO COOL</text>
-              <rect x="80" y="471" width="640" height="22" rx="5" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
-              <rect x="81" y="472" width="415" height="20" rx="4" fill="var(--kk-blue)"/>
-              <rect x="498" y="472" width="221" height="20" rx="4" fill="var(--kk-amber)"/>
+              <!-- Main Trunk + Split Node -->
+              <path d="M110,242 L136,242" fill="none" stroke="var(--kk-amber)" stroke-width="5.2" class="flow-dash-fast"/>
+              <circle cx="136" cy="242" r="6" fill="var(--kk-amber)" stroke="var(--svg-chassis)" stroke-width="1.8"/>
+
+              <!-- Bottom Proportional 10 MW Power Split Bar -->
+              <rect x="14" y="420" width="766" height="86" rx="11" fill="var(--svg-panel)" stroke="var(--border-strong)" stroke-width="1.8"/>
+              <text x="34" y="446" fill="var(--svg-text)" font-family="var(--font-mono)" font-size="12" font-weight="800">&#9889; 10 MW TOTAL (&approx; 8,000 HOMES)</text>
+              <text x="760" y="446" text-anchor="end" fill="var(--kk-amber)" font-family="var(--font-mono)" font-size="12" font-weight="800">~1/3 JUST TO COOL</text>
+              <rect x="34" y="460" width="726" height="28" rx="6" fill="var(--svg-chassis)" stroke="var(--svg-stroke)" stroke-width="1"/>
+              <rect x="35" y="461" width="479" height="26" rx="5" fill="var(--kk-blue)"/>
+              <rect x="516" y="461" width="243" height="26" rx="5" fill="var(--kk-amber)"/>
               <g font-family="var(--font-mono)" font-size="11.5" font-weight="800" text-anchor="middle">
-                <text x="288" y="486" fill="#FFFFFF">COMPUTE POWER &middot; 65%</text>
-                <text x="608" y="486" fill="#0B0C0E">COOLING POWER &middot; 35%</text>
+                <text x="274" y="478" fill="#FFFFFF">6.6 MW COMPUTE &middot; 66% (~220 Racks &times; 30 kW)</text>
+                <text x="637" y="478" fill="#0B0C0E">3.4 MW COOLING &middot; 34%</text>
               </g>
             </svg>
           </div>
@@ -1104,7 +1100,7 @@
               <!-- Rack Power Badge -->
               <rect x="34" y="428" width="192" height="62" rx="10" fill="var(--svg-panel)" stroke="var(--kk-amber)" stroke-width="1.6"/>
               <text x="130" y="454" text-anchor="middle" fill="var(--kk-amber)" font-family="var(--font-mono)" font-size="13.5" font-weight="800">&#9889; 30 kW / RACK</text>
-              <text x="130" y="476" text-anchor="middle" fill="var(--svg-muted)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">&approx; 10 HOMES</text>
+              <text x="130" y="476" text-anchor="middle" fill="var(--svg-muted)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">&approx; 25 HOMES</text>
               <text x="668" y="460" text-anchor="middle" fill="var(--kk-cyan)" font-family="var(--font-mono)" font-size="13" font-weight="800">EXHAUST FANS</text>
             </svg>
           </div>
@@ -1212,7 +1208,7 @@
 
               <!-- Fan Power Callout Strip -->
               <rect x="36" y="460" width="728" height="44" rx="10" fill="var(--svg-panel)" stroke="var(--kk-amber)" stroke-width="1.6"/>
-              <text x="400" y="487" text-anchor="middle" fill="var(--kk-amber)" font-family="var(--font-mono)" font-size="13" font-weight="800">&#9889; FAN WALL: ~120 W JUST TO PUSH COOL AIR THROUGH ONE SERVER</text>
+              <text x="400" y="487" text-anchor="middle" fill="var(--kk-amber)" font-family="var(--font-mono)" font-size="12" font-weight="800">&#9889; 1.5 kW SERVER &mdash; 4&times; 300 W GPUs + ~300 W CPU, RAM &amp; 120 W FANS</text>
             </svg>
           </div>
 
@@ -1375,21 +1371,13 @@
           </div>
         </div>
 
-        <!-- Level 5 Mode Switcher -->
-        <div class="l5-bar" id="l5Bar" role="group" aria-label="GPU states">
-          <button type="button" class="mode-pill active" data-mode="smooth">Running Smoothly</button>
-          <button type="button" class="mode-pill" data-mode="waiting">Waiting for Data</button>
-          <button type="button" class="mode-pill" data-mode="full">Memory Full</button>
-        </div>
-
         <div class="stage__legend">
           <div class="legend-items">
+            <span class="legend-item"><span class="legend-dot" style="background: var(--kk-amber);"></span>Power</span>
             <span class="legend-item"><span class="legend-dot" style="background: var(--kk-cyan);"></span>Cold Air / Data</span>
             <span class="legend-item"><span class="legend-dot" style="background: var(--kk-red);"></span>Hot Exhaust</span>
-            <span class="legend-item"><span class="legend-dot" style="background: var(--kk-mint);"></span>GPU Memory</span>
-            <span class="legend-item"><span class="legend-dot" style="background: var(--kk-purple);"></span>Compute Units</span>
+            <span class="legend-item"><span class="legend-dot" style="background: var(--kk-purple);"></span>GPU Compute</span>
           </div>
-          <span class="depth-tag" id="depthTag">LEVEL 1 OF 5</span>
         </div>
       </div>
     </div>
@@ -1400,7 +1388,8 @@
         <div class="story-card">
           <span class="story-pill" data-pill="1">01 / 05 &middot; Building Scale</span>
           <h2>Data Center</h2>
-          <p class="story-copy">A cloud GPU lives in a huge building packed with racks. Roughly a third of its electricity goes just to cooling all that heat.</p>
+          <p class="power-slice">&#9889; 10 MW total = 6.6 MW compute + 3.4 MW cooling (&approx; 8,000 homes)</p>
+          <p class="story-copy">About a third of the electricity entering the building goes to chillers and airflow before a single rack runs AI.</p>
           <div class="card-nav">
             <span class="num" style="font-size:12px;color:var(--ink-muted);">Scroll down</span>
             <button type="button" class="btn btn-primary btn-sm" data-jump="2">Next: Server Rack &darr;</button>
@@ -1412,7 +1401,8 @@
         <div class="story-card">
           <span class="story-pill" data-pill="2">02 / 05 &middot; Tall Cabinet</span>
           <h2>Server Rack</h2>
-          <p class="story-copy">Servers stack into tall cabinets sharing power and network cables. Cold air enters the front while fans pull hot exhaust out the back.</p>
+          <p class="power-slice">&#9889; 30 kW / rack &middot; 6.6 MW &divide; ~220 racks (&approx; 25 homes)</p>
+          <p class="story-copy">Servers stack inside each cabinet sharing power rails and network switches. Cold air enters the front while fans pull hot exhaust out the back.</p>
           <div class="card-nav">
             <button type="button" class="btn btn-sm" data-jump="1">&uarr; Back</button>
             <button type="button" class="btn btn-primary btn-sm" data-jump="3">Next: GPU Slot &darr;</button>
@@ -1424,7 +1414,8 @@
         <div class="story-card">
           <span class="story-pill" data-pill="3">03 / 05 &middot; Inside 1 Server</span>
           <h2>Server &amp; GPU Slot</h2>
-          <p class="story-copy">Inside one server, a wall of high-speed fans blasts air across the CPU and the dedicated slot where the GPU plugs in.</p>
+          <p class="power-slice">&#9889; 1.5 kW / server &middot; 30 kW &divide; ~20 servers (&approx; 1 microwave)</p>
+          <p class="story-copy">One server splits that 1.5 kW across four 300 W GPUs plus the CPU, memory, and high-speed fans blasting air through the chassis.</p>
           <div class="card-nav">
             <button type="button" class="btn btn-sm" data-jump="2">&uarr; Back</button>
             <button type="button" class="btn btn-primary btn-sm" data-jump="4">Next: GPU Card &darr;</button>
@@ -1436,7 +1427,8 @@
         <div class="story-card">
           <span class="story-pill purple" data-pill="4">04 / 05 &middot; Hand-Sized Card</span>
           <h2>The GPU Card</h2>
-          <p class="story-copy">A GPU card pairs fast, finite local memory with copper heat pipes and cooling fins to carry away 300 watts of heat.</p>
+          <p class="power-slice">&#9889; 300 W / GPU card &middot; 1 of 4 GPUs in the server</p>
+          <p class="story-copy">Each card pairs fast, finite local memory with copper heat pipes and cooling fins to pull away 300 watts of heat.</p>
           <div class="card-nav">
             <button type="button" class="btn btn-sm" data-jump="3">&uarr; Back</button>
             <button type="button" class="btn btn-primary btn-sm" data-jump="5">Next: Inside GPU &darr;</button>
@@ -1448,7 +1440,8 @@
         <div class="story-card">
           <span class="story-pill purple" data-pill="5">05 / 05 &middot; Fingernail-Sized Chip</span>
           <h2>Inside the GPU</h2>
-          <p class="story-copy">Inside the chip, dozens of compute units work side by side in a fingernail-sized space. Switch states to see how work drives heat and power.</p>
+          <p class="power-slice">&#9889; 250 W on the GPU chip &middot; fingernail-sized silicon</p>
+          <p class="story-copy">Out of 10 MW at the grid, 250 W lands on one busy chip. Switch states to see how workload changes power and heat.</p>
           <div class="card-modes" role="group" aria-label="Switch GPU state">
             <button type="button" class="card-mode-btn active" data-mode="smooth">Running Smoothly &mdash; 250 W &middot; 74&deg;C</button>
             <button type="button" class="card-mode-btn" data-mode="waiting">Waiting for Data &mdash; 65 W &middot; 44&deg;C</button>
@@ -1496,19 +1489,11 @@
       var STORAGE_KEY = 'kodekloud_gpu_visual_v1';
       var THEME_KEY = 'kodekloud_gpu_visual_theme';
 
-      var POWER_LABELS = {
-        1: '\u26A1 ~10 MW \u00B7 +35% Cooling',
-        2: '\u26A1 ~30 kW \u00B7 Cold In / Hot Out',
-        3: '\u26A1 ~1.5 kW \u00B7 4 High-Speed Fans',
-        4: '\u26A1 ~300 W \u00B7 Heat Pipes & Fans',
-        5: '\u26A1 250 W \u00B7 74\u00B0C'
-      };
-
       var MODES = {
         smooth: {
           title: 'BUSY & FED \u2014 RUNNING SMOOTHLY',
           thermal: '250 W \u00B7 74\u00B0C \u00B7 FANS HIGH',
-          chip: '\u26A1 250 W \u00B7 74\u00B0C',
+          watt: '250 W',
           memLabel: 'FITS MEMORY',
           memWidth: 142,
           feedLabel: 'DATA FEED: STEADY',
@@ -1521,7 +1506,7 @@
         waiting: {
           title: 'MOSTLY IDLE \u2014 WAITING FOR DATA',
           thermal: '65 W \u00B7 44\u00B0C \u00B7 FANS LOW',
-          chip: '\u26A1 65 W \u00B7 44\u00B0C',
+          watt: '65 W',
           memLabel: 'LOW USAGE',
           memWidth: 74,
           feedLabel: 'DATA FEED: SLOW',
@@ -1534,7 +1519,7 @@
         full: {
           title: 'STOPPED \u2014 DOES NOT FIT IN MEMORY',
           thermal: '40 W \u00B7 38\u00B0C \u00B7 STOPPED',
-          chip: '\u26A1 40 W \u00B7 Stopped',
+          watt: '40 W',
           memLabel: 'OVERFLOW!',
           memWidth: 326,
           feedLabel: 'DATA FEED: BLOCKED',
@@ -1610,14 +1595,11 @@
       var activeLevel = 1;
       var lastPulseLevel = 1;
       var ticking = false;
-      var resetPending = false;
-      var resetTimer = null;
 
       var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var layerEls = Array.prototype.slice.call(document.querySelectorAll('.scene-layer'));
       var stepEls = Array.prototype.slice.call(document.querySelectorAll('.story-step'));
       var crumbBtns = Array.prototype.slice.call(document.querySelectorAll('.crumb-btn'));
-      var l5Bar = document.getElementById('l5Bar');
       var pulseRing = document.getElementById('pulseRing');
 
       /* Build 24 bold Parallel Compute Units (6 x 4) */
@@ -1707,9 +1689,8 @@
           btn.classList.toggle('active', btn.getAttribute('data-mode') === key);
         });
 
-        if (activeLevel === 5) {
-          document.getElementById('powerChip').textContent = cfg.chip;
-        }
+        var chipPowerVal = document.getElementById('chipPowerVal');
+        if (chipPowerVal) chipPowerVal.textContent = cfg.watt;
         saveState();
       }
 
@@ -1765,8 +1746,6 @@
           layer.classList.toggle('is-active', active);
         });
 
-        l5Bar.classList.toggle('visible', lvl === 5 && p >= 3.55);
-
         if (lvl !== activeLevel) {
           activeLevel = lvl;
           var key = String(lvl);
@@ -1786,9 +1765,6 @@
       }
 
       function syncChrome() {
-        var chipText = activeLevel === 5 ? MODES[state.mode].chip : (POWER_LABELS[activeLevel] || POWER_LABELS[1]);
-        document.getElementById('powerChip').textContent = chipText;
-        document.getElementById('depthTag').textContent = 'LEVEL ' + activeLevel + ' OF 5';
         document.getElementById('stepBackBtn').disabled = activeLevel <= 1;
         document.getElementById('stepDeeperBtn').disabled = activeLevel >= 5;
 
@@ -1798,7 +1774,6 @@
         crumbBtns.forEach(function (btn) {
           var j = btn.getAttribute('data-jump');
           btn.classList.toggle('active', String(activeLevel) === j);
-          btn.classList.toggle('seen', !!state.visited[j]);
         });
         for (var i = 1; i <= 5; i++) {
           var pill = document.querySelector('[data-pill="' + i + '"]');
@@ -1888,22 +1863,6 @@
       document.getElementById('restartBtn').addEventListener('click', resetAll);
       document.getElementById('themeBtn').addEventListener('click', function () {
         applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'light' ? 'dark' : 'light');
-      });
-
-      document.getElementById('resetBtn').addEventListener('click', function () {
-        var btn = document.getElementById('resetBtn');
-        if (!resetPending) {
-          resetPending = true;
-          btn.textContent = 'Confirm';
-          btn.classList.add('btn-danger');
-          resetTimer = setTimeout(function () {
-            resetPending = false; btn.textContent = 'Reset'; btn.classList.remove('btn-danger');
-          }, 3000);
-        } else {
-          clearTimeout(resetTimer);
-          resetPending = false; btn.textContent = 'Reset'; btn.classList.remove('btn-danger');
-          resetAll();
-        }
       });
 
       document.addEventListener('keydown', function (e) {

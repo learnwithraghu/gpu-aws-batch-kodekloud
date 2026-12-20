@@ -1,28 +1,22 @@
-# Video 012 — Array Jobs and Job Dependencies
+# Video 012 — More AWS Batch Features: Array Jobs and Job Dependencies
 
 **Section:** 003 — AWS Batch Foundations & CPU Pipeline
 **Lecture#:** 012
-**Sheet title:** Array Jobs and Job Dependencies
+**Sheet title:** More AWS Batch Features: Array Jobs and Job Dependencies
 **Type:** Video
-**Runtime target:** ~2.5–3 minutes
+**Runtime target:** ~2 minutes
 **Topic code:** Not provided in source material
 
 ---
 
-You've seen one job travel from submission all the way to its logs. Production pipelines rarely stop at a single standalone run, so how do you handle hundreds of parallel inputs or multi-step workflows without writing custom orchestration scripts?
+You just ran a single Batch job end to end, and for KodeFood that's all our core pipeline needs—one vendor submission maps cleanly to one job. Before we wrap up this section, it's worth knowing two built-in AWS Batch features you can grow into later when workloads move past single runs.
 
-AWS Batch builds two primitives right into job submission: array jobs and job dependencies. Together they cover both fan-out parallelism and strict ordering while keeping every container small and focused.
+The first is array jobs. When you need to run the same job definition across hundreds of independent inputs at once, you don't have to loop and submit hundreds of separate requests. You submit one array job, and Batch fans out indexed child jobs automatically—zero, one, two, and up—running them in parallel up to your compute limits, with isolated retries so one bad input never blocks the rest.
 
-Start with array jobs. Suppose a hundred restaurants upload new dish folders over a busy weekend. Instead of looping in your portal to submit a hundred separate requests—or cramming every folder into one slow mega-job—you submit one array job with a size of a hundred.
+The second is job dependencies. When work has to run in strict order—like step two waiting on step one to finish—you can submit both jobs right away and link them by job ID. Batch holds the downstream job in `PENDING`, burning zero compute, until the upstream work succeeds. If step one fails, step two stays safely blocked instead of wasting compute on incomplete data.
 
-Batch fans that single request out into a hundred child jobs automatically. Each child runs the same job definition, receives its own index—zero, one, two, all the way up to ninety-nine—and processes its own slice of input data. Your compute environment runs as many in parallel as its limits allow, and retries stay isolated so one bad folder never takes down the other ninety-nine.
+Neither feature is required to build KodeFood, so we'll keep our pipeline simple with single jobs throughout this course. Still, knowing Batch supports parallel fan-out and ordered stages natively means you won't have to jump straight to external orchestration tools the moment a real-world workload scales up.
 
-Job dependencies solve the opposite problem: work that has to happen in order. Maybe step two needs validated images from step one, or a daily catalog summary can't run until every restaurant folder is scored.
-
-Rather than polling from your web server to wait for step one, you submit step two immediately and declare a dependency on step one's job ID. Batch parks step two in `PENDING`—burning zero compute—until the upstream job succeeds. If step one fails, downstream steps stay safely blocked instead of wasting compute on incomplete data.
-
-Combine both and you get a clean fan-out, fan-in pipeline: an array job scores two hundred independent restaurant folders in parallel, and a single daily report job depends on the entire array. It stays safely parked in `PENDING` and wakes up automatically only after every last child job finishes.
-
-Looking at your own workloads, which steps can fan out safely as parallel array children, and which truly need an upstream dependency before they start?
+With our Batch compute foundation verified alongside the restaurant portal, we now have both core pieces in place. Next, we'll start connecting them together into one working platform.
 
 ---

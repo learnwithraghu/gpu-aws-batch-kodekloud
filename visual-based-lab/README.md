@@ -16,10 +16,11 @@ Self-contained, offline **guided visual labs** built for **Section 02 — GPU Fu
    - Task 2: Watch the same 24-hour day run on scale-to-zero cloud jobs (`~90s` warm-up per rush, `0` idle hours).
    - Step 3: 3 observation MCQs based directly on Task 1 and Task 2.
 
-3. [`inside-a-cloud-gpu.html`](inside-a-cloud-gpu.html) — **From Data Center to Inside a GPU** *(Standalone YouTube Visual)*
+3. [`inside-a-cloud-gpu.html`](inside-a-cloud-gpu.html) — **How One Cloud GPU Turns 10 MW of Power Into AI** *(Standalone YouTube Visual)*
    - Not part of the course syllabus.
-   - 5 scroll-driven hardware levels with animated cooling fans, cold-to-hot airflow, and power-to-cool indicators: `Data Center` → `Server Rack` → `Server & GPU Slot` → `The GPU Card` → `Inside the GPU`.
-   - Includes 3 interactive GPU states (`Running Smoothly`, `Waiting for Data`, `Memory Full`), a Light/Dark toggle, and a quick 3-question observation check.
+   - 5 scroll-driven hardware levels tracing power step-by-step from the grid to silicon: `Building (10 MW)` → `Rack (30 kW)` → `Server (1.5 kW)` → `GPU Card (300 W)` → `GPU Chip (250 W)`.
+   - Includes a 2D architectural data center cutaway (`6.6 MW` compute vs. `3.4 MW` cooling), animated fans and airflow, 3 interactive GPU states (`Running Smoothly`, `Waiting for Data`, `Memory Full`), a Light/Dark toggle, and a quick 3-question observation check.
+   - Companion spoken script: [`inside-a-cloud-gpu-transcript.md`](inside-a-cloud-gpu-transcript.md).
 
 ## How to Open
 

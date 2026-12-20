@@ -70,7 +70,7 @@ End-to-end course progression taking **KodeFood** from a manual 24-hour restaura
 | 009 | Demo | `[Demo]` Create a CPU Job Definition | Register `kodefood-job` in the AWS Console with container image, resource limits, and logging (`02-aws-batch/04-create-the-job-definition/GUIDE.md`). |
 | 010 | Video (Theory) | [How Batch Schedules Your Jobs](transcript/003/010-how-batch-schedules-your-jobs.md) | Trace lifecycle states (`SUBMITTED`, `PENDING`, `RUNNABLE`, `STARTING`, `RUNNING`, `SUCCEEDED`/`FAILED`) and placement vs. application debugging. |
 | 011 | Demo | `[Demo]` Submit Your First CPU Job and Read Logs | Submit a job to `kodefood-queue`, observe state transitions, and inspect output in `/aws/batch/job` (`02-aws-batch/05-submit-the-first-job/GUIDE.md`). |
-| 012 | Video (Theory) | [Array Jobs and Job Dependencies](transcript/003/012-array-jobs-and-job-dependencies.md) | Fan out parallel child jobs with Array Jobs and enforce ordered multi-stage execution with Job Dependencies. |
+| 012 | Video (Theory) | [More AWS Batch Features: Array Jobs and Job Dependencies](transcript/003/012-array-jobs-and-job-dependencies.md) | Lightweight overview of two built-in AWS Batch features beyond single jobs—Array Jobs for parallel fan-out and Job Dependencies for ordered stages—when workloads grow past KodeFood's single-job pipeline. |
 
 ---
 

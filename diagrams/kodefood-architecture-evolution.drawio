@@ -636,7 +636,7 @@
         <mxCell id="zone_runtime" value="&lt;b&gt;CONTAINER LAUNCHED — APPLICATION BOUNDARY&lt;/b&gt;&lt;br/&gt;Fails 2 sec into RUNNING? Inspect exit code, job IAM, and CloudWatch logs.&lt;br/&gt;Stream logs continuously — ephemeral hosts vanish after jobs finish." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#1A73E8;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#232F3E;fontSize=11;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="lc_box">
           <mxGeometry x="660" y="198" width="625" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="pat_box" value="2. Scaling Out &amp; Chaining Stages: Array Jobs + Job Dependencies (Video 012)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#232F3E;strokeWidth=1.5;dashed=0;arcSize=4;container=1;collapsible=0;pointerEvents=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;fontColor=#232F3E;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="pat_box" value="2. More Batch Features (Beyond Single Jobs): Array Jobs &amp; Job Dependencies (Video 012)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#232F3E;strokeWidth=1.5;dashed=0;arcSize=4;container=1;collapsible=0;pointerEvents=0;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;fontColor=#232F3E;fontSize=12;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="30" y="435" width="1340" height="295" as="geometry" />
         </mxCell>
         <mxCell id="pat_submit" value="&lt;b&gt;1 Array Submit&lt;/b&gt;&lt;br/&gt;Size = 200 Folders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#1A73E8;strokeWidth=2;fontColor=#232F3E;fontSize=11;arcSize=12;" vertex="1" parent="pat_box">
